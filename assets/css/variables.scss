@@ -1,0 +1,5 @@
+:root {
+  --color-primary: theme('colors.primary');
+}
+
+$primary: var(--color-primary);

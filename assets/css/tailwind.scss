@@ -1,0 +1,57 @@
+@use "./variables.scss";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+}
+
+@layer components {
+  .brand-icon {
+    @apply fill-info;
+  }
+
+  .brand-text {
+    @apply text-3xl font-extrabold text-info bg-info bg-clip-text text-transparent;
+    -webkit-background-clip: text;
+    letter-spacing: -0.025em;
+  }
+}
+
+@layer utilities {
+}
+
+:root {
+  --transition-duration: 0.4s;
+  --transition-timing-function: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+html[data-theme="corporate"],
+html[data-theme="dark"] {
+  transition: background-color var(--transition-duration)
+      var(--transition-timing-function),
+    color var(--transition-duration) var(--transition-timing-function);
+}
+
+.btn {
+  transition: all var(--transition-duration) var(--transition-timing-function) !important;
+}
+
+// Transitions
+.page-enter-active,
+.page-leave-active {
+  @apply transition-opacity ease-in-out duration-300;
+}
+
+.layout-enter-active,
+.layout-leave-active {
+  @apply transition-opacity ease-in-out duration-500;
+}
+
+.page-enter-from,
+.page-leave-to,
+.layout-enter-from,
+.layout-leave-to {
+  @apply opacity-0;
+}
