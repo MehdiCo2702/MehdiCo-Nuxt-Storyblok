@@ -6,17 +6,24 @@ definePageMeta({
 })
 
 const route = useRoute()
+const router = useRouter()
 const { id } = route.params
 
-// function reverseStandardizeTitle(title) {
-//   return title
-//     .replace(/ue/g, 'ü')
-//     .replace(/oe/g, 'ö')
-//     .replace(/ae/g, 'ä')
-//     .replace(/ss/g, 'ß')
-// }
+function standardizeTitle(title) {
+  return title
+    .replace(/ü/g, 'ue')
+    .replace(/ö/g, 'oe')
+    .replace(/ä/g, 'ae')
+    .replace(/ß/g, 'ss')
+}
 
-// const originalId = reverseStandardizeTitle(id)
+const standardizedId = standardizeTitle(id)
+
+onMounted(() => {
+  if (id !== standardizedId) {
+    router.replace({ name: route.name, params: { ...route.params, id: standardizedId } })
+  }
+})
 
 const story = await useAsyncStoryblok(id, { version: 'draft' })
 
@@ -25,10 +32,6 @@ const story = await useAsyncStoryblok(id, { version: 'draft' })
 <template>
   <div v-if="story">
     <StoryblokComponent :blok="story.content" />
-    <SiteDynamicServiceInfo />
-    <!-- {{ id }}
-    <button @click="$router.back()">Back</button>
-    <button @click="$router.push('/services/malerarbeiten')">Services</button> -->
   </div>
   <div v-else>
     <SiteErrorPage />

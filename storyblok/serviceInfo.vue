@@ -1,0 +1,146 @@
+<template>
+  <div v-editable="blok">
+
+    <GuiQuickService :quickServices="quickServices" />
+
+    <section class="h-full">
+      <!-- Cover Image -->
+      <section class="relative h-[60vh] bg-gray-900">
+        <div class="absolute inset-0">
+          <NuxtImg :src="blok?.hero_image.filename" :alt="blok?.hero_image.alt"
+            class="object-cover w-full h-full opacity-40" />
+        </div>
+
+        <!-- Content -->
+        <div class="relative max-w-7xl mx-auto py-24 px-4 sm:py-32 sm:px-6 lg:px-8">
+          <h1 class="text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl">
+            {{ blok?.hero_title }}
+          </h1>
+          <p class="mt-6 max-w-3xl text-xl text-primary-content/80">
+            {{ blok?.hero_subtitle }}
+          </p>
+        </div>
+      </section>
+      <!-- Nav Arrows -->
+      <!-- <div>
+        <div class="absolute inset-y-0 left-0 flex items-center">
+          <NuxtLink to="/service/kuechenmontage"
+            class="bg-black bg-opacity-30 hover:bg-opacity-50 text-white p-4 rounded-r-lg transition-all group">
+
+            <Icon name="mdi:chevron-left" class="w-6 h-6 text-white" />
+            <div
+              class="absolute left-16 bg-black bg-opacity-75 text-white p-2 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">
+              Previous: [Service Name]
+            </div>
+          </NuxtLink>
+        </div>
+
+        <div class="absolute inset-y-0 right-0 flex items-center">
+          <NuxtLink to="/service/kuechenmontage"
+            class="bg-black bg-opacity-30 hover:bg-opacity-50 text-white p-4 rounded-l-lg transition-all group">
+
+            <Icon name="mdi:chevron-right" class="w-6 h-6 text-white" />
+            <div
+              class="absolute right-16 bg-black bg-opacity-75 text-white p-2 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">
+              Next: [Service Name]
+            </div>
+          </NuxtLink>
+        </div>
+      </div> -->
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <!-- Service Overview -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          <blockquote
+            class="lg:col-span-2 bg-base-100 ring-1 ring-base-300 shadow-xl z-10 rounded-lg p-6 relative ms-auto w-full">
+            <span
+              class="icon-[tabler--quote] text-base-300/80 absolute -bottom-1 end-6 size-16 rotate-0 rtl:rotate-180"></span>
+            <span
+              class="icon-[tabler--quote] text-base-300/80 absolute -top-1 start-6 size-16 rotate-180 rtl:rotate-0"></span>
+            <div class="relative z-[1] prose prose-lg max-w-none text-pretty">
+              <GuiRichTextRenderer :text="serviceBeschreibung" />
+            </div>
+          </blockquote>
+
+          <!-- Booking Card -->
+          <div class="lg:col-span-1">
+            <div class="bg-base-100 ring-1 ring-base-300 shadow-xl rounded-lg p-6 relative">
+              <h3 class="text-lg font-medium">{{ blok?.card_title }}</h3>
+              <div class="mt-4">
+                <div class="flex items-baseline justify-between">
+                  <span class="text-2xl font-semibold">€{{ blok?.service_cost }}</span>
+                  <span class="text-md text-gray-500">{{ blok?.cost_type }}</span>
+                </div>
+
+                <div class="mt-6">
+                  <button class="btn btn-block btn-primary">
+                    Jetzt buchen
+                  </button>
+                </div>
+              </div>
+
+              <!-- Features List -->
+              <div class="mt-6 border-t border-base-content/50 pt-6">
+                <GuiRichTextRenderer :text="serviceGuarantee" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Reviews Section -->
+        <div class="mt-16">
+          <h2 class="text-2xl font-bold mb-8">Kundenrezensionen</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <GuiUserRatings v-for="review in blok.reviews" :key="review._uid" :review="review" />
+            <div v-if="blok.reviews.length < 3"
+              class="bg-base-100 ring-1 ring-base-300 shadow-xl rounded-lg p-6 flex flex-col gap-4 items-center justify-center">
+              <p class="text-base-content/90">Schicke uns deine Rezension!</p>
+              <NuxtLink to="/#contact" class="btn btn-primary">Jetzt bewerten</NuxtLink>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Image Gallery -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+        <h2 class="text-2xl font-bold mb-8">Galerie</h2>
+        <GuiImgGallery :images="images" :options="{
+          autoplay: true,
+          interval: 5000,
+          transition: 'slide'
+        }" />
+      </div>
+
+    </section>
+
+  </div>
+</template>
+
+<script setup>
+const props = defineProps({
+  blok: {
+    type: Object,
+    required: true
+  }
+});
+
+const quickServices = ref(props.blok?.Service.map(service => ({
+  _uid: service._uid,
+  Service_Icon: service.Service_Icon,
+  Service_Name: service.Service_Name,
+  Service_Price: service.Service_Price,
+  Service_Billing_Method: service.Service_Billing_Method,
+  Service_Link: service.service_link
+})));
+
+const serviceBeschreibung = computed(() => renderRichText(props.blok?.description));
+const serviceGuarantee = computed(() => renderRichText(props.blok?.service_guarantee));
+
+const images = computed(() => props.blok?.Images.map(image => ({
+  id: image.id,
+  src: image.filename,
+  alt: image.alt,
+  thumbnail: image.filename
+})));
+
+</script>

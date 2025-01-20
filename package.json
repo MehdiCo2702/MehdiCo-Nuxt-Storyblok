@@ -12,6 +12,7 @@
     "startCommand": "npm run stackblitz"
   },
   "devDependencies": {
+    "@nuxt/image": "^1.9.0",
     "@nuxtjs/leaflet": "1.2.4",
     "@nuxtjs/tailwindcss": "^6.11.4",
     "@storyblok/nuxt": "^6.0.4",
@@ -27,7 +28,7 @@
   "dependencies": {
     "@nuxt/types": "^2.18.1",
     "@pinia-plugin-persistedstate/nuxt": "^1.2.1",
-    "@pinia/nuxt": "^0.7.0",
+    "@pinia/nuxt": "0.9.0",
     "caniuse-lite": "^1.0.30001680",
     "nuxt-headlessui": "^1.2.0",
     "nuxt-icon-tw": "^1.0.0"

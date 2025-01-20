@@ -16,7 +16,7 @@
                 :href="item.type === 'section' ? '#' + item.link : null"
                 :to="item.type === 'page' ? '/' + item.link : null"
                 class="nav-link relative px-3 py-2 text-lg font-medium text-base-content hover:text-primary transition-all duration-300"
-                @click="(event: Event) => handleClick(event, item)">
+                >
                 {{ item.name }}
                 <span class="nav-line"></span>
               </component>
@@ -88,23 +88,6 @@ if (props.navigationItems) {
     link: item.link,
     type: item.type,
   }))
-}
-
-const handleClick = (event: Event, item: NavigationItem) => {
-  if (item.type === 'section') {
-    event.preventDefault() // Prevent default anchor behavior
-    const element = document.querySelector(`#${item.link}`)
-    if (element) {
-      const offset = 30 // Adjust this value to match the navbar height
-      const elementPosition = element.getBoundingClientRect().top + window.scrollY
-      const offsetPosition = elementPosition - offset
-
-      window.scrollTo({
-        top: offsetPosition,
-        behavior: 'smooth',
-      })
-    }
-  }
 }
 
 const handleLogoClick = () => {

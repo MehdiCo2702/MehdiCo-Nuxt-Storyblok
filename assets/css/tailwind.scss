@@ -55,3 +55,8 @@ html[data-theme="dark"] {
 .layout-leave-to {
   @apply opacity-0;
 }
+
+// hash routing smooth scrolling
+html {
+  scroll-behavior: smooth;
+}

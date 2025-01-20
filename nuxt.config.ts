@@ -1,6 +1,4 @@
-// import fs from 'fs'
-// import path from 'path'
-
+// @ts-ignore
 export default defineNuxtConfig({
   css: [
     '@/assets/css/roboto.css',
@@ -24,10 +22,9 @@ export default defineNuxtConfig({
   
   // devServer: {
   //   https: {
-  //     key: fs.readFileSync(path.resolve(__dirname, './localhost-key.pem')).toString(),
-  //     cert: fs.readFileSync(path.resolve(__dirname, './localhost.pem')).toString(),
-  //   },
-  //   port: 3000 // Ensure the server runs on port 3000
+  //     key: './localhost-key.pem',
+  //     cert: './localhost.pem'
+  //   }
   // },
 
   modules: [
@@ -39,6 +36,7 @@ export default defineNuxtConfig({
     '@pinia-plugin-persistedstate/nuxt',
     '@nuxtjs/leaflet',
     'nuxt-viewport',
+    '@nuxt/image'
   ],
 
   storyblok: {
