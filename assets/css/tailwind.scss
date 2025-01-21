@@ -11,12 +11,6 @@
   .brand-icon {
     @apply fill-info;
   }
-
-  .brand-text {
-    @apply text-3xl font-extrabold text-info bg-info bg-clip-text text-transparent;
-    -webkit-background-clip: text;
-    letter-spacing: -0.025em;
-  }
 }
 
 @layer utilities {

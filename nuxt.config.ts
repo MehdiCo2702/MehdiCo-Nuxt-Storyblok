@@ -36,8 +36,28 @@ export default defineNuxtConfig({
     '@pinia-plugin-persistedstate/nuxt',
     '@nuxtjs/leaflet',
     'nuxt-viewport',
-    '@nuxt/image'
+    '@nuxt/image',
+    '@formkit/auto-animate',
+    '@vee-validate/nuxt',
   ],
+
+  runtimeConfig: {
+    nmUser: process.env.NUXT_nmUser,
+    nmPass: process.env.NUXT_nmPass,
+    nmHost: process.env.NUXT_nmHost,
+    nmPort: process.env.NUXT_nmPort,
+    nmSecure: process.env.NUXT_nmSecure,
+  },
+
+  veeValidate: {
+    autoImports: true,
+    componentNames: {
+      Form: 'VeeForm',
+      Field: 'VeeField',
+      FieldArray: 'VeeFieldArray',
+      ErrorMessage: 'VeeErrorMessage',
+    },
+  },
 
   storyblok: {
     accessToken: 'uObnIUnvMaAoVIrpXDLtHQtt',

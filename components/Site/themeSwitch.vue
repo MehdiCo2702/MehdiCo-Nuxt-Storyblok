@@ -1,7 +1,7 @@
 <template>
   <button
     @click="toggleTheme"
-    class="relative inline-flex h-10 w-10 items-center justify-center rounded-lg bg-base-200 transition-colors hover:bg-base-300 focus:outline-none focus:ring-2 focus:ring-primary/50"
+    class="relative inline-flex h-8 w-8 items-center justify-center rounded-lg bg-base-200 transition-colors hover:bg-base-300 focus:outline-none focus:ring-2 focus:ring-primary/50"
     :aria-label="isDark ? 'Switch to light mode' : 'Switch to dark mode'"
   >
     <transition
@@ -16,12 +16,12 @@
       <Icon
         v-if="isDark"
         name="ph:moon-fill"
-        class="h-5 w-5 text-primary"
+        class="h-4 w-4 text-primary"
       />
       <Icon
         v-else
         name="ph:sun-fill"
-        class="h-5 w-5 text-primary"
+        class="h-4 w-4 text-primary"
       />
     </transition>
   </button>

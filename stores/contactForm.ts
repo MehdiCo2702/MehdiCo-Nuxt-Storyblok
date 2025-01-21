@@ -1,0 +1,102 @@
+import { defineStore } from 'pinia';
+
+export interface ContactFormState {
+  name: string;
+  email: string;
+  message: string;
+  nameError: boolean;
+  emailError: boolean;
+  messageError: boolean;
+  isFormValid: boolean;
+}
+
+const nameRegex = /^[\p{L}\p{M}]+(?: [\p{L}\p{M}]+){0,2}$/u;
+const emailRegex = /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,4}$/i;
+const messageRegex = /\S/;
+
+export const useContactFormStore = defineStore({
+  id: 'contactFormStore',
+  state: (): ContactFormState => ({
+    name: '',
+    email: '',
+    message: '',
+    nameError: false,
+    emailError: false,
+    messageError: false,
+    isFormValid: false,
+  }),
+  getters: {
+    getFormValidity(state): boolean {
+      return state.isFormValid;
+    },
+    getNameError(state): boolean {
+      return state.nameError;
+    },
+    getEmailError(state): boolean {
+      return state.emailError;
+    },
+    getMessageError(state): boolean {
+      return state.messageError;
+    },
+  },
+  actions: {
+    validateName(): true | string {
+      if (typeof this.name !== 'string' || !this.name) {
+        this.nameError = true;
+        return 'Vollständiger Name ist erforderlich';
+      }
+      if (!nameRegex.test(this.name)) {
+        this.nameError = true;
+        return 'Bitte geben Sie einen gültigen Namen ein';
+      }
+      this.nameError = false;
+      return true;
+    },
+    validateEmail(): true | string {
+      if (typeof this.email !== 'string' || !this.email) {
+        this.emailError = true;
+        return 'E-Mail ist erforderlich';
+      }
+      if (!emailRegex.test(this.email)) {
+        this.emailError = true;
+        return 'Bitte geben Sie eine gültige E-Mail-Adresse ein';
+      }
+      this.emailError = false;
+      return true;
+    },
+    validateMessage(): true | string {
+      const messageWithoutWhitespace = this.message.replace(/\s+/g, '');
+      if (typeof this.message !== 'string' || !this.message) {
+        this.messageError = true;
+        return 'Nachricht ist erforderlich';
+      }
+      if (messageWithoutWhitespace.length < 16 || !messageRegex.test(this.message)) {
+        this.messageError = true;
+        return 'Die Nachricht sollte mindestens 16 Zeichen lang sein und nicht nur aus Leerzeichen bestehen';
+      }
+      this.messageError = false;
+      return true;
+    },
+    updateName(name: string) {
+      this.name = name;
+    },
+    updateEmail(email: string) {
+      this.email = email;
+    },
+    updateMessage(message: string) {
+      this.message = message;
+    },
+    resetForm() {
+      this.name = '';
+      this.email = '';
+      this.message = '';
+      this.nameError = false;
+      this.emailError = false;
+      this.messageError = false;
+      this.isFormValid = false;
+    },
+    checkFormValidity() {
+      this.isFormValid = !this.nameError && !this.emailError && !this.messageError;
+    }
+  },
+});

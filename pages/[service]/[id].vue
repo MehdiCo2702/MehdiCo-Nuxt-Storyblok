@@ -1,10 +1,6 @@
 <script setup>
 import { useRoute } from 'vue-router'
 
-definePageMeta({
-    layout: 'service',
-})
-
 const route = useRoute()
 const router = useRouter()
 const { id } = route.params

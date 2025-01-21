@@ -1,5 +1,5 @@
 <template>
-  <div class="relative w-full">
+  <div class="relative w-full min-h-screen">
     <NuxtLoadingIndicator />
     <div>
       <slot />
@@ -7,8 +7,5 @@
   </div>
 </template>
 
-<script lang="ts" setup>
-
+<script setup>
 </script>
-
-<style></style>

@@ -19,12 +19,12 @@
           <p class="mt-6 text-lg leading-8 text-gray-200">
             {{ blok.description }}
           </p>
-          <div class="mt-10 flex items-center justify-center gap-x-6">
+          <div class="mt-6 sm:mt-8 md:mt-10 flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-x-6">
             <!-- Primary Button -->
             <a
               as="a"
               :href="blok.primary_button_link?.url || '#'"
-              class="btn btn-info btn-lg px-6 h-12 min-h-12 text-2xl leading-8"
+              class="btn btn-info btn-wide btn-lg"
             >
               <Icon name="ph:phone" size="2rem"/>
               {{ blok.primary_button_text }}
@@ -34,7 +34,7 @@
             <a
               as="a"
               :href="blok.secondary_button_link?.url || '#'"
-              class="btn btn-success btn-lg px-6 h-12 min-h-12 text-2xl leading-8"
+              class="btn btn-success btn-wide btn-lg"
             >
               <Icon name="mdi:whatsapp" size="2rem"/>
               {{ blok.secondary_button_text }}

@@ -1,5 +1,5 @@
 <template>
-  <div class="diff aspect-video max-w-[32rem]">
+  <div class="diff aspect-video">
     <div class="diff-item-1">
       <NuxtImg :alt="props.beforeName" :src="props.before" />
     </div>

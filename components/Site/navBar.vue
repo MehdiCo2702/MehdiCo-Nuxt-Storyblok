@@ -10,12 +10,16 @@
 
         <!-- Desktop Navigation -->
         <div class="hidden md:flex items-center justify-between w-full space-x-8">
-          <div class="flex items-center gap-x-2">
+          <div class="flex items-center">
             <template v-for="item in navItems" :key="item.name">
               <component :is="item.type === 'section' ? 'a' : 'NuxtLink'"
                 :href="item.type === 'section' ? '#' + item.link : null"
                 :to="item.type === 'page' ? '/' + item.link : null"
-                class="nav-link relative px-3 py-2 text-lg font-medium text-base-content hover:text-primary transition-all duration-300"
+                :class="[
+                  'nav-link relative py-2 font-medium text-base-content hover:text-primary transition-all duration-300',
+                  { 'text-lg px-3' : $viewport.isGreaterOrEquals('desktop') }, 
+                  { 'px-2' : $viewport.isLessOrEquals('tablet') }
+                ]"
                 >
                 {{ item.name }}
                 <span class="nav-line"></span>
@@ -94,7 +98,12 @@ const handleLogoClick = () => {
   if (route.path === '/') {
     window.scrollTo({ top: 0, behavior: 'smooth' })
   } else {
-    router.push('/')
+    router.push({ path: '/' })
+  }
+
+  // Remove any hash in the route
+  if (window.location.hash) {
+    history.replaceState(null, '', ' ')
   }
 }
 

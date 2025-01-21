@@ -1,5 +1,5 @@
 <template>
-  <div class="w-[42rem] h-[32rem] place-self-center z-10">
+  <div class="aspect-[4/3] w-[85%] place-self-center z-10">
     <LMap :zoom="zoom" :center="center" :use-global-leaflet="false" style="height: 100%; width: 100%;">
       <LTileLayer :url="tileUrl" :attribution="tileAttribution" layer-type="base" name="OpenStreetMap" />
       <LGeoJson :geojson="geojson" :options="regionStyle" @add="fitBounds" />
