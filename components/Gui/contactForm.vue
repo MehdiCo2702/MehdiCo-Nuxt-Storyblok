@@ -1,6 +1,6 @@
 <template>
   <div class="mt-4 flex flex-col gap-4 w-full">
-    <div class="grid grid-cols-2 gap-4 max-h-24" v-auto-animate>
+    <div class="grid grid-cols-2 gap-4 max-h-28" v-auto-animate>
       <div v-auto-animate>
         <input
           :class="[
