@@ -30,6 +30,20 @@ onMounted(() => {
 })
 
 const story = await useAsyncStoryblok(id as any, { version: 'draft' })
+
+function formatTitle(id: string): string {
+  if (id.toLowerCase() === 'faq') {
+    return 'FAQ';
+  }
+  return id.charAt(0).toUpperCase() + id.slice(1).toLowerCase();
+}
+
+const title = formatTitle(route.params.id as string);
+
+useHead({
+  title: `${title} - `,
+})
+
 </script>
 
 <style>
