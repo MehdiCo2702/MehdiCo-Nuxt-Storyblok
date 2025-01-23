@@ -1,6 +1,6 @@
 <template>
 
-  <div :class="[
+  <section id="contact" :class="[
     'aspect-[16/4] mx-auto mb-8 p-4 flex flex-col',
     { 'w-3/4': $viewport.isGreaterOrEquals('desktopMedium') }
   ]">
@@ -13,29 +13,43 @@
     </div>
 
 
-    <div class="flex flex-col-reverse lg:flex-row gap-8">
+    <div class="flex flex-col-reverse lg:flex-row gap-8 justify-center items-center">
       <!-- contact form -->
-      <div class="flex-1 sm:flex-[3] p-4">
+      <div class="flex-1 sm:flex-[3] p-4 justify-items-center w-full">
         <GuiContactForm />
       </div>
 
       <!-- whatsapp and email contact info -->
-      <div class="flex-1 sm:flex-[1] p-4">
+      <div class="flex-1 sm:flex-[1] p-4 h-full">
         <div class="flex flex-col gap-4 p-4">
           <div class="flex items-center gap-4">
-            <div
-              class="rounded-r-full rounded-t-full badge-soft flex items-center justify-center min-w-12 min-h-12 max-w-12 max-h-12 sm:min-w-16 sm:min-h-16 sm:max-w-16 sm:max-h-16 border-r-2 border-base-300">
+            <a
+              class="
+              cursor-pointer rounded-r-full rounded-t-full 
+              badge-soft flex items-center justify-center 
+              min-w-12 min-h-12 max-w-12 max-h-12 sm:min-w-16 
+              sm:min-h-16 sm:max-w-16 sm:max-h-16 border-r-2 
+              border-base-300
+              "
+              :href=whatsappNumberLink
+            >
               <Icon name="mdi:whatsapp" class="text-green-500 w-8 h-8 sm:w-10 sm:h-10" />
-            </div>
+            </a>
             <a :href=whatsappNumberLink class="text-base sm:text-lg font-bold text-base-content">
               {{ whatsappNumberWithPrefix }}
             </a>
           </div>
           <div class="flex items-center gap-4">
-            <div
-              class="rounded-r-full rounded-t-full badge-soft flex items-center justify-center min-w-12 min-h-12 max-w-12 max-h-12 sm:min-w-16 sm:min-h-16 sm:max-w-16 sm:max-h-16 border-r-2 border-base-300">
+            <a
+              class="cursor-pointer rounded-r-full rounded-t-full 
+              badge-soft flex items-center justify-center 
+              min-w-12 min-h-12 max-w-12 max-h-12 sm:min-w-16 
+              sm:min-h-16 sm:max-w-16 sm:max-h-16 border-r-2 
+              border-base-300"
+              :href="'mailto:' + contactProp.contact_email"
+            >
               <Icon name="mdi:email" class="text-blue-500 w-8 h-8 sm:w-10 sm:h-10" />
-            </div>
+            </a>
             <a :href="'mailto:' + contactProp.contact_email" class="text-base sm:text-lg font-bold text-base-content">
               {{ contactProp.contact_email }}
             </a>
@@ -45,12 +59,13 @@
     </div>
 
 
-  </div>
+  </section>
 
 </template>
 
 <script setup lang="ts">
-import { onMounted } from 'vue';
+// @ts-ignore
+const $viewport = useViewport();
 
 const props = defineProps<{
   contactProp: any

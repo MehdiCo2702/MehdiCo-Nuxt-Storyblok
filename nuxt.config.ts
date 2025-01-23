@@ -1,3 +1,10 @@
+import fs from 'fs';
+import path from 'path';
+
+const keyPath = path.resolve(__dirname, './localhost-key.pem');
+const certPath = path.resolve(__dirname, './localhost.pem');
+
+
 // @ts-ignore
 export default defineNuxtConfig({
   css: [
@@ -20,12 +27,14 @@ export default defineNuxtConfig({
     },
   },
   
-  // devServer: {
-  //   https: {
-  //     key: './localhost-key.pem',
-  //     cert: './localhost.pem'
-  //   }
-  // },
+  ...(fs.existsSync(keyPath) && fs.existsSync(certPath) && {
+    devServer: {
+      https: {
+        key: fs.readFileSync(keyPath, 'utf8'),
+        cert: fs.readFileSync(certPath, 'utf8'),
+      }
+    }
+  }),
 
   modules: [
     '@storyblok/nuxt',
@@ -39,6 +48,7 @@ export default defineNuxtConfig({
     '@nuxt/image',
     '@formkit/auto-animate',
     '@vee-validate/nuxt',
+    'nuxt-nodemailer'
   ],
 
   runtimeConfig: {
@@ -47,6 +57,17 @@ export default defineNuxtConfig({
     nmHost: process.env.NUXT_nmHost,
     nmPort: process.env.NUXT_nmPort,
     nmSecure: process.env.NUXT_nmSecure,
+  },
+
+  nodemailer: {
+    from: '"Yassaaa Support" <support@yassaaa.com>',
+    host: process.env.NUXT_nmHost,
+    port: Number(process.env.NUXT_nmPort),
+    secure: process.env.NUXT_nmSecure === 'true',
+    auth: {
+      user: process.env.NUXT_nmUser,
+      pass: process.env.NUXT_nmPass,
+    },
   },
 
   veeValidate: {

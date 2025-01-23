@@ -1,5 +1,8 @@
 <template>
-  <div class="mt-4 flex flex-col gap-4 w-full">
+  <div :class="[
+    'mt-4 flex flex-col gap-4',
+    $viewport.isGreaterOrEquals('desktop') ? 'w-[80%]' : 'w-full'
+  ]">
     <div class="grid grid-cols-2 gap-4 max-h-28" v-auto-animate>
       <div v-auto-animate>
         <input
@@ -44,6 +47,32 @@
         >{{ errors.email }}</span>
       </div>
     </div>
+
+    <!-- add service selection button which is optional -->
+    <div v-auto-animate>
+      <select
+        v-model="serviceValue"
+        :class="[
+          'select select-sm w-full bg-base-100 ring-1 shadow-lg text-[#f8f8f2] h-[54px] px-6',
+          { 'ring-1 ring-success': serviceValue !== '' },
+          { 'ring-1 ring-base-300': serviceValue === '' },
+        ]"
+      >
+        <option value="" class="py-2">Select a Service (Optional)</option>
+        <!-- <option value="web-development" class="py-2">Web Development</option>
+        <option value="mobile-development" class="py-2">Mobile Development</option>
+        <option value="ui-ux-design" class="py-2">UI/UX Design</option>
+        <option value="consulting" class="py-2">Consulting</option>
+        <option value="other" class="py-2">Other</option> -->
+        <option
+          v-for="service in contactFormStore.availableServices"
+          :key="service"
+          :value="service"
+          class="py-2"
+        >{{ service }}</option>
+      </select>
+    </div>
+    
     <div v-auto-animate>
       <textarea
         :class="[
@@ -91,6 +120,8 @@ import { useForm, defineRule, useValidateField } from 'vee-validate';
 import { computed, ref, watch, onMounted } from 'vue';
 
 const contactFormStore = useContactFormStore();
+// @ts-ignore
+const $viewport = useViewport();
 
 // Define custom validation rules using the store's validation methods
 defineRule('validateEmail', (value: string) => {
@@ -130,6 +161,10 @@ const messageAttrs = defineField('message')[1];
 const email = computed(() => contactFormStore.email);
 const name = computed(() => contactFormStore.name);
 const message = computed(() => contactFormStore.message);
+const serviceValue = computed({
+  get: () => contactFormStore.service,
+  set: (value: string) => contactFormStore.updateService(value),
+});
 
 // Create writable refs for v-model bindings
 const emailValue = computed({
@@ -194,6 +229,7 @@ const sendForm = async () => {
         body: JSON.stringify({
           name: contactFormStore.name,
           email: contactFormStore.email,
+          service: contactFormStore.service,
           message: contactFormStore.message,
         }),
       });

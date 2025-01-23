@@ -4,6 +4,8 @@ export interface ContactFormState {
   name: string;
   email: string;
   message: string;
+  service: string;
+  availableServices: string[];
   nameError: boolean;
   emailError: boolean;
   messageError: boolean;
@@ -20,6 +22,8 @@ export const useContactFormStore = defineStore({
     name: '',
     email: '',
     message: '',
+    service: '',
+    availableServices: [],
     nameError: false,
     emailError: false,
     messageError: false,
@@ -38,6 +42,9 @@ export const useContactFormStore = defineStore({
     getMessageError(state): boolean {
       return state.messageError;
     },
+    getAvailableServices(state): string[] {
+      return state.availableServices;
+    }
   },
   actions: {
     validateName(): true | string {
@@ -86,10 +93,17 @@ export const useContactFormStore = defineStore({
     updateMessage(message: string) {
       this.message = message;
     },
+    updateService(service: string) {
+      this.service = service;
+    },
+    updateAvailableServices(services: string[]) {
+      this.availableServices = services;
+    },
     resetForm() {
       this.name = '';
       this.email = '';
       this.message = '';
+      this.service = '';
       this.nameError = false;
       this.emailError = false;
       this.messageError = false;

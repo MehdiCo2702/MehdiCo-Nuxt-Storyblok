@@ -22,7 +22,8 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
+import { onMounted, ref } from 'vue'
+import { useContactFormStore } from '../../stores/contactForm';
 
 interface Service {
   icon_name: string
@@ -35,6 +36,13 @@ const props = defineProps<{
 }>()
 
 const services = ref<Service[]>(props.blok.cards)
+const contactFormStore = useContactFormStore();
+
+// map services to an array that we then can use to update the `availableServices` pinia store state with. I only need the title. so maybe an array similar to this: services = ['service1', 'service2', 'service3']
+const servicesArray = services.value.map(service => service.title)
+
+// assign the servicesArray to the availableServices state in the contactFormStore
+contactFormStore.updateAvailableServices(servicesArray)
 
 function standardizeTitle(title: string): string {
   return title
@@ -44,4 +52,9 @@ function standardizeTitle(title: string): string {
     .replace(/ß/g, 'ss')
     .toLowerCase()
 }
+
+onMounted(() => {
+  contactFormStore.updateAvailableServices(servicesArray)
+})
+
 </script>
