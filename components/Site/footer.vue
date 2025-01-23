@@ -74,9 +74,6 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
-import { useRoute, useRouter } from 'vue-router'
-import { useThemeStore } from '~/stores/theme'
 const theme = useThemeStore()
 
 interface NavigationItem {

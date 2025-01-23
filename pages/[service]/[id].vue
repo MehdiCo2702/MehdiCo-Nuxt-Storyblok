@@ -1,6 +1,4 @@
 <script setup>
-import { useRoute } from 'vue-router'
-
 const route = useRoute()
 const router = useRouter()
 const { id } = route.params

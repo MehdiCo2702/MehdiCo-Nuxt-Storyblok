@@ -5,9 +5,6 @@
 </template>
 
 <script lang="ts" setup>
-import { useRouter, useRoute } from 'vue-router'
-import { onMounted } from 'vue'
-
 const router = useRouter()
 const route = useRoute()
 

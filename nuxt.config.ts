@@ -4,8 +4,6 @@ import path from 'path';
 const keyPath = path.resolve(__dirname, './localhost-key.pem');
 const certPath = path.resolve(__dirname, './localhost.pem');
 
-
-// @ts-ignore
 export default defineNuxtConfig({
   css: [
     '@/assets/css/roboto.css',

@@ -22,8 +22,6 @@
 </template>
 
 <script setup lang="ts">
-import { onMounted, ref } from 'vue'
-import { useContactFormStore } from '../../stores/contactForm';
 
 interface Service {
   icon_name: string

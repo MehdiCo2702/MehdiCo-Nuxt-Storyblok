@@ -1,10 +1,4 @@
 <script setup>
-// import type { NuxtError } from '#app'
-
-// const props = defineProps({
-//   error: Object as () => NuxtError
-// })
-
 const props = defineProps({
   error: Object
 })

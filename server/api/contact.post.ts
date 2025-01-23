@@ -1,10 +1,7 @@
 import { generateEmailTemplate } from '../../utils/emailTemplate';
 
-// @ts-ignore
 export default defineEventHandler(async (event) => {
-  // @ts-ignore
   const body = await readBody(event);
-  // @ts-ignore
   const { sendMail } = useNodeMailer();
 
   const mailOptions = {

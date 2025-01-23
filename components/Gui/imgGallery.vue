@@ -75,8 +75,6 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted, watch } from 'vue'
-
 interface Image {
   id: number | string
   src: string

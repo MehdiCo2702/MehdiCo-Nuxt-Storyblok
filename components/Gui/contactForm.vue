@@ -53,17 +53,12 @@
       <select
         v-model="serviceValue"
         :class="[
-          'select select-sm w-full bg-base-100 ring-1 shadow-lg text-[#f8f8f2] h-[54px] px-6',
+          'select select-sm w-full bg-base-100 ring-1 shadow-lg text-base-content h-[54px] px-6',
           { 'ring-1 ring-success': serviceValue !== '' },
           { 'ring-1 ring-base-300': serviceValue === '' },
         ]"
       >
-        <option value="" class="py-2">Select a Service (Optional)</option>
-        <!-- <option value="web-development" class="py-2">Web Development</option>
-        <option value="mobile-development" class="py-2">Mobile Development</option>
-        <option value="ui-ux-design" class="py-2">UI/UX Design</option>
-        <option value="consulting" class="py-2">Consulting</option>
-        <option value="other" class="py-2">Other</option> -->
+        <option value="" class="py-2">Service auswählen (optional)</option>
         <option
           v-for="service in contactFormStore.availableServices"
           :key="service"
@@ -114,13 +109,9 @@
 </template>
 
 <script lang="ts" setup>
-import { useContactFormStore } from '../../stores/contactForm';
-import type { ContactFormState } from '../../stores/contactForm';
 import { useForm, defineRule, useValidateField } from 'vee-validate';
-import { computed, ref, watch, onMounted } from 'vue';
 
 const contactFormStore = useContactFormStore();
-// @ts-ignore
 const $viewport = useViewport();
 
 // Define custom validation rules using the store's validation methods

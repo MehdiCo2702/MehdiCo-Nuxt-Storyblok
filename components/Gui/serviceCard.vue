@@ -20,7 +20,6 @@
 </template>
 
 <script lang="ts" setup>
-import type { PropType } from 'vue'
 
 interface Service {
   icon_name: string

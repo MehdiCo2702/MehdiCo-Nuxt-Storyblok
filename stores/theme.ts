@@ -15,7 +15,7 @@ export const useThemeStore = defineStore('theme', {
     }
   },
   getters: {
-    isDark() {
+    isDark(): boolean {
       return this.current === 'dark' ? true : false
     },
   },

@@ -64,7 +64,6 @@
 </template>
 
 <script setup lang="ts">
-// @ts-ignore
 const $viewport = useViewport();
 
 const props = defineProps<{

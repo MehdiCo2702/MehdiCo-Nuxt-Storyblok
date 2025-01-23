@@ -8,12 +8,11 @@
 </template>
 
 <script lang="ts" setup>
-import { ref } from 'vue'
 import getGeoJson from '../../utils/leafletRegions'
 
 // Map settings
 const zoom = ref(6)
-const center = ref([52.5200, 13.4050]) // Centered on Berlin
+const center = ref<[number, number]>([52.5200, 13.4050]) // Centered on Berlin
 
 const tileUrl = 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png'
 const tileAttribution =
@@ -27,10 +26,10 @@ const regionStyle = {
   fillOpacity: 0.1,
 }
 
-const geojson = ref(getGeoJson())
+const geojson = ref<any>(getGeoJson())
 
 // Function to fit the map bounds to the added regions
-const fitBounds = (e) => {
+const fitBounds = (e: any) => {
   const map = e.target._map
   map.fitBounds(e.target.getBounds())
 }
