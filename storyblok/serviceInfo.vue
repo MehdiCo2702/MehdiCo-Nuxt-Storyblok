@@ -72,10 +72,22 @@
                   <span class="text-md text-gray-500">{{ blok?.cost_type }}</span>
                 </div>
 
-                <div class="mt-6">
-                  <button class="btn btn-block btn-primary">
-                    Jetzt buchen
-                  </button>
+                <div class="mt-6" v-on:click="setContactService()">
+                  <NuxtLink v-if="blok.action[0].action === 'intern'" :to="blok.action[0].link.cached_url"
+                    class="btn btn-block text-sm sm:text-base lg:text-lg font-semibold"
+                    :class="blok.featured ? 'btn-info' : 'btn-primary'">
+                    {{ blok.action[0].title }}
+                  </NuxtLink>
+                  <a v-else-if="blok.action[0].action === 'extern'" :href="blok.action[0].link.url" target="_blank"
+                    rel="noopener noreferrer" class="btn btn-block text-sm sm:text-base lg:text-lg font-semibold"
+                    :class="blok.featured ? 'btn-info' : 'btn-primary'">
+                    {{ blok.action[0].title }}
+                  </a>
+                  <NuxtLink v-else-if="blok.action[0].action === 'customLink'" :to="blok.action[0].link.url"
+                    class="btn btn-block text-sm sm:text-base lg:text-lg font-semibold"
+                    :class="blok.featured ? 'btn-info' : 'btn-primary'">
+                    {{ blok.action[0].title }}
+                  </NuxtLink>
                 </div>
               </div>
 
@@ -142,5 +154,20 @@ const images = computed(() => props.blok?.Images.map(image => ({
   alt: image.alt,
   thumbnail: image.filename
 })));
+
+const contactStore = useContactFormStore();
+
+const route = useRoute();
+const { id: service } = route.params;
+
+// Function to capitalize the first letter of a string
+function capitalizeFirstLetter(string) {
+  return string.charAt(0).toUpperCase() + string.slice(1).toLowerCase();
+}
+
+function setContactService() {
+  const capitalizedService = capitalizeFirstLetter(service);
+  contactStore.updateService(capitalizedService);
+}
 
 </script>

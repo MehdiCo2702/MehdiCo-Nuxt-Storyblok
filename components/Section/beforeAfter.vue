@@ -8,7 +8,7 @@
       </div>
       <div class="w-full h-full px-4 sm:px-6 lg:px-8 py-4 sm:py-6 lg:py-8 gap-4 sm:gap-6 lg:gap-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
         <div v-for="item in props.blok.bilder" :key="item._uid" class="px-4 py-4 sm:px-6 sm:py-6 lg:px-8 lg:py-8 flex flex-col items-center">
-          <GuiImgCompare class="rounded-lg" :before="item.vorher.filename" :beforeName="item.vorher.name" :after="item.nachher.filename" :afterName="item.nachher.name" />
+           <GuiBeforeAfterSlider :beforeImage="item.vorher.filename" :afterImage="item.nachher.filename" />
           <div class="w-full h-fit flex flex-col gap-2 sm:gap-3 lg:gap-4 items-start justify-start">
             <h2 class="text-lg sm:text-xl md:text-2xl font-bold text-start">{{ item.job_name }}</h2>
             <p class="text-sm sm:text-base md:text-lg text-base-content/80">{{ item.was_wurde_neu_gemacht }}</p>

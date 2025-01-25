@@ -14,7 +14,8 @@
           name: card.plan_Name,
           price: card.plane_Price,
           features: card.plan_Features.map(feature => feature.text),
-          featured: card.plan_Featured
+          featured: card.plan_Featured,
+          action: card.action
         }" />
       </div>
     </div>
@@ -29,6 +30,16 @@ interface PriceCard {
   plane_Price: string
   plan_Featured: boolean
   plan_Features: { text: string }[]
+  action: [
+    {
+      title: string
+      action: string
+      link: {
+        cached_url: string
+        url: string
+      }
+    }
+  ]
 }
 
 interface PriceSection {
