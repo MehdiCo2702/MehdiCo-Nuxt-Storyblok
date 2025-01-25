@@ -3,8 +3,6 @@
     <NuxtLoadingIndicator />
     <div>
       <slot />
-      <GuiFab />
-      <GuiScrollToTop />
     </div>
   </div>
 </template>
