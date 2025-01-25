@@ -5,7 +5,7 @@
       <button
         v-show="isVisible"
         @click="scrollToTop"
-        class="fixed bottom-6 sm:bottom-4 right-4 bg-accent text-white rounded-full p-2 shadow-lg transition-opacity duration-300 ease-in-out"
+        class="fixed z-10 bottom-6 sm:bottom-4 right-4 bg-accent text-white rounded-full p-2 shadow-lg transition-opacity duration-300 ease-in-out"
       >
         <Icon name="mdi:arrow-up" size="2rem" />
         <span class="cstmTooltip cstmTooltip-left">
