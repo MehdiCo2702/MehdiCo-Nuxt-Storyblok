@@ -181,16 +181,17 @@ const handleScroll = () => {
 }
 
 const isActivePage = (slug: string): boolean => {
-  return route.path === '/' + slug
+  const page = combinedStories.value.find(page => page.slug === slug);
+  return page?.path ? route.path === page.path : false;
 }
 
 const isActiveLink = (item: NavigationItem): boolean => {
   if (item.type === 'page') {
-    return route.path === '/' + item.link
+    return route.path === '/' + item.link;
   } else if (item.type === 'section') {
-    return currentSection.value === item.link
+    return currentSection.value === item.link;
   }
-  return false
+  return false;
 }
 
 // Smooth scroll to section when clicking nav links
