@@ -24,7 +24,7 @@
                   <span class="nav-line"></span>
                 </NuxtLink>
                 <GuiDropDownNav v-else :title="capitalize(page.slug)"
-                  :items="page.stories.map(story => ({ slug: story.slug, label: capitalize(story.slug) }))" />
+                  :items="page.stories?.map(story => ({ slug: story.slug, label: capitalize(story.slug) })) || []" />
               </div>
 
             </div>
@@ -209,9 +209,7 @@ const handleSectionClick = (event: Event, link: string) => {
 
 let sectionObserver: IntersectionObserver | null = null
 
-onMounted(() => {
-  window.addEventListener('scroll', handleScroll)
-
+function handleSectionObserving() {
   // Initialize section observer
   sectionObserver = createSectionObserver()
 
@@ -222,8 +220,10 @@ onMounted(() => {
       handleSectionClick(e, link.getAttribute('href')?.slice(1) || '')
     )
   })
+}
 
-  navStories.value = storiesStore.getStories
+function processStories() {
+  navStories.value = computed(() => storiesStore.getStories).value
 
   // Process the stories to create navigation menu items
   if (navStories.value.length > 0) {
@@ -325,6 +325,14 @@ onMounted(() => {
     // }, {});
     combinedStories.value = combinedPages;
   }
+}
+
+onMounted(() => {
+  window.addEventListener('scroll', handleScroll);
+
+  handleSectionObserving();
+  processStories();
+
 })
 
 onUnmounted(() => {
@@ -338,7 +346,7 @@ onUnmounted(() => {
   // Remove click handlers
   const sectionLinks = document.querySelectorAll('a[href^="#"]')
   sectionLinks.forEach(link => {
-    link.removeEventListener('click', (e) => 
+    link.removeEventListener('click', (e) =>
       handleSectionClick(e, link.getAttribute('href')?.slice(1) || '')
     )
   })
@@ -363,6 +371,11 @@ watch(route, () => {
       console.warn(`Couldn't find element using selector "#${sectionId}"`)
     }
   }
+})
+
+// watch for changes to storiesStore stories state and call the processStories function
+watch(() => storiesStore.getStories, () => {
+  processStories();
 })
 
 </script>

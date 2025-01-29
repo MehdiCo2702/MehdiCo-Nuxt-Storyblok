@@ -1,21 +1,85 @@
+<!-- ./app.vue -->
 <template>
   <Html :data-theme="theme.current">
     <NuxtLayout>
-      <SiteWebsiteIsWorkInProgress :showOverlay="showOverlay" @update:showOverlay="showOverlay = $event" />
+      <!-- <SiteWebsiteIsWorkInProgress :showOverlay="showOverlay" @update:showOverlay="showOverlay = $event" />
       <NuxtPage :class="[
         showOverlay ? 'overflow-hidden fixed' : '',
-      ]" />
+      ]" /> -->
+      <NuxtPage />
       <GuiFab />
       <GuiScrollToTop />
+      <!-- <SiteFetchingData 
+        :isFetching="loadingStore.isLoading" 
+        :fetchComplete="loadingStore.isLoaded || !loadingStore.isLoading"
+        :showSuccess="loadingStore.showSuccess"
+        :showError="loadingStore.showError"
+        :errorMessage="loadingStore.errorMessage"
+      /> -->
     </NuxtLayout>
   </Html>
 </template>
 
 <script setup lang="ts">
+import type { Story } from '~/stores/stories';
+
 const theme = useThemeStore();
+const storyblokApi = useStoryblokApi();
+const storiesStore = useStoriesStore();
+const loadingStore = useLoadingStore();
+
 const showOverlay = ref(true);
 
+
 const { $viewport } = useNuxtApp();
+
+async function fetchStories() {
+  try {
+    const { data: stories } = await storyblokApi.get('cdn/stories/', {
+      version: 'draft',
+    });
+
+    // Process fetched stories
+    const mappedStories = stories.stories.map((story: Story) => ({
+      slug: story.slug,
+      path: story.path,
+      tag_list: story.tag_list,
+    }));
+
+    // Get local stories
+    const localStories = storiesStore.getStories;
+
+    // Determine stories to add and remove
+    const storiesToAdd = mappedStories.filter((story: Story) => {
+      const localStory = localStories.find(local => local.slug === story.slug);
+      return  !localStory || 
+              localStory.path !== story.path || 
+              JSON.stringify(localStory.tag_list) !== JSON.stringify(story.tag_list);
+    });
+    const storiesToRemove = localStories.filter((localStory: Story) => {
+      return !mappedStories.some((story: Story) => story.slug === localStory.slug);
+    });
+
+    // Update store and trigger UI changes
+    if (storiesToAdd.length > 0 || storiesToRemove.length > 0) {
+      await storiesStore.updateStoriesState(mappedStories)
+      loadingStore.setLoading(false);
+      console.log('Stories updated');
+      loadingStore.setShowSuccess(true, 'Stories updated successfully.')
+    } else {
+      console.log('No changes in stories');
+      loadingStore.setLoading(false)
+    }
+  } catch (error) {
+    console.error('Failed to fetch stories:', error);
+    loadingStore.setLoading(false)
+    loadingStore.setShowError(true, error ? String(error) : 'Failed to fetch stories.')
+  }
+}
+
+onMounted(async () => {
+  await fetchStories();
+});
 
 watch($viewport.breakpoint, (newBreakpoint, oldBreakpoint) => {
   console.log('Breakpoint updated:', oldBreakpoint, '->', newBreakpoint);

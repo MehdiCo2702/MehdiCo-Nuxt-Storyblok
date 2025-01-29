@@ -3,9 +3,10 @@ import piniaPluginPersistedstate from 'pinia-plugin-persistedstate'
 
 export interface Story {
   slug: string;
-  path: string;
+  path?: string;
   tag_list: string[];
   nested: boolean;
+  stories?: Story[];
 }
 
 export interface StoriesState {
