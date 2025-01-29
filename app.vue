@@ -3,7 +3,7 @@
     <NuxtLayout>
       <SiteWebsiteIsWorkInProgress :showOverlay="showOverlay" @update:showOverlay="showOverlay = $event" />
       <NuxtPage :class="[
-        showOverlay ? 'overflow-hidden fixed' : 'overflow-auto',
+        showOverlay ? 'overflow-hidden fixed' : '',
       ]" />
       <GuiFab />
       <GuiScrollToTop />

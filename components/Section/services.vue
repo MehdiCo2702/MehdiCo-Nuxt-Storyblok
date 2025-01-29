@@ -1,5 +1,5 @@
 <template>
-  <section id="services" class="py-8 sm:py-12 md:py-16 bg-base-100">
+  <section id="services" data-section class="py-8 sm:py-12 md:py-16 bg-base-100">
     <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
       <div class="flex items-center justify-center mb-4 sm:mb-6 md:mb-8">
         <div class="w-1/4 h-0.5 bg-base-300"></div>

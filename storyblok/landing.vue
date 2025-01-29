@@ -1,5 +1,5 @@
 <template>
-  <section v-editable="blok" class="relative w-full min-h-[80vh]">
+  <section id="landing" data-section v-editable="blok" class="relative w-full min-h-[80vh]">
     <!-- Background Image -->
     <div 
       class="absolute inset-0 z-0 bg-cover bg-center"

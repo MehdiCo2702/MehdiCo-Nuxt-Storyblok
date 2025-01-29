@@ -1,0 +1,40 @@
+import { defineStore } from 'pinia'
+import piniaPluginPersistedstate from 'pinia-plugin-persistedstate'
+
+export interface Story {
+  slug: string;
+  path: string;
+  tag_list: string[];
+  nested: boolean;
+}
+
+export interface StoriesState {
+  stories: Story[];
+}
+
+export const useStoriesStore = defineStore({
+  id: 'storiesStore',
+  state: (): StoriesState => ({
+    stories: [],
+  }),
+  persist: true,
+  actions: {
+    addStory(story: Story) {
+      this.stories.push(story);
+    },
+    addStories(stories: Story[]) {
+      this.stories.push(...stories);
+    },
+    removeStory(slug: string) {
+      this.stories = this.stories.filter(story => story.slug !== slug);
+    },
+    updateStoriesState(stories: Story[]) {
+      this.stories = stories;
+    },
+  },
+  getters: {
+    getStories(state): Story[] {
+      return state.stories;
+    },
+  },
+});

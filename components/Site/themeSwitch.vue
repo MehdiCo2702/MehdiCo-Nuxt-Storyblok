@@ -16,12 +16,12 @@
       <Icon
         v-if="isDark"
         name="ph:moon-fill"
-        class="h-4 w-4 text-primary"
+        class="h-6 w-6 text-primary"
       />
       <Icon
         v-else
         name="ph:sun-fill"
-        class="h-4 w-4 text-primary"
+        class="h-6 w-6 text-primary"
       />
     </transition>
   </button>

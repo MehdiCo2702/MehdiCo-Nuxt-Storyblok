@@ -1,6 +1,6 @@
 <template>
 
-  <section id="contact" :class="[
+  <section id="contact" data-section :class="[
     'aspect-[16/4] mx-auto mb-8 p-4 flex flex-col',
     { 'w-3/4': $viewport.isGreaterOrEquals('desktopMedium') }
   ]">
