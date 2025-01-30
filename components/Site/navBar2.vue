@@ -30,11 +30,11 @@
             </div>
 
           </div>
-          <SiteThemeSwitch v-if="$viewport.isGreaterOrEquals('desktop')" />
+          <!-- <SiteThemeSwitch v-if="$viewport.isGreaterOrEquals('desktop')" /> -->
         </div>
 
         <!-- Mobile menu -->
-        <div class="md:hidden flex items-center space-x-4">
+        <div class="md:hidden flex items-center space-x-4" @click="toggleMenu">
           <Menu as="div" class="relative inline-block text-left">
             <MenuButton
               class="inline-flex items-center justify-center p-2 rounded-lg text-base-content hover:bg-base-200 focus:outline-none focus:ring-2 focus:ring-primary/50">
@@ -42,7 +42,7 @@
               <Icon name="mdi:hamburger-menu" class="h-6 w-6" aria-hidden="true" />
             </MenuButton>
 
-            <transition enter-active-class="transition duration-100 ease-out"
+            <!-- <transition enter-active-class="transition duration-100 ease-out"
               enter-from-class="transform scale-95 opacity-0" enter-to-class="transform scale-100 opacity-100"
               leave-active-class="transition duration-75 ease-in" leave-from-class="transform scale-100 opacity-100"
               leave-to-class="transform scale-95 opacity-0">
@@ -63,12 +63,15 @@
                   </MenuItem>
                 </div>
               </MenuItems>
-            </transition>
+            </transition> -->
           </Menu>
         </div>
+
+        <!-- <GuiMobileNavigation class="md:hidden" :navMenuItems="storiesStore.combinedStories" /> -->
+        
       </div>
     </div>
-    <div class="flex w-full justify-between px-4 sm:px-6 lg:px-8 items-center pb-2">
+    <div class="flex w-full justify-between px-4 sm:px-6 lg:px-8 items-center pb-2" v-if="$viewport.isGreaterOrEquals('tablet')">
       <div class="hidden md:flex items-center justify-between w-full space-x-8">
         <div class="flex items-center">
           <template v-for="item in navItems" :key="item.name">
@@ -89,7 +92,8 @@
         </div>
       </div>
       <!-- is equals tablet -->
-      <SiteThemeSwitch v-if="$viewport.match('tablet')" />
+      <!-- <SiteThemeSwitch v-if="$viewport.match('tablet')" /> -->
+       <SiteThemeSwitch />
     </div>
   </nav>
 </template>
@@ -115,6 +119,11 @@ const route = useRoute()
 const $viewport = useViewport()
 const storiesStore = useStoriesStore()
 const navStories = ref<Story[]>()
+const navigationStore = useNavigationMenuStore()
+
+const toggleMenu = () => {
+  navigationStore.toggleMenu()
+}
 
 const scrolled = ref(false)
 const navItems = ref<NavigationItem[]>([]);
@@ -325,6 +334,7 @@ function processStories() {
     //   return acc;
     // }, {});
     combinedStories.value = combinedPages;
+    storiesStore.combinedStories = combinedPages;
   }
 }
 

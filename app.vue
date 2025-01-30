@@ -16,6 +16,7 @@
         :showError="loadingStore.showError"
         :errorMessage="loadingStore.errorMessage"
       /> -->
+      <GuiMobileNavigation class="md:hidden" :navMenuItems="storiesStore.combinedStories" />
     </NuxtLayout>
   </Html>
 </template>
@@ -27,8 +28,10 @@ const theme = useThemeStore();
 const storyblokApi = useStoryblokApi();
 const storiesStore = useStoriesStore();
 const loadingStore = useLoadingStore();
+const navigationStore = useNavigationMenuStore()
 
-const showOverlay = ref(true);
+navigationStore.setSide('left')
+navigationStore.setAnimationType('push')
 
 
 const { $viewport } = useNuxtApp();

@@ -11,12 +11,14 @@ export interface Story {
 
 export interface StoriesState {
   stories: Story[];
+  combinedStories?: Story[];
 }
 
 export const useStoriesStore = defineStore({
   id: 'storiesStore',
   state: (): StoriesState => ({
     stories: [],
+    combinedStories: [],
   }),
   persist: true,
   actions: {

@@ -54,3 +54,7 @@ html[data-theme="dark"] {
 html {
   scroll-behavior: smooth;
 }
+
+:root {
+  @apply vertical-scrollbar rounded-scrollbar;
+}

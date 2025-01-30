@@ -46,7 +46,8 @@ export default defineNuxtConfig({
     '@nuxt/image',
     '@formkit/auto-animate',
     '@vee-validate/nuxt',
-    'nuxt-nodemailer'
+    'nuxt-nodemailer',
+    '@hypernym/nuxt-anime'
   ],
 
   runtimeConfig: {

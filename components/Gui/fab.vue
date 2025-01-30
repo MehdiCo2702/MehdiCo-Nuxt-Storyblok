@@ -1,6 +1,6 @@
 <template>
   <div>
-    <div class="fixed bottom-6 sm:bottom-4 left-4 flex flex-col items-center space-y-2 z-50">
+    <div class="fixed bottom-6 sm:bottom-4 left-4 flex flex-col items-center space-y-2 z-40">
 
       <!-- fullscreen clickable backdrop - when clicked close the fab -->
       <div v-show="fabOpen" class="fixed inset-0 transition-opacity duration-300 ease-in-out z-40"
