@@ -2,11 +2,11 @@
 <template>
   <Html :data-theme="theme.current">
     <NuxtLayout>
-      <!-- <SiteWebsiteIsWorkInProgress :showOverlay="showOverlay" @update:showOverlay="showOverlay = $event" />
+      <SiteWebsiteIsWorkInProgress :showOverlay="showOverlay" @update:showOverlay="showOverlay = $event" />
       <NuxtPage :class="[
         showOverlay ? 'overflow-hidden fixed' : '',
-      ]" /> -->
-      <NuxtPage />
+      ]" />
+      <!-- <NuxtPage /> -->
       <GuiFab />
       <GuiScrollToTop />
       <!-- <SiteFetchingData 
@@ -32,6 +32,7 @@ const navigationStore = useNavigationMenuStore()
 
 navigationStore.setSide('left')
 navigationStore.setAnimationType('push')
+const showOverlay = ref(true);
 
 
 const { $viewport } = useNuxtApp();
