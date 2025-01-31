@@ -111,6 +111,48 @@ export const useContactFormStore = defineStore({
     },
     checkFormValidity() {
       this.isFormValid = !this.nameError && !this.emailError && !this.messageError;
+    },
+    async sendForm(notificationStore: any, validate: any, nameTouched: any, emailTouched: any, messageTouched: any) {
+      const result = await validate();
+      if (result.valid) {
+        try {
+          notificationStore.show('loading', 'Nachricht wird gesendet...');
+          notificationStore.setLoading(true);
+    
+          const response = await fetch('/api/contact', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+              name: this.name,
+              email: this.email,
+              service: this.service,
+              message: this.message,
+            }),
+          });
+    
+          if (response.ok) {
+            notificationStore.show('success', 'Ihre Nachricht wurde erfolgreich gesendet.');
+            this.resetForm();
+            emailTouched.value = false;
+            nameTouched.value = false;
+            messageTouched.value = false;
+          } else {
+            const errorData = await response.json();
+            notificationStore.show('error', errorData.message || 'Ein Fehler ist aufgetreten.');
+            notificationStore.setCanRetry(true);
+          }
+        } catch (error) {
+          console.error('Error:', error);
+          notificationStore.show('error', 'Ein Fehler ist aufgetreten. Bitte versuchen Sie es später erneut.');
+          notificationStore.setCanRetry(true);
+        } finally {
+          notificationStore.setLoading(false);
+        }
+      } else {
+        notificationStore.show('validation', 'Bitte füllen Sie alle Felder korrekt aus.');
+      }
     }
   },
 });

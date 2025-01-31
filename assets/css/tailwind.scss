@@ -5,56 +5,50 @@
 @tailwind utilities;
 
 @layer base {
+  :root {
+    @apply vertical-scrollbar rounded-scrollbar;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 @layer components {
   .brand-icon {
     @apply fill-info;
   }
+
+  .btn {
+    transition: all #{$transition-duration} #{$transition-timing-function} !important;
+  }
 }
 
 @layer utilities {
-}
+  .no-scroll {
+    overflow: hidden;
+  }
 
-:root {
-  --transition-duration: 0.4s;
-  --transition-timing-function: cubic-bezier(0.25, 0.46, 0.45, 0.94);
-}
+  html[data-theme="corporate"],
+  html[data-theme="dark"] {
+    transition: background-color #{$transition-duration} #{$transition-timing-function},
+                color #{$transition-duration} #{$transition-timing-function};
+  }
 
-html[data-theme="corporate"],
-html[data-theme="dark"] {
-  transition: background-color var(--transition-duration)
-      var(--transition-timing-function),
-    color var(--transition-duration) var(--transition-timing-function);
-}
+  .page-enter-active,
+  .page-leave-active {
+    @apply transition-opacity ease-in-out duration-300;
+  }
 
-.btn {
-  transition: all var(--transition-duration) var(--transition-timing-function) !important;
-}
+  .layout-enter-active,
+  .layout-leave-active {
+    @apply transition-opacity ease-in-out duration-500;
+  }
 
-// Transitions
-.page-enter-active,
-.page-leave-active {
-  @apply transition-opacity ease-in-out duration-300;
-}
-
-.layout-enter-active,
-.layout-leave-active {
-  @apply transition-opacity ease-in-out duration-500;
-}
-
-.page-enter-from,
-.page-leave-to,
-.layout-enter-from,
-.layout-leave-to {
-  @apply opacity-0;
-}
-
-// hash routing smooth scrolling
-html {
-  scroll-behavior: smooth;
-}
-
-:root {
-  @apply vertical-scrollbar rounded-scrollbar;
+  .page-enter-from,
+  .page-leave-to,
+  .layout-enter-from,
+  .layout-leave-to {
+    @apply opacity-0;
+  }
 }

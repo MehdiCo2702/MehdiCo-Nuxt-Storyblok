@@ -1,23 +1,25 @@
 <!-- ./app.vue -->
 <template>
-  <Html :data-theme="theme.current">
-    <NuxtLayout>
-      <SiteWebsiteIsWorkInProgress :showOverlay="showOverlay" @update:showOverlay="showOverlay = $event" />
-      <NuxtPage :class="[
-        showOverlay ? 'overflow-hidden fixed' : '',
-      ]" />
-      <!-- <NuxtPage /> -->
-      <GuiFab />
-      <GuiScrollToTop />
-      <!-- <SiteFetchingData 
+  <Html :data-theme="theme.current" :class="[
+    showOverlay ? 'no-scroll' : '',
+    { 'no-scroll': isNotifVisible }
+  ]">
+  <NuxtLayout>
+    <SiteWebsiteIsWorkInProgress :showOverlay="showOverlay" @update:showOverlay="showOverlay = $event" />
+    <NuxtPage />
+    <!-- <NuxtPage /> -->
+    <GuiFab />
+    <GuiScrollToTop />
+    <!-- <SiteFetchingData 
         :isFetching="loadingStore.isLoading" 
         :fetchComplete="loadingStore.isLoaded || !loadingStore.isLoading"
         :showSuccess="loadingStore.showSuccess"
         :showError="loadingStore.showError"
         :errorMessage="loadingStore.errorMessage"
       /> -->
-      <GuiMobileNavigation class="md:hidden" :navMenuItems="storiesStore.combinedStories" />
-    </NuxtLayout>
+    <GuiMobileNavigation class="md:hidden" :navMenuItems="storiesStore.combinedStories" />
+  </NuxtLayout>
+
   </Html>
 </template>
 
@@ -29,11 +31,11 @@ const storyblokApi = useStoryblokApi();
 const storiesStore = useStoriesStore();
 const loadingStore = useLoadingStore();
 const navigationStore = useNavigationMenuStore()
+const notificationStore = useNotificationStore();
 
 navigationStore.setSide('left')
 navigationStore.setAnimationType('push')
 const showOverlay = ref(true);
-
 
 const { $viewport } = useNuxtApp();
 
@@ -56,9 +58,9 @@ async function fetchStories() {
     // Determine stories to add and remove
     const storiesToAdd = mappedStories.filter((story: Story) => {
       const localStory = localStories.find(local => local.slug === story.slug);
-      return  !localStory || 
-              localStory.path !== story.path || 
-              JSON.stringify(localStory.tag_list) !== JSON.stringify(story.tag_list);
+      return !localStory ||
+        localStory.path !== story.path ||
+        JSON.stringify(localStory.tag_list) !== JSON.stringify(story.tag_list);
     });
     const storiesToRemove = localStories.filter((localStory: Story) => {
       return !mappedStories.some((story: Story) => story.slug === localStory.slug);
@@ -80,10 +82,6 @@ async function fetchStories() {
     loadingStore.setShowError(true, error ? String(error) : 'Failed to fetch stories.')
   }
 }
-
-onMounted(async () => {
-  await fetchStories();
-});
 
 watch($viewport.breakpoint, (newBreakpoint, oldBreakpoint) => {
   console.log('Breakpoint updated:', oldBreakpoint, '->', newBreakpoint);
@@ -111,4 +109,22 @@ router.afterEach((to) => {
     }, 500);
   }
 });
+
+const isNotifVisible = ref(false);
+
+// Watch for changes in notification visibility
+watch(() => notificationStore.isVisible, (isVisible) => {
+  if (isVisible) {
+    isNotifVisible.value = true;
+  } else {
+    isNotifVisible.value = false;
+  }
+});
+
+onMounted(async () => {
+  await fetchStories();
+
+});
 </script>
+
+<style lang="scss" scoped></style>
