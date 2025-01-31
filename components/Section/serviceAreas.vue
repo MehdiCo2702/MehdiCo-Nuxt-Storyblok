@@ -19,7 +19,8 @@
             </li>
           </ul>
         </div>
-        <GuiLeafletMap />
+        <!-- <GuiLeafletMap /> -->
+         <GuiMapBox />
       </div>
     </div>
   </section>
