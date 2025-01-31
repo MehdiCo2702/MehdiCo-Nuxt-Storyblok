@@ -56,7 +56,9 @@ export default defineNuxtConfig({
     nmHost: process.env.NUXT_nmHost,
     nmPort: process.env.NUXT_nmPort,
     nmSecure: process.env.NUXT_nmSecure,
-    storyBlokVersion: process.env.NUXT_storyBlokVersion,
+    public: {
+      storyBlokVersion: process.env.NUXT_storyBlokVersion,
+    }
   },
 
   nodemailer: {

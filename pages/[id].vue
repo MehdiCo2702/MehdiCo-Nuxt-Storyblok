@@ -29,7 +29,9 @@ onMounted(() => {
   }
 })
 
-const story = await useAsyncStoryblok(id as any, { version: 'draft' })
+const config = useRuntimeConfig();
+const version: 'published' | 'draft' | undefined = config.public.storyBlokVersion as 'published' | 'draft' | undefined;
+const story = await useAsyncStoryblok(id as any, { version: version })
 
 function formatTitle(id: string): string {
   if (id.toLowerCase() === 'faq') {

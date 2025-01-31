@@ -45,6 +45,11 @@ async function fetchStories() {
       version: 'draft',
     });
 
+    // console.log('Fetched stories:', stories.stories[2]);
+    // find story with name home (dont mind the case) and console log it
+    // const homeStory = stories.stories.find((story: Story) => story.slug.toLowerCase() === 'home');
+    // storiesStore.updateHomeStory(homeStory);
+
     // Process fetched stories
     const mappedStories = stories.stories.map((story: Story) => ({
       slug: story.slug,

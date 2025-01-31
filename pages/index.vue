@@ -1,6 +1,7 @@
 <script setup lang="ts">
-const story = await useAsyncStoryblok('home', { version: 'draft' },
-{ customParent: 'https://app.storyblok.com' })
+const config = useRuntimeConfig();
+const version: 'published' | 'draft' | undefined = config.public.storyBlokVersion as 'published' | 'draft' | undefined;
+const story = await useAsyncStoryblok('home', { version: version })
 
 useHead({
   title: 'Home - ',

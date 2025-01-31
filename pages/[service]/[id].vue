@@ -1,9 +1,9 @@
-<script setup>
+<script setup lang="ts">
 const route = useRoute()
 const router = useRouter()
 const { id } = route.params
 
-function standardizeTitle(title) {
+function standardizeTitle(title: string) {
   return title
     .replace(/ü/g, 'ue')
     .replace(/ö/g, 'oe')
@@ -11,7 +11,7 @@ function standardizeTitle(title) {
     .replace(/ß/g, 'ss')
 }
 
-const standardizedId = standardizeTitle(id)
+const standardizedId = standardizeTitle(id as string)
 
 onMounted(() => {
   if (id !== standardizedId) {
@@ -19,7 +19,9 @@ onMounted(() => {
   }
 })
 
-const story = await useAsyncStoryblok(id, { version: 'draft' })
+const config = useRuntimeConfig();
+const version: 'published' | 'draft' | undefined = config.public.storyBlokVersion as 'published' | 'draft' | undefined;
+const story = await useAsyncStoryblok(id as string, { version: version })
 
 const title = (typeof route.params.id === 'string' ? route.params.id.charAt(0).toUpperCase() + route.params.id.slice(1).toLowerCase() : '')
 
