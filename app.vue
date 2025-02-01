@@ -6,6 +6,7 @@
   ]">
   <NuxtLayout>
     <SiteWebsiteIsWorkInProgress :showOverlay="showOverlay" @update:showOverlay="showOverlay = $event" />
+    <GuiNotificationCard :onClose="handleNotificationClose" :onRetry="sendForm" />
     <NuxtPage />
     <!-- <NuxtPage /> -->
     <GuiFab />
@@ -36,6 +37,8 @@ const notificationStore = useNotificationStore();
 navigationStore.setSide('left')
 navigationStore.setAnimationType('push')
 const showOverlay = ref(true);
+const handleNotificationClose = notificationStore.closeNotification;
+const { sendForm } = useFormHandler();
 
 const { $viewport } = useNuxtApp();
 

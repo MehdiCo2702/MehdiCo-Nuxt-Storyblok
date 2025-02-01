@@ -74,22 +74,8 @@ function scrollToContact() {
 
 const toggleFab = () => {
   fabOpen.value = !fabOpen.value;
-  if (fabOpen.value) {
-    document.body.classList.add('no-scroll');
-  } else {
-    document.body.classList.remove('no-scroll');
-  }
 };
 
-onMounted(() => {
-  if (fabOpen.value) {
-    document.body.classList.add('no-scroll');
-  }
-});
-
-onBeforeUnmount(() => {
-  document.body.classList.remove('no-scroll');
-});
 </script>
 
 <style scoped lang="scss">
@@ -107,10 +93,6 @@ onBeforeUnmount(() => {
 .fab-open {
   opacity: 1;
   transform: scale(1);
-}
-
-.no-scroll {
-  overflow: hidden;
 }
 
 .cstmTooltip {

@@ -1,7 +1,7 @@
 <template>
   <div class="w-full flex flex-col items-center justify-center">
 
-    <GuiNotificationCard :onClose="handleNotificationClose" :onRetry="handleRetry" />
+    <!-- <GuiNotificationCard :onClose="handleNotificationClose" :onRetry="handleRetry" /> -->
     
     <div :class="[
       'mt-4 flex flex-col gap-4',
@@ -59,7 +59,7 @@
           { 'btn btn-primary': isFormValid },
           { 'disBtn border-2 border-[#9ca3af] text-black': !isFormValid },
         ]" :data-tip="!isFormValid ? 'Bitte füllen Sie alle Felder korrekt aus' : 'Senden'" type="submit"
-          :disabled="!isFormValid" @click="handleSendForm()">
+          :disabled="!isFormValid" @click="sendForm()">
           <Icon name="fa:send" class="w-4 h-4 mr-2" />
           Senden
         </button>
@@ -69,45 +69,25 @@
 </template>
 
 <script lang="ts" setup>
-import { useForm, defineRule, useValidateField } from 'vee-validate';
-
-const notificationStore = useNotificationStore();
 const contactFormStore = useContactFormStore();
 const $viewport = useViewport();
 
-// Define custom validation rules using the store's validation methods
-defineRule('validateEmail', (value: string) => {
-  const state: ContactFormState = { ...contactFormStore.$state, email: value };
-  return contactFormStore.validateEmail.call(state);
-});
-
-defineRule('validateName', (value: string) => {
-  const state: ContactFormState = {
-    ...contactFormStore.$state,
-    name: value,
-  };
-  return contactFormStore.validateName.call(state);
-});
-
-defineRule('validateMessage', (value: string) => {
-  const state: ContactFormState = {
-    ...contactFormStore.$state,
-    message: value,
-  };
-  return contactFormStore.validateMessage.call(state);
-});
-
-const { validate, errors, defineField } = useForm({
-  validationSchema: {
-    email: 'validateEmail',
-    name: 'validateName',
-    message: 'validateMessage',
-  },
-});
-
-const emailAttrs = defineField('email')[1];
-const nameAttrs = defineField('name')[1];
-const messageAttrs = defineField('message')[1];
+// Use the form handler composable
+const {
+  emailTouched,
+  nameTouched,
+  messageTouched,
+  errors,
+  emailAttrs,
+  nameAttrs,
+  messageAttrs,
+  isFormValid,
+  nameValidity,
+  emailValidity,
+  messageValidity,
+  sendForm,
+  validateField
+} = useFormHandler();
 
 // Bind form inputs to store state
 const email = computed(() => contactFormStore.email);
@@ -134,20 +114,10 @@ const messageValue = computed({
   set: (value: string) => contactFormStore.updateMessage(value),
 });
 
-// Use useValidateField to validate individual fields
-const validateEmailField = useValidateField('email');
-const validateNameField = useValidateField('name');
-const validateMessageField = useValidateField('message');
-
-// Track touched state for each field
-const emailTouched = ref(false);
-const nameTouched = ref(false);
-const messageTouched = ref(false);
-
-// Update store state with form input values using store actions
+// Update store state with form input values
 const updateEmail = (event: Event) => {
   contactFormStore.updateEmail((event.target as HTMLInputElement).value);
-  validateEmailField().then((result) => {
+  validateField('email').then((result) => {
     emailValidity.value = result.valid;
     contactFormStore.checkFormValidity();
   });
@@ -155,7 +125,7 @@ const updateEmail = (event: Event) => {
 
 const updateName = (event: Event) => {
   contactFormStore.updateName((event.target as HTMLInputElement).value);
-  validateNameField().then((result) => {
+  validateField('name').then((result) => {
     nameValidity.value = result.valid;
     contactFormStore.checkFormValidity();
   });
@@ -163,91 +133,13 @@ const updateName = (event: Event) => {
 
 const updateMessage = (event: Event) => {
   contactFormStore.updateMessage((event.target as HTMLTextAreaElement).value);
-  validateMessageField().then((result) => {
+  validateField('message').then((result) => {
     messageValidity.value = result.valid;
     contactFormStore.checkFormValidity();
   });
 };
 
-// Got moved to the contactForm.ts pinia store as an action for centralization
-/*
-const sendForm = async () => {
-  const result = await validate();
-  if (result.valid) {
-    try {
-      notificationStore.show('loading', 'Nachricht wird gesendet...');
-      notificationStore.setLoading(true);
-
-      const response = await fetch('/api/contact', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          name: contactFormStore.name,
-          email: contactFormStore.email,
-          service: contactFormStore.service,
-          message: contactFormStore.message,
-        }),
-      });
-
-      if (response.ok) {
-        notificationStore.show('success', 'Ihre Nachricht wurde erfolgreich gesendet.');
-        contactFormStore.resetForm();
-        emailTouched.value = false;
-        nameTouched.value = false;
-        messageTouched.value = false;
-      } else {
-        const errorData = await response.json();
-        notificationStore.show('error', errorData.message || 'Ein Fehler ist aufgetreten.');
-        notificationStore.setCanRetry(true);
-      }
-    } catch (error) {
-      console.error('Error:', error);
-      notificationStore.show('error', 'Ein Fehler ist aufgetreten. Bitte versuchen Sie es später erneut.');
-      notificationStore.setCanRetry(true);
-    } finally {
-      notificationStore.setLoading(false);
-    }
-  } else {
-    notificationStore.show('validation', 'Bitte füllen Sie alle Felder korrekt aus.');
-  }
-};
-*/
-
-function handleSendForm() {
-  contactFormStore.sendForm(
-    notificationStore,
-    validate,
-    emailTouched,
-    nameTouched,
-    messageTouched,
-  );
-}
-
-const handleNotificationClose = notificationStore.closeNotification;
-
-const handleRetry = () => {
-  handleSendForm();
-};
-
-const isFormValid = ref(false);
-const nameValidity = ref(false);
-const emailValidity = ref(false);
-const messageValidity = ref(false);
-
-onMounted(() => {
-  validate().then((result) => {
-    if (result.results) {
-      emailValidity.value = result.results.email?.valid || false;
-      nameValidity.value = result.results.name?.valid || false;
-      messageValidity.value = result.results.message?.valid || false;
-    }
-    contactFormStore.checkFormValidity();
-  });
-});
-
-// Watch changes to nameValidity, emailValidity, and messageValidity
+// Watch changes to form validity
 watch(
   [nameValidity, emailValidity, messageValidity],
   ([newNameValidity, newEmailValidity, newMessageValidity]) => {
