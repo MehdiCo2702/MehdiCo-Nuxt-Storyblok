@@ -62,7 +62,7 @@ export default defineNuxtConfig({
   },
 
   nodemailer: {
-    from: '"Yassaaa Support" <support@yassaaa.com>',
+    from: '"MehdiCo Anfrage" <anfrage@mehdi-co.com>',
     host: process.env.NUXT_nmHost,
     port: Number(process.env.NUXT_nmPort),
     secure: process.env.NUXT_nmSecure === 'true',

@@ -5,17 +5,17 @@ export default defineEventHandler(async (event) => {
   const { sendMail } = useNodeMailer();
 
   const mailOptions = {
-    to: 'contact@yassaaa.com',
-    subject: 'New Contact Form Submission',
+    to: 'info@mehdi-co.com',
+    subject: 'Neue Kontaktformular Mitteilung',
     html: generateEmailTemplate(body),
     replyTo: body.email,
   };
 
   try {
     await sendMail(mailOptions);
-    return { success: true, message: 'Email sent successfully.' };
+    return { success: true, message: 'E-Mail erfolgreich gesendet.' };
   } catch (error) {
-    console.error('Error sending email:', error);
-    return { success: false, message: 'Failed to send email.' };
+    console.error('Fehler beim Senden der E-Mail:', error);
+    return { success: false, message: 'E-Mail konnte nicht gesendet werden.' };
   }
 });
