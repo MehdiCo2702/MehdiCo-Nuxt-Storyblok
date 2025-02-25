@@ -16,13 +16,13 @@ export const styles = {
     margin-bottom: 20px;
   `,
   heading: `
-    color: #f2d06b;
+    color: #6b93f2;
     font-size: 24px;
     font-weight: bold;
     margin-bottom: 20px;
   `,
   label: `
-    color: #f2d06b;
+    color: #6b93f2;
     font-weight: bold;
   `,
   text: `
