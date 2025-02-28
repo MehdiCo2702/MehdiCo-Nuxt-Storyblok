@@ -6,7 +6,7 @@
         <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-center mb-2 mx-6">{{ pricesProp.title }}</h2>
         <div class="w-1/4 h-0.5 bg-base-300"></div>
       </div>
-      
+
       <GuiPriceGuarantee />
 
       <div class="w-full h-full p-6 gap-8 flex flex-wrap justify-center items-center">
@@ -52,7 +52,4 @@ interface PriceSection {
 const props = defineProps<{
   pricesProp: PriceSection
 }>()
-
-// Assign prop to local prices object
-const prices = props.pricesProp
 </script>

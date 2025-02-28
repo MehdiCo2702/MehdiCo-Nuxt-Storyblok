@@ -6,7 +6,7 @@ export default defineEventHandler(async (event) => {
 
   const mailOptions = {
     to: 'info@mehdi-co.com',
-    subject: 'Neue Kontaktformular Mitteilung',
+    subject: body.subject,
     html: generateEmailTemplate(body),
     replyTo: body.email,
   };

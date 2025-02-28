@@ -44,6 +44,17 @@
       </div>
 
       <div v-auto-animate>
+        <input :class="[
+          'input w-full bg-base-100 ring-1 shadow-lg p-6 text-[#f8f8f2] text-sm',
+          { 'ring-1 ring-error': errors.subject && subjectTouched },
+          { 'ring-1 ring-success': !errors.subject && subject !== '' && subjectTouched },
+          { 'ring-1 ring-base-300': !subjectTouched },
+        ]" v-model="subjectValue" v-bind="subjectAttrs" placeholder="Betreff" type="text" @input="updateSubject"
+          @focus="subjectTouched = true" autocomplete="off" />
+        <span v-if="errors.subject && subjectTouched" class="text-error text-sm">{{ errors.subject }}</span>
+      </div>
+
+      <div v-auto-animate>
         <textarea :class="[
           'textarea w-full h-64 bg-base-100 shadow-lg p-6 max-h-[350px] bg-transparent text-[#f8f8f2] text-sm',
           { 'ring-1 ring-error': errors.message && messageTouched },
@@ -77,14 +88,17 @@ const {
   emailTouched,
   nameTouched,
   messageTouched,
+  subjectTouched,
   errors,
   emailAttrs,
   nameAttrs,
   messageAttrs,
+  subjectAttrs,
   isFormValid,
   nameValidity,
   emailValidity,
   messageValidity,
+  subjectValidity,
   sendForm,
   validateField
 } = useFormHandler();
@@ -93,6 +107,7 @@ const {
 const email = computed(() => contactFormStore.email);
 const name = computed(() => contactFormStore.name);
 const message = computed(() => contactFormStore.message);
+const subject = computed(() => contactFormStore.subject);
 const serviceValue = computed({
   get: () => contactFormStore.service,
   set: (value: string) => contactFormStore.updateService(value),
@@ -112,6 +127,11 @@ const nameValue = computed({
 const messageValue = computed({
   get: () => contactFormStore.message,
   set: (value: string) => contactFormStore.updateMessage(value),
+});
+
+const subjectValue = computed({ // Add this line
+  get: () => contactFormStore.subject,
+  set: (value: string) => contactFormStore.updateSubject(value),
 });
 
 // Update store state with form input values
@@ -139,9 +159,17 @@ const updateMessage = (event: Event) => {
   });
 };
 
+const updateSubject = (event: Event) => { // Add this function
+  contactFormStore.updateSubject((event.target as HTMLInputElement).value);
+  validateField('subject').then((result) => {
+    subjectValidity.value = result.valid;
+    contactFormStore.checkFormValidity();
+  });
+};
+
 // Watch changes to form validity
 watch(
-  [nameValidity, emailValidity, messageValidity],
+  [nameValidity, emailValidity, messageValidity, subjectValidity],
   ([newNameValidity, newEmailValidity, newMessageValidity]) => {
     isFormValid.value =
       newNameValidity && newEmailValidity && newMessageValidity;

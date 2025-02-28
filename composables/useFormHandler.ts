@@ -29,17 +29,27 @@ export function useFormHandler() {
     };
     return contactFormStore.validateMessage.call(state);
   });
+
+  defineRule('validateSubject', (value: string) => { // Add this rule
+    const state: ContactFormState = {
+      ...contactFormStore.$state,
+      subject: value,
+    };
+    return contactFormStore.validateSubject.call(state);
+  });
   
   // Form touched states
   const emailTouched = ref(false);
   const nameTouched = ref(false);
   const messageTouched = ref(false);
+  const subjectTouched = ref(false);
 
   // Form Validity states
   const isFormValid = ref(false);
   const nameValidity = ref(false);
   const emailValidity = ref(false);
   const messageValidity = ref(false);
+  const subjectValidity = ref(false);
 
   // Setup vee-validate
   const { validate, errors, defineField, validateField } = useForm({
@@ -47,12 +57,14 @@ export function useFormHandler() {
       email: 'validateEmail',
       name: 'validateName',
       message: 'validateMessage',
+      subject: 'validateSubject',
     },
   });
 
   const emailAttrs = defineField('email')[1];
   const nameAttrs = defineField('name')[1];
   const messageAttrs = defineField('message')[1];
+  const subjectAttrs = defineField('subject')[1];
 
   // Form submission handler
   const sendForm = async () => {
@@ -72,6 +84,7 @@ export function useFormHandler() {
             email: contactFormStore.email,
             service: contactFormStore.service,
             message: contactFormStore.message,
+            subject: contactFormStore.subject,
           }),
         });
 
@@ -102,6 +115,7 @@ export function useFormHandler() {
     emailTouched.value = false;
     nameTouched.value = false;
     messageTouched.value = false;
+    subjectTouched.value = false;
   };
 
   return {
@@ -109,16 +123,19 @@ export function useFormHandler() {
     emailTouched,
     nameTouched,
     messageTouched,
+    subjectTouched,
     errors,
     isFormValid,
     nameValidity,
     emailValidity,
     messageValidity,
+    subjectValidity,
     
     // Form attributes
     emailAttrs,
     nameAttrs,
     messageAttrs,
+    subjectAttrs,
     
     // Methods
     validate,

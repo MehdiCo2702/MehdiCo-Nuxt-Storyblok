@@ -51,16 +51,16 @@
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <!-- Service Overview -->
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          <blockquote
+          <div
             class="lg:col-span-2 bg-base-100 ring-1 ring-base-300 shadow-xl z-10 rounded-lg p-6 relative ms-auto w-full">
-            <span
+            <!-- <span
               class="icon-[tabler--quote] text-base-300/80 absolute -bottom-1 end-6 size-16 rotate-0 rtl:rotate-180"></span>
             <span
-              class="icon-[tabler--quote] text-base-300/80 absolute -top-1 start-6 size-16 rotate-180 rtl:rotate-0"></span>
+              class="icon-[tabler--quote] text-base-300/80 absolute -top-1 start-6 size-16 rotate-180 rtl:rotate-0"></span> -->
             <div class="relative z-[1] prose prose-lg max-w-none text-pretty">
               <GuiRichTextRenderer :text="serviceBeschreibung" />
             </div>
-          </blockquote>
+          </div>
 
           <!-- Booking Card -->
           <div class="lg:col-span-1">

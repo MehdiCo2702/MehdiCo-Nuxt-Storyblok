@@ -1,6 +1,6 @@
 <template>
   <div class="bg-base-100 ring-1 ring-base-300 shadow-lg w-full h-fit rounded-lg p-4 sm:p-6 my-8 sm:my-12 flex flex-1 flex-shrink flex-col gap-4">
-    <h2 class="text-lg sm:text-xl lg:text-2xl font-bold">Unsere Preisgarantie</h2>
+    <h2 class="text-lg sm:text-xl lg:text-2xl font-bold">Unsere Preisgarantien</h2>
     <div class="flex flex-1 flex-wrap gap-4 sm:gap-6 lg:gap-8 justify-start">
       <!-- Guarantee item 1 -->
       <div v-for="item in guaranteeItems" :key="item.title" class="flex flex-1 gap-2 sm:gap-4 justify-start">
