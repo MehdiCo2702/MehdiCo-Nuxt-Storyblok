@@ -11,7 +11,7 @@
 
       <GuiPriceGuarantee />
 
-      <div class="w-full flex flex-col gap-8">
+      <div class="w-full flex flex-col gap-8 items-center">
 
         <div class="grid grid-cols-1 gap-8 lg:grid-cols-2 xl:grid-cols-4 justify-self-center">
           <GuiConsultingWorkflowPhaseCard
