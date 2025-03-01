@@ -13,6 +13,7 @@
           v-for="service in services"
           :to="`/services/${standardizeTitle(service.title)}`"
           :key="service.title"
+          class="w-full"
         >
           <GuiServiceCard :service="service" />
         </NuxtLink>

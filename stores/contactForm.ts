@@ -108,7 +108,7 @@ export const useContactFormStore = defineStore({
       this.service = service;
     },
     updateAvailableServices(services: string[]) {
-      this.availableServices = services;
+      this.availableServices = ['Beratung', ...services];
     },
     resetForm() {
       this.name = '';

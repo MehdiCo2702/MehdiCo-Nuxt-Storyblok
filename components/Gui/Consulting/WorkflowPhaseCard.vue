@@ -6,7 +6,7 @@
         class="flex h-10 w-10 items-center justify-center rounded-full bg-primary text-white text-xl font-bold">{{ phaseNum }}</span>
     </div>
     <div
-      class="w-full max-w-xs sm:max-w-sm lg:max-w-md h-full md:pl-8 p-6 bg-base-100 ring-1 ring-base-300 shadow-lg rounded-lg">
+      class="w-full h-full md:pl-8 p-6 bg-base-100 ring-1 ring-base-300 shadow-lg rounded-lg">
       <div class="md:hidden mb-4 flex items-center">
         <span
           class="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-white text-lg font-bold mr-2">{{ phaseNum }}</span>

@@ -23,9 +23,8 @@
           />
         </div>
 
-        <!-- TODO: Make button choose service option "Beratung" -->
         <div class="flex justify-center">
-          <NuxtLink :to="Button.link.url" class="btn btn-lg btn-primary flex flex-col w-fit">
+          <NuxtLink :to="Button.link.url" v-on:click="contactStore.updateService('Beratung')" class="btn btn-lg btn-primary flex flex-col w-fit">
             <!-- <Icon name="mdi:email" class="mr-2" /> -->
             <p>{{ Button.title }}</p>
           </NuxtLink>
@@ -39,6 +38,8 @@
 
 <script setup lang="ts">
 import type { ConsultingProps } from '~/types/consultingTypes';
+
+const contactStore = useContactFormStore();
 
 const props = defineProps<ConsultingProps>();
 </script>

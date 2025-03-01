@@ -2,7 +2,7 @@
   <div
     class="bg-base-100 ring-1 ring-base-300 shadow-lg 
            p-4 sm:p-6 
-           w-full max-w-xs sm:max-w-sm lg:max-w-md
+           w-full sm:max-w-sm lg:max-w-md
            h-auto min-h-[16rem] sm:min-h-[18rem] lg:min-h-[20rem]
            rounded-lg hover:shadow-xl transition-shadow duration-300 
            hover:ring-2 hover:ring-info ring-opacity-50">
