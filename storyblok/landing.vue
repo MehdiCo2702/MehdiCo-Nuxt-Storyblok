@@ -13,10 +13,10 @@
     <div class="relative z-[5]">
       <div class="container mx-auto py-32 sm:py-48 lg:py-56">
         <div class="text-center max-w-3xl mx-auto">
-          <h1 class="text-4xl font-bold tracking-tight text-white sm:text-6xl">
+          <h1 class="text-2xl sm:text-4xl lg:text-6xl font-bold tracking-tight text-white">
             {{ blok.headline }}
           </h1>
-          <p class="mt-6 text-lg leading-8 text-primary-content px-6 sm:px-0" style="text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);">
+          <p class="mt-4 sm:mt-6 text-base sm:text-lg lg:text-xl leading-7 sm:leading-8 text-primary-content px-2 sm:px-6 lg:px-0" style="text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);">
             {{ blok.description }}
           </p>
           <div class="mt-6 sm:mt-8 md:mt-10 flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-x-6">

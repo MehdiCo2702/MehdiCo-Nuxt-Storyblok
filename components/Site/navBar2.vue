@@ -30,7 +30,7 @@
             </div>
 
           </div>
-          <!-- <SiteThemeSwitch v-if="$viewport.isGreaterOrEquals('desktop')" /> -->
+          <SiteThemeSwitch v-if="$viewport.isGreaterOrEquals('tablet')" />
         </div>
 
         <!-- Mobile menu -->
@@ -71,7 +71,7 @@
         
       </div>
     </div>
-    <div class="flex w-full justify-between px-4 sm:px-6 lg:px-8 items-center pb-2" v-if="$viewport.isGreaterOrEquals('tablet')">
+    <div class="flex w-full justify-between px-4 sm:px-6 lg:px-8 items-center pb-2" v-if="$viewport.isGreaterOrEquals('tablet') && navItems.length > 0">
       <div class="hidden md:flex items-center justify-between w-full space-x-8">
         <div class="flex items-center">
           <template v-for="item in navItems" :key="item.name">

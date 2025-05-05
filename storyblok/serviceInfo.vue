@@ -1,7 +1,7 @@
 <template>
   <div v-editable="blok">
 
-    <GuiQuickService :quickServices="quickServices" />
+    <GuiQuickService v-if="quickServices.length > 0" :quickServices="quickServices" />
 
     <section class="h-full">
       <!-- Cover Image -->
@@ -65,9 +65,9 @@
           <!-- Booking Card -->
           <div class="lg:col-span-1">
             <div class="bg-base-100 ring-1 ring-base-300 shadow-xl rounded-lg p-6 relative">
-              <h3 class="text-lg font-medium">{{ blok?.card_title }}</h3>
+              <h3 class="text-xl font-medium text-center">{{ blok?.card_title }}</h3>
               <div class="mt-4">
-                <div class="flex items-baseline justify-between">
+                <div v-if="blok.service_cost || blok.cost_type" class="flex items-baseline justify-between">
                   <span class="text-2xl font-semibold">€{{ blok?.service_cost }}</span>
                   <span class="text-md text-gray-500">{{ blok?.cost_type }}</span>
                 </div>
@@ -92,7 +92,7 @@
               </div>
 
               <!-- Features List -->
-              <div class="mt-6 border-t border-base-content/50 pt-6">
+              <div v-if="serviceGuarantee" class="mt-6 border-t border-base-content/50 pt-6">
                 <GuiRichTextRenderer :text="serviceGuarantee" />
               </div>
             </div>

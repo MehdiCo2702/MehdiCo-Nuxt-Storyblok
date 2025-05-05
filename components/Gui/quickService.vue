@@ -27,7 +27,7 @@
                 <p class="font-medium">
                   {{ service.Service_Name }}
                 </p>
-                <p class="text-sm text-base-content/60">€{{ service.Service_Price }} {{ service.Service_Billing_Method }}</p>
+                <p class="text-sm text-base-content/60">{{ service.Service_Price }} {{ service.Service_Billing_Method }}</p>
               </div>
             </div>
           </NuxtLink>
