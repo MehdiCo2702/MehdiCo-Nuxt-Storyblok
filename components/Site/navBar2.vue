@@ -30,7 +30,7 @@
             </div>
 
           </div>
-          <SiteThemeSwitch v-if="$viewport.isGreaterOrEquals('tablet')" />
+          <SiteThemeSwitch v-if="$viewport.isGreaterOrEquals('tablet') && navItems.length <= 0" />
         </div>
 
         <!-- Mobile menu -->
