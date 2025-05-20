@@ -20,10 +20,17 @@
 
         <!-- Main image -->
         <TransitionGroup :name="options?.transition || 'fade'">
-          <NuxtImg v-for="(image, idx) in images" :key="image.id" :src="image.src" :alt="image.alt"
+          <img
+            v-for="(image, idx) in images"
+            :key="image.id + '-' + idx + '-' + currentIndex + '-' + images.length"
+            :src="image.src"
+            :alt="image.alt"
             v-show="currentIndex === idx"
-            class="absolute inset-0 w-full h-full object-cover transition-opacity duration-300" @load="handleImageLoad"
-            @error="handleImageError" :class="{ 'opacity-0': loading }" />
+            class="absolute inset-0 w-full h-full object-cover transition-opacity duration-300"
+            @load="handleImageLoad"
+            @error="handleImageError"
+            :class="{ 'opacity-0': loading }"
+          />
         </TransitionGroup>
 
         <!-- Navigation arrows -->
@@ -202,7 +209,15 @@ onUnmounted(() => {
 watch(() => props.images, () => {
   loading.value = true
   error.value = false
+  currentIndex.value = 0
 }, { deep: true })
+
+// Watch for currentIndex changes to reset loading/error for each image
+watch(currentIndex, () => {
+    loading.value = true
+    error.value = false
+  }
+)
 </script>
 
 <style scoped>
