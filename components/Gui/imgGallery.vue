@@ -1,79 +1,82 @@
 <template>
-  <div class="relative w-full" ref="galleryRef" tabindex="0" @keydown="handleKeyPress" @mousedown="handleDragStart"
-    @mousemove="handleDragMove" @mouseup="handleDragEnd" @mouseleave="handleDragEnd" @touchstart="handleDragStart"
-    @touchmove="handleDragMove" @touchend="handleDragEnd">
+  <div class="relative w-full focus:outline-none" ref="galleryRef" tabindex="0"
+    @keydown="handleKeyPress">
     <!-- Main display area -->
     <div class="relative overflow-hidden rounded-xl bg-base-100 ring-1 ring-base-300 shadow-xl">
       <div class="relative aspect-[16/9] w-full">
         <!-- Loading indicator -->
-        <div v-if="loading" class="absolute inset-0 flex items-center justify-center bg-base-200/50">
+        <div v-if="isLoading" class="absolute inset-0 flex items-center justify-center bg-base-200/70 z-20">
           <div class="animate-spin rounded-full h-12 w-12 border-4 border-primary border-t-transparent"></div>
         </div>
-
         <!-- Error state -->
-        <div v-if="error" class="absolute inset-0 flex items-center justify-center bg-base-200">
+        <div v-if="hasError" class="absolute inset-0 flex items-center justify-center bg-base-200 z-20">
           <div class="text-error text-center">
             <Icon name="mdi:alert-circle" class="text-2xl mb-2" />
             <p>Failed to load image</p>
           </div>
         </div>
-
-        <!-- Main image -->
-        <TransitionGroup :name="options?.transition || 'fade'">
-          <img
-            v-for="(image, idx) in images"
-            :key="image.id + '-' + idx + '-' + currentIndex + '-' + images.length"
-            :src="image.src"
-            :alt="image.alt"
-            v-show="currentIndex === idx"
-            class="absolute inset-0 w-full h-full object-cover transition-opacity duration-300"
-            @load="handleImageLoad"
-            @error="handleImageError"
-            :class="{ 'opacity-0': loading }"
+        <!-- Main image with transition -->
+        <transition :name="transitionName" @mousedown="handleDragStart" @mousemove="handleDragMove" @mouseup="handleDragEnd" @mouseleave="handleDragEnd"
+          @touchstart="handleDragStart" @touchmove="handleDragMove" @touchend="handleDragEnd" @before-enter="isTransitioning = true" @after-enter="isTransitioning = false">
+          <NuxtImg
+            v-if="activeImage"
+            :key="activeImage.src + '-' + currentIndex"
+            :src="activeImage.src"
+            :alt="activeImage.alt || ''"
+            class="w-full h-full object-cover absolute inset-0"
+            draggable="false"
+            @load="() => handleImageLoad(currentIndex)"
+            @error="() => handleImageError(currentIndex)"
+            :class="[
+              { 'opacity-0': isLoading },
+              { 'cursor-grab': !isDragging && !isSingleImage },
+              { 'cursor-grabbing': isDragging && !isSingleImage }
+            ]"
           />
-        </TransitionGroup>
-
-        <!-- Navigation arrows -->
-        <div class="relative h-full z-20">
-
-          <!-- toggle autoplay -->
-          <div class="tooltip">
-            <button @click="toggleAutoplay" :class="[
-              'tooltip-toggle btn btn-accent btn-square m-4',
-              $viewport.isLessThan('tablet') ? 'btn-sm' : ''
-            ]" aria-label="Tooltip">
-              <Icon :name="autoplayInterval ? 'mdi:pause' : 'mdi:play'" :class="[
-                'text-white',
-                $viewport.isLessThan('tablet') ? 'w-6 h-6' : 'w-8 h-8'
-              ]" />
-            </button>
-            <span class="tooltip-content tooltip-shown:opacity-100 tooltip-shown:visible" role="tooltip">
-              <span class="tooltip-body">
-                {{ autoplayInterval ? 'Autoplay anhalten' : 'Autoplay wiedergeben' }}
+        </transition>
+        <!-- Controls overlay -->
+        <div v-if="!isSingleImage" class="absolute inset-0 z-10 flex items-center justify-between pointer-events-none">
+          <!-- Autoplay toggle button -->
+          <div class="absolute top-4 left-4 pointer-events-auto">
+            <div class="tooltip">
+              <button @click="toggleAutoplay"
+                :class="['tooltip-toggle btn btn-primary btn-square', $viewport?.isLessThan?.('tablet') ? 'btn-sm' : '']"
+                aria-label="Tooltip">
+                <Icon :name="autoplayActive ? 'mdi:pause' : 'mdi:play'" :class="[
+                  'text-white',
+                  $viewport?.isLessThan?.('tablet') ? 'w-6 h-6' : 'w-8 h-8'
+                ]" />
+              </button>
+              <span class="tooltip-content tooltip-shown:opacity-100 tooltip-shown:visible" role="tooltip">
+                <span class="tooltip-body">
+                  {{ autoplayActive ? 'Autoplay anhalten' : 'Autoplay wiedergeben' }}
+                </span>
               </span>
-            </span>
+            </div>
           </div>
-
-          <button @click="prev"
-            class="absolute left-4 top-1/2 -translate-y-1/2 btn btn-circle btn-primary active:focus:scale-100"
-            aria-label="Previous image">
-            <Icon name="mdi:chevron-left" class="w-8 h-8 text-white" />
-          </button>
+          <!-- Navigation arrows -->
           <button @click="next"
-            class="absolute right-4 top-1/2 -translate-y-1/2 btn btn-circle btn-primary active:focus:scale-100"
+            class="pointer-events-auto absolute right-4 top-1/2 -translate-y-1/2 justify-center btn btn-circle btn-primary active:focus:scale-100"
             aria-label="Next image">
             <Icon name="mdi:chevron-right" class="w-8 h-8 text-white" />
+          </button>
+          <button @click="prev"
+            class="pointer-events-auto absolute left-4 top-1/2 -translate-y-1/2 btn btn-circle btn-primary active:focus:scale-100"
+            aria-label="Previous image">
+            <Icon name="mdi:chevron-left" class="w-8 h-8 text-white" />
           </button>
         </div>
       </div>
     </div>
-
     <!-- Thumbnails -->
-    <div class="mt-4 flex gap-2 overflow-x-auto p-2">
+    <div class="mt-4 flex gap-2 overflow-x-auto p-2 scrollbar-thin scrollbar-thumb-gray-400 scrollbar-track-gray-200">
       <button v-for="(image, idx) in images" :key="image.id" @click="setCurrentIndex(idx)"
-        class="relative flex-shrink-0 w-20 h-20 rounded-lg overflow-hidden focus:outline-none focus:ring-2 focus:ring-primary"
-        :class="{ 'ring-2 ring-primary': currentIndex === idx }" :aria-label="'View ' + image.alt">
-        <NuxtImg :src="image.thumbnail || image.src" :alt="image.alt"
+        class="flex-shrink-0 w-20 h-20 rounded-lg overflow-hidden focus:outline-none transition duration-200"
+        :class="currentIndex === idx ? 'ring-2 ring-blue-500' : 'opacity-70 hover:opacity-100'"
+        :aria-label="`View ${image.alt || 'image ' + (idx + 1)}`"
+        :aria-current="currentIndex === idx">
+        <NuxtImg :src="image.thumbnail || image.src" :alt="image.alt || ''"
+          draggable="false"
           class="w-full h-full object-cover transition-opacity duration-200"
           :class="{ 'opacity-50': currentIndex !== idx }" />
       </button>
@@ -82,46 +85,50 @@
 </template>
 
 <script setup lang="ts">
-interface Image {
-  id: number | string
-  src: string
-  alt: string
-  thumbnail?: string
-}
-
-interface GalleryOptions {
-  autoplay?: boolean
-  interval?: number
-  transition?: 'fade' | 'slide'
-}
+import type { GalleryImage, GalleryOptions } from '~/types/gallery'
 
 const props = defineProps<{
-  images: Image[]
-  options?: GalleryOptions
+  images: GalleryImage[];
+  options?: GalleryOptions;
 }>()
 
-const currentIndex = ref(0)
-const loading = ref(true)
-const error = ref(false)
-const galleryRef = ref<HTMLElement | null>(null)
-const autoplayInterval = ref<NodeJS.Timeout | null>(null)
+// Merge user options with defaults
+const mergedOptions = computed<Required<GalleryOptions>>(() => ({
+  initialIndex: 0,
+  autoplay: false,
+  interval: 5000,
+  transition: 'fade',
+  ...props.options
+}))
 
-// Drag handling
+const images = computed(() => props.images)
+const isSingleImage = computed(() => images.value.length === 1)
+const currentIndex = ref(mergedOptions.value.initialIndex)
+const imageLoadStatus = ref<Record<number, boolean>>({})
+const imageErrorStatus = ref<Record<number, boolean>>({})
+const galleryRef = ref<HTMLElement | null>(null)
+const autoplayActive = ref(!!mergedOptions.value.autoplay)
+const autoplayTimer = ref<NodeJS.Timeout | null>(null)
+const activeImage = computed(() => images.value[currentIndex.value])
+const slideDirection = ref<'left' | 'right'>('left')
+const isTransitioning = ref(false)
+
+// Drag/touch logic
 const isDragging = ref(false)
 const startX = ref(0)
 const dragThreshold = 50
 
 const handleDragStart = (e: MouseEvent | TouchEvent) => {
+  if (isSingleImage.value) return
   isDragging.value = true
   startX.value = e instanceof MouseEvent ? e.clientX : e.touches[0].clientX
 }
 
 const handleDragMove = (e: MouseEvent | TouchEvent) => {
+  if (isSingleImage.value) return
   if (!isDragging.value) return
-
   const currentX = e instanceof MouseEvent ? e.clientX : e.touches[0].clientX
   const diff = currentX - startX.value
-
   if (Math.abs(diff) >= dragThreshold) {
     if (diff > 0) {
       prev()
@@ -136,28 +143,83 @@ const handleDragEnd = () => {
   isDragging.value = false
 }
 
+// Computed properties for loading and error states
+const isLoading = computed(() => {
+  return !imageLoadStatus.value[currentIndex.value]
+})
+
+const hasError = computed(() => {
+  return !!imageErrorStatus.value[currentIndex.value]
+})
+
+// Pre-load initial image
+onMounted(() => {
+  if (images.value.length > 0) {
+    preloadImage(currentIndex.value)
+  }
+  if (mergedOptions.value.autoplay) {
+    startAutoplay()
+  }
+  if (galleryRef.value) {
+    galleryRef.value.focus({ preventScroll: true })
+  }
+})
+
+onUnmounted(() => {
+  pauseAutoplay()
+})
+
+// Preload helper
+function preloadImage(idx: number) {
+  if (!images.value[idx]) return
+  if (imageLoadStatus.value[idx]) return // Already loaded
+  const img = new window.Image()
+  img.src = images.value[idx].src
+  img.onload = () => handleImageLoad(idx)
+  img.onerror = () => handleImageError(idx)
+}
+
 // Navigation methods
 const next = () => {
-  currentIndex.value = (currentIndex.value + 1) % props.images.length
+  if (isTransitioning.value) return
+  pauseAutoplay()
+  slideDirection.value = 'left'
+  currentIndex.value = (currentIndex.value + 1) % images.value.length
+  resetAutoplayIfActive()
 }
 
 const prev = () => {
-  currentIndex.value = currentIndex.value === 0 ? props.images.length - 1 : currentIndex.value - 1
+  if (isTransitioning.value) return
+  pauseAutoplay()
+  slideDirection.value = 'right'
+  currentIndex.value = (currentIndex.value - 1 + images.value.length) % images.value.length
+  resetAutoplayIfActive()
 }
 
 const setCurrentIndex = (index: number) => {
+  if (isTransitioning.value) return
+  pauseAutoplay()
+  slideDirection.value = index > currentIndex.value ? 'left' : 'right'
   currentIndex.value = index
+  resetAutoplayIfActive()
 }
 
-// Image loading handlers
-const handleImageLoad = () => {
-  loading.value = false
-  error.value = false
+const transitionName = computed(() => {
+  if (mergedOptions.value.transition === 'slide') {
+    return slideDirection.value === 'left' ? 'slide-left' : 'slide-right'
+  }
+  return mergedOptions.value.transition
+})
+
+// Image handling
+const handleImageLoad = (idx: number) => {
+  imageLoadStatus.value = { ...imageLoadStatus.value, [idx]: true }
+  imageErrorStatus.value = { ...imageErrorStatus.value, [idx]: false }
 }
 
-const handleImageError = () => {
-  loading.value = false
-  error.value = true
+const handleImageError = (idx: number) => {
+  imageLoadStatus.value = { ...imageLoadStatus.value, [idx]: true } // Mark as loaded to remove loading spinner
+  imageErrorStatus.value = { ...imageErrorStatus.value, [idx]: true }
 }
 
 // Keyboard navigation
@@ -169,78 +231,138 @@ const handleKeyPress = (e: KeyboardEvent) => {
     case 'ArrowRight':
       next()
       break
+    case ' ': // Space
+      toggleAutoplay()
+      e.preventDefault()
+      break
   }
 }
 
 // Autoplay functionality
 const startAutoplay = () => {
-  if (props.options?.autoplay && props.options.interval) {
-    autoplayInterval.value = setInterval(() => {
-      next()
-    }, props.options.interval)
+  if (autoplayTimer.value) clearInterval(autoplayTimer.value)
+  autoplayTimer.value = setInterval(() => {
+    currentIndex.value = (currentIndex.value + 1) % images.value.length
+  }, mergedOptions.value.interval)
+  autoplayActive.value = true
+}
+
+const pauseAutoplay = () => {
+  if (autoplayTimer.value) {
+    clearInterval(autoplayTimer.value)
+    autoplayTimer.value = null
   }
 }
 
-const stopAutoplay = () => {
-  if (autoplayInterval.value) {
-    clearInterval(autoplayInterval.value)
-    autoplayInterval.value = null
-  }
-}
-
-const toggleAutoplay = () => {
-  if (autoplayInterval.value) {
-    stopAutoplay()
-  } else {
+const resetAutoplayIfActive = () => {
+  if (autoplayActive.value) {
     startAutoplay()
   }
 }
 
-// Lifecycle hooks
-onMounted(() => {
-  startAutoplay()
-})
+const toggleAutoplay = () => {
+  if (autoplayActive.value) {
+    pauseAutoplay()
+    autoplayActive.value = false
+  } else {
+    startAutoplay()
+    autoplayActive.value = true
+  }
+}
 
-onUnmounted(() => {
-  stopAutoplay()
-})
-
-// Watch for props changes
-watch(() => props.images, () => {
-  loading.value = true
-  error.value = false
-  currentIndex.value = 0
+// Watch for options changes
+watch(() => props.options, (newOptions) => {
+  // If options change, update autoplay and interval
+  if (newOptions?.autoplay) {
+    autoplayActive.value = true
+    startAutoplay()
+  } else {
+    autoplayActive.value = false
+    pauseAutoplay()
+  }
+  if (typeof newOptions?.initialIndex === 'number') {
+    currentIndex.value = newOptions.initialIndex
+  }
 }, { deep: true })
 
-// Watch for currentIndex changes to reset loading/error for each image
-watch(currentIndex, () => {
-    loading.value = true
-    error.value = false
+// Watch for images changes
+watch(images, () => {
+  imageLoadStatus.value = {}
+  imageErrorStatus.value = {}
+  if (currentIndex.value >= images.value.length) {
+    currentIndex.value = 0
   }
-)
+  if (images.value.length > 0) {
+    preloadImage(currentIndex.value)
+  }
+}, { deep: true })
+
+// Watch for currentIndex changes to preload image
+watch(currentIndex, (newIdx) => {
+  preloadImage(newIdx)
+})
+
+// Watch for interval changes
+watch(() => mergedOptions.value.interval, () => {
+  if (autoplayActive.value) {
+    resetAutoplayIfActive()
+  }
+})
 </script>
 
 <style scoped>
 .fade-enter-active,
 .fade-leave-active {
-  transition: opacity 0.3s ease;
+  transition: opacity 0.5s ease;
 }
-
 .fade-enter-from,
 .fade-leave-to {
   opacity: 0;
 }
-
-.slide-enter-active,
-.slide-leave-active {
-  transition: transform 0.5s ease;
+.slide-left-enter-active,
+.slide-left-leave-active {
+  transition: transform 0.5s ease, opacity 0.5s ease;
+  position: absolute;
+  width: 100%;
+  height: 100%;
 }
-
-.slide-enter-from {
+.slide-left-enter-from {
   transform: translateX(100%);
+  opacity: 0;
+}
+.slide-left-leave-to {
+  transform: translateX(-100%);
+  opacity: 0;
 }
 
-.slide-leave-to {
+.slide-right-enter-active,
+.slide-right-leave-active {
+  transition: transform 0.5s ease, opacity 0.5s ease;
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+.slide-right-enter-from {
   transform: translateX(-100%);
+  opacity: 0;
+}
+.slide-right-leave-to {
+  transform: translateX(100%);
+  opacity: 0;
+}
+/* Hide scrollbar for webkit browsers */
+::-webkit-scrollbar {
+  height: 4px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #555;
 }
 </style>
