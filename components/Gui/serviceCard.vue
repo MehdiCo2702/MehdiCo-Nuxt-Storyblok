@@ -25,6 +25,7 @@ interface Service {
   icon_name: string
   title: string
   description: string
+  link: string
 }
 
 defineProps({

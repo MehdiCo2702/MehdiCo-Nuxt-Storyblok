@@ -14,17 +14,17 @@
 
             <div class="flex items-center justify-between w-full space-x-8">
               <div v-for="page in combinedStories" :key="page.slug">
-                <NuxtLink v-if="!page.nested" :to="page.path" :class="[
+                <NuxtLink v-if="!page.nested" :to="page.path" :class=" [
                   `nav-link relative py-2 font-medium 
                   text-base-content hover:text-primary 
                   transition-all duration-300`,
                   { 'text-primary nav-link-active': isActivePage(page.slug) }
                 ]">
-                  {{ page.slug === 'faq' ? 'FAQ' : capitalize(page.slug) }}
+                  {{ page.slug === 'faq' ? 'FAQ' : page.name }}
                   <span class="nav-line"></span>
                 </NuxtLink>
-                <GuiDropDownNav v-else :title="capitalize(page.slug)"
-                  :items="page.stories?.map(story => ({ slug: story.slug, label: capitalize(story.slug) })) || []" />
+                <GuiDropDownNav v-else :title="page.name"
+                  :items="page.stories?.map(story => ({ slug: story.slug, label: story.name })) || []" />
               </div>
 
             </div>
@@ -238,31 +238,33 @@ function processStories() {
   // Process the stories to create navigation menu items
   if (navStories.value.length > 0) {
     const processedStories = navStories.value.map((story) => ({
+      name: story.name,
       slug: story.slug,
       path: story.path,
       tag_list: story.tag_list || [],
-      nested: story.tag_list?.length > 0
+      nested: story.tag_list?.length > 0,
     }));
+    
 
     /**
      * ! USING BETTER COMMENTS VS-CODE EXTENSION
      * ? Creates a nested menu structure based on tags from a list of stories.
-     * 
+     *
      * * This function processes an array of stories and organizes them into a nested
      * * menu where each tag serves as a key, and the associated value is an array of
-     * * stories that contain that tag.
-     * 
-     * ? @param {Story[]} processedStories - The array of stories to process.
-     * ? @returns {Record<string, Story[]>} - An object where each key is a tag and the value is an array of stories associated with that tag.
-     * 
+     * * stories that contain that tag. Each story now includes a 'name' property.
+     *
+     * ? @param {Story[]} processedStories - The array of stories to process. Each story has { name, slug, path, tag_list, nested }.
+     * ? @returns {Record<string, Story[]>} - An object where each key is a capitalized tag and the value is an array of stories associated with that tag.
+     *
      * * Example:
-     * 
+     *
      * const processedStories = [
-     *   { slug: 'story-1', path: '/story-1', tag_list: ['technology', 'vue'] },
-     *   { slug: 'story-2', path: '/story-2', tag_list: ['technology', 'react'] },
-     *   { slug: 'story-3', path: '/story-3', tag_list: ['design'] },
+     *   { name: 'Story 1', slug: 'story-1', path: '/story-1', tag_list: ['technology', 'vue'], nested: false },
+     *   { name: 'Story 2', slug: 'story-2', path: '/story-2', tag_list: ['technology', 'react'], nested: false },
+     *   { name: 'Story 3', slug: 'story-3', path: '/story-3', tag_list: ['design'], nested: false },
      * ];
-     * 
+     *
      * const nestedMenu = processedStories.reduce((acc: Record<string, Story[]>, story: Story) => {
      *   story.tag_list.forEach((tag) => {
      *     const capitalizedTag = capitalize(tag);
@@ -273,21 +275,21 @@ function processStories() {
      *   });
      *   return acc;
      * }, {});
-     * 
+     *
      * * Result:
      * {
-     *   technology: [
-     *     { slug: 'story-1', path: '/story-1', tag_list: ['technology', 'vue'] },
-     *     { slug: 'story-2', path: '/story-2', tag_list: ['technology', 'react'] },
+     *   Technology: [
+     *     { name: 'Story 1', slug: 'story-1', path: '/story-1', tag_list: ['technology', 'vue'], nested: false },
+     *     { name: 'Story 2', slug: 'story-2', path: '/story-2', tag_list: ['technology', 'react'], nested: false },
      *   ],
-     *   vue: [
-     *     { slug: 'story-1', path: '/story-1', tag_list: ['technology', 'vue'] },
+     *   Vue: [
+     *     { name: 'Story 1', slug: 'story-1', path: '/story-1', tag_list: ['technology', 'vue'], nested: false },
      *   ],
-     *   react: [
-     *     { slug: 'story-2', path: '/story-2', tag_list: ['technology', 'react'] },
+     *   React: [
+     *     { name: 'Story 2', slug: 'story-2', path: '/story-2', tag_list: ['technology', 'react'], nested: false },
      *   ],
-     *   design: [
-     *     { slug: 'story-3', path: '/story-3', tag_list: ['design'] },
+     *   Design: [
+     *     { name: 'Story 3', slug: 'story-3', path: '/story-3', tag_list: ['design'], nested: false },
      *   ],
      * }
      */
@@ -304,6 +306,7 @@ function processStories() {
 
     // Function to separate normal pages from nested menu
     const normalPages = processedStories.filter((story) => !story.tag_list?.includes('services')).map((story) => ({
+      name: story.name,
       slug: story.slug,
       path: story.slug.toLowerCase() === 'home' ? '/' : `/${story.slug}`,
       tag_list: story.tag_list,
@@ -313,7 +316,13 @@ function processStories() {
     // Combine normal pages and nested menu
     const combinedPages = [
       ...normalPages,
-      { slug: 'services', tag_list: ['services'], nested: true, stories: nestedMenu['Services'] || [] }
+      {
+        name: 'Services',
+        slug: 'services',
+        tag_list: ['services'],
+        nested: true,
+        stories: nestedMenu['Services'] || []
+      }
     ];
 
     // Sort combined pages to ensure Home is first, Services nested button is second, FAQ is uppercase, and others follow
@@ -328,11 +337,6 @@ function processStories() {
     });
 
     // Set the combined pages
-    // normalStories.value = combinedPages.filter(page => !page.nested);
-    // nestedStories.value = combinedPages.filter(page => page.nested).reduce((acc, page) => {
-    //   acc[page.slug] = page.stories;
-    //   return acc;
-    // }, {});
     combinedStories.value = combinedPages;
     storiesStore.combinedStories = combinedPages;
   }
@@ -343,7 +347,6 @@ onMounted(() => {
 
   handleSectionObserving();
   processStories();
-
 })
 
 onUnmounted(() => {

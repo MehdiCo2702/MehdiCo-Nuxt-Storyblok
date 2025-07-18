@@ -2,6 +2,7 @@ import { defineStore } from 'pinia'
 import piniaPluginPersistedstate from 'pinia-plugin-persistedstate'
 
 export interface Story {
+  name: string;
   slug: string;
   path?: string;
   tag_list: string[];

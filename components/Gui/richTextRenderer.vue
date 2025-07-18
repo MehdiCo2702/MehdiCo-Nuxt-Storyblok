@@ -3,8 +3,7 @@
 </template>
 
 <script setup lang="ts">
-
-const props = defineProps({ text: String });
+defineProps({ text: String });
 </script>
 
 <style scoped lang="scss">

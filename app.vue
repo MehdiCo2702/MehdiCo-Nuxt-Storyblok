@@ -48,13 +48,9 @@ async function fetchStories() {
       version: 'draft',
     });
 
-    // console.log('Fetched stories:', stories.stories[2]);
-    // find story with name home (dont mind the case) and console log it
-    // const homeStory = stories.stories.find((story: Story) => story.slug.toLowerCase() === 'home');
-    // storiesStore.updateHomeStory(homeStory);
-
     // Process fetched stories
     const mappedStories = stories.stories.map((story: Story) => ({
+      name: story.name,
       slug: story.slug,
       path: story.path,
       tag_list: story.tag_list,
@@ -78,10 +74,8 @@ async function fetchStories() {
     if (storiesToAdd.length > 0 || storiesToRemove.length > 0) {
       await storiesStore.updateStoriesState(mappedStories)
       loadingStore.setLoading(false);
-      console.log('Stories updated');
       loadingStore.setShowSuccess(true, 'Stories updated successfully.')
     } else {
-      console.log('No changes in stories');
       loadingStore.setLoading(false)
     }
   } catch (error) {

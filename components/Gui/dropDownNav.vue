@@ -38,7 +38,7 @@
           <NuxtLink
             v-for="item in items"
             :key="item.slug"
-            :to="item.to || '/' + item.slug"
+            :to="item.to || '/service/' + item.slug"
             class="nav-link relative block px-4 py-2 rounded-t-lg w-full text-sm transition-all duration-300 ease-out"
             :class="[
               isActive(item) 
