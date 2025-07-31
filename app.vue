@@ -36,7 +36,7 @@ const notificationStore = useNotificationStore();
 
 navigationStore.setSide('left')
 navigationStore.setAnimationType('push')
-const showOverlay = ref(true);
+const showOverlay = ref(false);
 const handleNotificationClose = notificationStore.closeNotification;
 const { sendForm } = useFormHandler();
 
