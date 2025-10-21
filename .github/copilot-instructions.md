@@ -36,17 +36,23 @@ components/
 
 ## Development Workflows
 
+### Package Manager
+This project uses **Bun** as the package manager. Use `bun` commands instead of `npm`.
+
 ### Running the Project
 ```bash
 # Standard development (HTTP)
-npm run dev
+bun run dev
 
 # HTTPS with local certs (requires localhost.pem & localhost-key.pem)
-npm run dev-ssl
+bun run dev-ssl
 
 # Production build
-npm run build
-npm run preview
+bun run build
+bun run preview
+
+# Install dependencies
+bun install
 ```
 
 ### Environment Variables
