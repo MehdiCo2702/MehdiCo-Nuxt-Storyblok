@@ -34,6 +34,11 @@ export default defineNuxtConfig({
     }
   }),
 
+  // Nitro configuration for Vercel
+  nitro: {
+    preset: 'vercel',
+  },
+
   modules: [
     '@storyblok/nuxt',
     '@nuxtjs/tailwindcss',

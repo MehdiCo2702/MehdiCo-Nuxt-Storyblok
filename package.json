@@ -20,7 +20,6 @@
     "@nuxtjs/sitemap": "^7.4.7",
     "@nuxtjs/tailwindcss": "^6.11.4",
     "@storyblok/nuxt": "^6.0.4",
-    "@unhead/vue": "^2.0.5",
     "autoprefixer": "^10.4.20",
     "flyonui": "^1.1.0",
     "nuxt": "^3.13.0",
@@ -42,6 +41,9 @@
     "@vee-validate/nuxt": "^4.15.0",
     "caniuse-lite": "^1.0.30001680",
     "nuxt-headlessui": "^1.2.0",
-    "nuxt-icon-tw": "^1.0.0"
+    "nuxt-icon-tw": "^1.0.0",
+    "sharp": "^0.34.5",
+    "unhead": "^2.1.1",
+    "@unhead/vue": "^2.1.1"
   }
 }
