@@ -23,11 +23,23 @@ const config = useRuntimeConfig();
 const version: 'published' | 'draft' | undefined = config.public.storyBlokVersion as 'published' | 'draft' | undefined;
 const story = await useAsyncStoryblok(id as string, { version: version })
 
-const title = (typeof route.params.id === 'string' ? route.params.id.charAt(0).toUpperCase() + route.params.id.slice(1).toLowerCase() : '')
+// Format title from ID to keep it clean and uniform
+let formattedTitle = (typeof id === 'string' ? id.charAt(0).toUpperCase() + id.slice(1).toLowerCase() : '')
 
-useHead({
-  title: `${title} - `,
-})
+// Restore German umlauts
+formattedTitle = formattedTitle
+  .replace(/ae/g, 'ä')
+  .replace(/oe/g, 'ö')
+  .replace(/ue/g, 'ü')
+  .replace(/Ae/g, 'Ä')
+  .replace(/Oe/g, 'Ö')
+  .replace(/Ue/g, 'Ü')
+
+if (story.value && story.value.content && !story.value.content.seo_title) {
+  story.value.content.seo_title = formattedTitle
+}
+
+useStoryblokSeo(story.value)
 </script>
 
 <template>

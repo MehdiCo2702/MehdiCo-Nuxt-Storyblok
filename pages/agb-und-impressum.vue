@@ -43,9 +43,7 @@ const agbBlok = story?.value.content?.body?.find((blok: any) => blok.component =
 const impressumBlok = story?.value.content?.body?.find((blok: any) => blok.component === 'impressum');
 const footerBlok = story?.value.content?.footer?.[0];
 
-useHead({
-  title: 'AGB & Impressum - ',
-});
+useStoryblokSeo(story.value)
 </script>
 
 <style scoped>
