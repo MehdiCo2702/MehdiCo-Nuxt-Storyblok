@@ -120,6 +120,15 @@ When adding new Storyblok components:
 - Service area data: `assets/berlin-brandenburg.json` with GeoJSON regions
 - Region utilities: `utils/leafletRegions.ts` for processing
 
+### SEO Integration (Nuxt SEO + Storyblok)
+- **Nuxt SEO modules**: Sitemap, Robots, Schema.org, SEO Utils (see `NUXT_SEO_SETUP.md` for full guide)
+- **SEO composable**: `useStoryblokSeo()` extracts SEO data from Storyblok stories and applies it
+- **Usage pattern**: Call `useStoryblokSeo(story.value)` in page `<script setup>` after fetching story
+- **Storyblok fields**: Add `seo_title`, `seo_description`, `og_image`, `keywords`, `robots` fields to content types
+- **Site config**: Global SEO settings in `nuxt.config.ts` under `site: { url, name, description, defaultLocale }`
+- **Sitemap generation**: Auto-generates for static pages; use `server/api/__sitemap__/urls.ts` for dynamic routes
+- **Fallback logic**: SEO fields fall back to story name/content if not provided in Storyblok
+
 ## Common Pitfalls
 
 1. **Storyblok version**: Always use `config.public.storyBlokVersion` from runtime config, not hardcoded 'draft'

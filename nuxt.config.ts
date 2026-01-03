@@ -47,8 +47,67 @@ export default defineNuxtConfig({
     '@formkit/auto-animate',
     '@vee-validate/nuxt',
     'nuxt-nodemailer',
-    '@hypernym/nuxt-anime'
+    '@hypernym/nuxt-anime',
+    '@nuxtjs/seo',
+    '@nuxtjs/sitemap',
+    '@nuxtjs/robots',
+    'nuxt-og-image',
+    'nuxt-schema-org'
   ],
+
+  // Nuxt SEO Site Config - shared configuration for all SEO modules
+  site: {
+    url: 'https://www.mehdi-co.com',
+    name: 'MehdiCo',
+    description: 'Ihr vertrauenswürdiger Partner für Umzugs- und Handwerksdienstleistungen',
+    defaultLocale: 'de',
+  },
+
+  // Sitemap configuration
+  sitemap: {
+    enabled: true,
+    strictNuxtContentPaths: true,
+    autoLastmod: true,
+    sitemaps: true,
+  },
+
+  // Robots configuration
+  robots: {
+    enabled: true,
+    allow: ['/'],
+    disallow: ['/emailpreview'],
+  },
+
+  // Schema.org configuration for organization identity
+  schemaOrg: {
+    identity: {
+      type: 'Organization',
+      name: 'MehdiCo',
+      url: 'https://www.mehdi-co.com',
+      logo: 'https://www.mehdi-co.com/logo.png', // Update with actual logo path
+      description: 'Ihr vertrauenswürdiger Partner für Umzugs- und Handwerksdienstleistungen in Berlin und Brandenburg',
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'Berlin',
+        addressRegion: 'Berlin',
+        addressCountry: 'DE',
+      },
+      areaServed: [
+        { '@type': 'City', name: 'Berlin' },
+        { '@type': 'State', name: 'Brandenburg' },
+      ],
+    },
+  },
+
+  // OG Image configuration
+  ogImage: {
+    enabled: true,
+    defaults: {
+      component: 'MehdiCo', // Default template
+      width: 1200,
+      height: 630,
+    },
+  },
 
   runtimeConfig: {
     nmUser: process.env.NUXT_nmUser,
@@ -58,6 +117,7 @@ export default defineNuxtConfig({
     nmSecure: process.env.NUXT_nmSecure,
     public: {
       storyBlokVersion: process.env.NUXT_storyBlokVersion,
+      siteUrl: 'https://www.mehdi-co.com',
     }
   },
 
@@ -115,9 +175,8 @@ export default defineNuxtConfig({
       meta: [
         { charset: 'utf-8' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-        { hid: 'description', name: 'description', content: 'Mehdi-Co - Ihr vertrauenswürdiger Partner für Umzugs- und Handwerksdienstleistungen' },
         { name: 'keywords', content: 'Umzug, Küchenmontage, Malerarbeiten, Laminatverlegung, Entrümpelung, Sanitärarbeiten, Schränke, Schlafzimmer, Abfallentsorgung, Trockenbau, An- und Verkauf, Elektriker-Dienste' },
-        { name: 'author', content: ['Mehdi-Co', 'Fadel Mehdi'] },
+        { name: 'author', content: 'Fadel Mehdi' },
         { property: 'og:title', content: 'Mehdi-Co' },
         { property: 'og:description', content: 'Mehdi-Co - Ihr vertrauenswürdiger Partner für Umzugs- und Handwerksdienstleistungen' },
         { property: 'og:image', content: '/logoHeart.svg' },
