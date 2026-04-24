@@ -23,6 +23,7 @@
     "autoprefixer": "^10.4.20",
     "flyonui": "^1.1.0",
     "nuxt": "^3.13.0",
+    "nuxt-gtag": "4.1.0",
     "nuxt-nodemailer": "^1.1.2",
     "nuxt-og-image": "5.1.12",
     "nuxt-schema-org": "5.0.9",

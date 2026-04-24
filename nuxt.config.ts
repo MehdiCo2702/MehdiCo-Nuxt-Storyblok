@@ -57,7 +57,8 @@ export default defineNuxtConfig({
     '@nuxtjs/sitemap',
     '@nuxtjs/robots',
     'nuxt-og-image',
-    'nuxt-schema-org'
+    'nuxt-schema-org',
+    'nuxt-gtag'
   ],
 
   // Nuxt SEO Site Config - shared configuration for all SEO modules
@@ -120,6 +121,7 @@ export default defineNuxtConfig({
     nmHost: process.env.NUXT_nmHost,
     nmPort: process.env.NUXT_nmPort,
     nmSecure: process.env.NUXT_nmSecure,
+    gtagId: process.env.NUXT_gtagId,
     public: {
       storyBlokVersion: process.env.NUXT_storyBlokVersion,
       siteUrl: 'https://www.mehdi-co.com',
@@ -135,6 +137,10 @@ export default defineNuxtConfig({
       user: process.env.NUXT_nmUser,
       pass: process.env.NUXT_nmPass,
     },
+  },
+
+  gtag: {
+    id: process.env.NUXT_gtagId,
   },
 
   veeValidate: {
