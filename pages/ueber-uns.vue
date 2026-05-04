@@ -5,10 +5,7 @@
     </div>
 
     <main class="px-6 py-12 sm:py-16">
-      <section class="mx-auto max-w-4xl bg-base-100 ring-1 ring-base-300 shadow 
-        p-4 sm:p-6 w-full h-auto rounded-lg hover:shadow-lg
-        transition-shadow duration-300 hover:ring-2
-        hover:ring-info ring-opacity-50">
+      <section class="mx-auto bg-base-100 p-4 sm:p-6 w-full h-auto">
         <SiteUeberUns v-if="ueberUnsBlok" :blok="ueberUnsBlok" />
       </section>
     </main>
