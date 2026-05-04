@@ -75,9 +75,9 @@
       <div class="hidden md:flex items-center justify-between w-full space-x-8">
         <div class="flex items-center">
           <template v-for="item in navItems" :key="item.name">
-            <component :is="item.type === 'section' ? 'a' : 'NuxtLink'"
-              :href="item.type === 'section' ? '#' + item.link : null"
-              :to="item.type === 'page' ? '/' + item.link : null" :class="[
+            <NuxtLink
+              :to="getLinkTo(item)"
+              :class="[
                 `nav-link relative py-2 font-medium 
                   text-base-content hover:text-primary 
                   transition-all duration-300 px-3`,
@@ -87,7 +87,7 @@
               ]">
               {{ item.name }}
               <span class="nav-line"></span>
-            </component>
+            </NuxtLink>
           </template>
         </div>
       </div>
@@ -201,6 +201,14 @@ const isActiveLink = (item: NavigationItem): boolean => {
     return currentSection.value === item.link;
   }
   return false;
+}
+
+const getLinkTo = (item: NavigationItem) => {
+  if (item.type === 'section') {
+    return { path: '/', hash: `#${item.link}` }
+  }
+
+  return `/${item.link}`
 }
 
 // Smooth scroll to section when clicking nav links

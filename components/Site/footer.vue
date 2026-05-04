@@ -22,22 +22,12 @@
           <ul class="space-y-2">
             <li v-for="item in navItems" :key="item.name">
               <NuxtLink
-                v-if="item.type === 'page'"
-                :to="`/${item.link}`"
+                :to="getLinkTo(item)"
                 class="nav-link relative text-base-content/80 hover:text-primary transition-all duration-300"
               >
                 {{ item.name }}
                 <span class="nav-line"></span>
               </NuxtLink>
-              <a
-                v-else
-                :href="`#${item.link}`"
-                class="nav-link relative text-base-content/80 hover:text-primary transition-all duration-300"
-                @click="(event: Event) => handleClick(event, item)"
-              >
-                {{ item.name }}
-                <span class="nav-line"></span>
-              </a>
             </li>
           </ul>
         </div>
@@ -99,21 +89,12 @@ if (navigationItems) {
   }))
 }
 
-const handleClick = (event: Event, item: NavigationItem) => {
+const getLinkTo = (item: NavigationItem) => {
   if (item.type === 'section') {
-    event.preventDefault() // Prevent default anchor behavior
-    const element = document.querySelector(`#${item.link}`)
-    if (element) {
-      const offset = 30 // Adjust this value to match the navbar height
-      const elementPosition = element.getBoundingClientRect().top + window.scrollY
-      const offsetPosition = elementPosition - offset
-
-      window.scrollTo({
-        top: offsetPosition,
-        behavior: 'smooth',
-      })
-    }
+    return { path: '/', hash: `#${item.link}` }
   }
+
+  return `/${item.link}`
 }
 
 const handleLogoClick = () => {
