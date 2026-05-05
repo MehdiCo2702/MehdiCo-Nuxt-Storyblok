@@ -3,7 +3,7 @@ import piniaPluginPersistedstate from 'pinia-plugin-persistedstate'
 
 export const useThemeStore = defineStore('theme', {
   state: () => ({
-    current: 'dark'
+    current: 'corporate'
   }),
   persist: true,
   actions: {
