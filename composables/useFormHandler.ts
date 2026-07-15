@@ -14,6 +14,11 @@ export function useFormHandler() {
     return contactFormStore.validateEmail.call(state);
   });
 
+  defineRule('validatePhone', (value: string) => {
+    const state: ContactFormState = { ...contactFormStore.$state, phone: value };
+    return contactFormStore.validatePhone.call(state);
+  });
+
   defineRule('validateName', (value: string) => {
     const state: ContactFormState = {
       ...contactFormStore.$state,
@@ -41,6 +46,7 @@ export function useFormHandler() {
   // Form touched states
   const emailTouched = ref(false);
   const nameTouched = ref(false);
+  const phoneTouched = ref(false);
   const messageTouched = ref(false);
   const subjectTouched = ref(false);
 
@@ -48,6 +54,7 @@ export function useFormHandler() {
   const isFormValid = ref(false);
   const nameValidity = ref(false);
   const emailValidity = ref(false);
+  const phoneValidity = ref(false);
   const messageValidity = ref(false);
   const subjectValidity = ref(false);
 
@@ -56,6 +63,7 @@ export function useFormHandler() {
     validationSchema: {
       email: 'validateEmail',
       name: 'validateName',
+      phone: 'validatePhone',
       message: 'validateMessage',
       subject: 'validateSubject',
     },
@@ -63,6 +71,7 @@ export function useFormHandler() {
 
   const emailAttrs = defineField('email')[1];
   const nameAttrs = defineField('name')[1];
+  const phoneAttrs = defineField('phone')[1];
   const messageAttrs = defineField('message')[1];
   const subjectAttrs = defineField('subject')[1];
 
@@ -82,6 +91,7 @@ export function useFormHandler() {
           body: JSON.stringify({
             name: contactFormStore.name,
             email: contactFormStore.email,
+            phone: contactFormStore.phone,
             service: contactFormStore.service,
             message: contactFormStore.message,
             subject: contactFormStore.subject,
@@ -114,6 +124,7 @@ export function useFormHandler() {
   const resetTouchedStates = () => {
     emailTouched.value = false;
     nameTouched.value = false;
+    phoneTouched.value = false;
     messageTouched.value = false;
     subjectTouched.value = false;
   };
@@ -122,18 +133,21 @@ export function useFormHandler() {
     // Form states
     emailTouched,
     nameTouched,
+    phoneTouched,
     messageTouched,
     subjectTouched,
     errors,
     isFormValid,
     nameValidity,
     emailValidity,
+    phoneValidity,
     messageValidity,
     subjectValidity,
     
     // Form attributes
     emailAttrs,
     nameAttrs,
+    phoneAttrs,
     messageAttrs,
     subjectAttrs,
     

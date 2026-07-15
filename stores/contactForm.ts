@@ -3,18 +3,21 @@ import { defineStore } from 'pinia';
 export interface ContactFormState {
   name: string;
   email: string;
+  phone: string;
   message: string;
   service: string;
   subject: string;
   availableServices: string[];
   nameError: boolean;
   emailError: boolean;
+  phoneError: boolean;
   messageError: boolean;
   isFormValid: boolean;
 }
 
 const nameRegex = /^[\p{L}\p{M}]+(?: [\p{L}\p{M}]+){0,2}$/u;
 const emailRegex = /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,4}$/i;
+const phoneRegex = /^[\+]?[\d\s\-\(\)]{7,20}$/;
 const messageRegex = /\S/;
 
 export const useContactFormStore = defineStore({
@@ -22,12 +25,14 @@ export const useContactFormStore = defineStore({
   state: (): ContactFormState => ({
     name: '',
     email: '',
+    phone: '',
     message: '',
     service: '',
     subject: '',
     availableServices: [],
     nameError: false,
     emailError: false,
+    phoneError: false,
     messageError: false,
     isFormValid: false,
   }),
@@ -40,6 +45,9 @@ export const useContactFormStore = defineStore({
     },
     getEmailError(state): boolean {
       return state.emailError;
+    },
+    getPhoneError(state): boolean {
+      return state.phoneError;
     },
     getMessageError(state): boolean {
       return state.messageError;
@@ -73,6 +81,18 @@ export const useContactFormStore = defineStore({
       this.emailError = false;
       return true;
     },
+    validatePhone(): true | string {
+      if (typeof this.phone !== 'string' || !this.phone) {
+        this.phoneError = true;
+        return 'Telefonnummer ist erforderlich';
+      }
+      if (!phoneRegex.test(this.phone)) {
+        this.phoneError = true;
+        return 'Bitte geben Sie eine gültige Telefonnummer ein';
+      }
+      this.phoneError = false;
+      return true;
+    },
     validateMessage(): true | string {
       const messageWithoutWhitespace = this.message.replace(/\s+/g, '');
       if (typeof this.message !== 'string' || !this.message) {
@@ -98,6 +118,9 @@ export const useContactFormStore = defineStore({
     updateEmail(email: string) {
       this.email = email;
     },
+    updatePhone(phone: string) {
+      this.phone = phone;
+    },
     updateMessage(message: string) {
       this.message = message;
     },
@@ -113,16 +136,18 @@ export const useContactFormStore = defineStore({
     resetForm() {
       this.name = '';
       this.email = '';
+      this.phone = '';
       this.message = '';
       this.service = '';
       this.subject = '';
       this.nameError = false;
       this.emailError = false;
+      this.phoneError = false;
       this.messageError = false;
       this.isFormValid = false;
     },
     checkFormValidity() {
-      this.isFormValid = !this.nameError && !this.emailError && !this.messageError;
+      this.isFormValid = !this.nameError && !this.emailError && !this.phoneError && !this.messageError;
     },
     // async sendForm(notificationStore: any, validate: any, nameTouched: any, emailTouched: any, messageTouched: any) {
     //   const result = await validate();

@@ -20,7 +20,7 @@
         </div>
         <div v-auto-animate>
           <input :class="[
-            'input w-full bg-base-100 ring-1 shadow-lg p-6 text-[#f8f8f2] text-sm',
+            'input w-full bg-base-100 ring-1 shadow-lg p-6 text-base-content text-sm',
             { 'ring-1 ring-error': errors.email && emailTouched },
             { 'ring-1 ring-success': !errors.email && email !== '' && emailTouched },
             { 'ring-1 ring-base-300': !emailTouched },
@@ -28,6 +28,17 @@
             @focus="emailTouched = true" autocomplete="email" />
           <span v-if="errors.email && emailTouched" class="text-error text-sm">{{ errors.email }}</span>
         </div>
+      </div>
+
+      <div v-auto-animate>
+        <input :class="[
+          'input w-full bg-base-100 ring-1 shadow-lg p-6 text-base-content text-sm',
+          { 'ring-1 ring-error': errors.phone && phoneTouched },
+          { 'ring-1 ring-success': !errors.phone && phone !== '' && phoneTouched },
+          { 'ring-1 ring-base-300': !phoneTouched },
+        ]" v-model="phoneValue" v-bind="phoneAttrs" placeholder="Telefonnummer" type="tel" @input="updatePhone"
+          @focus="phoneTouched = true" autocomplete="tel" />
+        <span v-if="errors.phone && phoneTouched" class="text-error text-sm">{{ errors.phone }}</span>
       </div>
 
       <!-- add service selection button which is optional -->
@@ -45,7 +56,7 @@
 
       <div v-auto-animate>
         <input :class="[
-          'input w-full bg-base-100 ring-1 shadow-lg p-6 text-[#f8f8f2] text-sm',
+          'input w-full bg-base-100 ring-1 shadow-lg p-6 text-base-content text-sm',
           { 'ring-1 ring-error': errors.subject && subjectTouched },
           { 'ring-1 ring-success': !errors.subject && subject !== '' && subjectTouched },
           { 'ring-1 ring-base-300': !subjectTouched },
@@ -56,7 +67,7 @@
 
       <div v-auto-animate>
         <textarea :class="[
-          'textarea w-full h-64 bg-base-100 shadow-lg p-6 max-h-[350px] bg-transparent text-[#f8f8f2] text-sm',
+          'textarea w-full h-64 bg-base-100 shadow-lg p-6 max-h-[350px] bg-transparent text-base-content text-sm',
           { 'ring-1 ring-error': errors.message && messageTouched },
           { 'ring-1 ring-success': !errors.message && message !== '' && messageTouched },
           { 'ring-1 ring-base-300': !messageTouched },
@@ -87,16 +98,19 @@ const $viewport = useViewport();
 const {
   emailTouched,
   nameTouched,
+  phoneTouched,
   messageTouched,
   subjectTouched,
   errors,
   emailAttrs,
   nameAttrs,
+  phoneAttrs,
   messageAttrs,
   subjectAttrs,
   isFormValid,
   nameValidity,
   emailValidity,
+  phoneValidity,
   messageValidity,
   subjectValidity,
   sendForm,
@@ -106,6 +120,7 @@ const {
 // Bind form inputs to store state
 const email = computed(() => contactFormStore.email);
 const name = computed(() => contactFormStore.name);
+const phone = computed(() => contactFormStore.phone);
 const message = computed(() => contactFormStore.message);
 const subject = computed(() => contactFormStore.subject);
 const serviceValue = computed({
@@ -117,6 +132,11 @@ const serviceValue = computed({
 const emailValue = computed({
   get: () => contactFormStore.email,
   set: (value: string) => contactFormStore.updateEmail(value),
+});
+
+const phoneValue = computed({
+  get: () => contactFormStore.phone,
+  set: (value: string) => contactFormStore.updatePhone(value),
 });
 
 const nameValue = computed({
@@ -139,6 +159,14 @@ const updateEmail = (event: Event) => {
   contactFormStore.updateEmail((event.target as HTMLInputElement).value);
   validateField('email').then((result) => {
     emailValidity.value = result.valid;
+    contactFormStore.checkFormValidity();
+  });
+};
+
+const updatePhone = (event: Event) => {
+  contactFormStore.updatePhone((event.target as HTMLInputElement).value);
+  validateField('phone').then((result) => {
+    phoneValidity.value = result.valid;
     contactFormStore.checkFormValidity();
   });
 };
@@ -169,10 +197,10 @@ const updateSubject = (event: Event) => { // Add this function
 
 // Watch changes to form validity
 watch(
-  [nameValidity, emailValidity, messageValidity, subjectValidity],
-  ([newNameValidity, newEmailValidity, newMessageValidity]) => {
+  [nameValidity, emailValidity, phoneValidity, messageValidity, subjectValidity],
+  ([newNameValidity, newEmailValidity, newPhoneValidity, newMessageValidity]) => {
     isFormValid.value =
-      newNameValidity && newEmailValidity && newMessageValidity;
+      newNameValidity && newEmailValidity && newPhoneValidity && newMessageValidity;
   }
 );
 </script>

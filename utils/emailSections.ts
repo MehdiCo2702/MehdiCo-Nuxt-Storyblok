@@ -4,11 +4,12 @@ export function renderMessageHeader() {
   return `<h2 style="${styles.header}">Neue Anfrage erhalten</h2>`;
 }
 
-export function renderMessageInfo(name: string, email: string, service: string) {
+export function renderMessageInfo(name: string, email: string, phone: string, service: string) {
   return `
     <div style="${styles.info}">
       <p><strong>Name:</strong> ${name}</p>
       <p><strong>E-mail:</strong> ${email}</p>
+      <p><strong>Telefonnummer:</strong> ${phone}</p>
       <p><strong>Dienstleistung:</strong> ${service}</p>
     </div>
   `;

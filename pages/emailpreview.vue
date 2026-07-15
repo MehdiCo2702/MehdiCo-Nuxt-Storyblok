@@ -10,6 +10,7 @@ import { generateEmailTemplate } from '~/utils/emailTemplate';
 const emailData = {
   name: 'John Doe',
   email: 'john.doe@example.com',
+  phone: '+49 123 456789',
   service: 'Web Development',
   message: `Dear Ms. Johnson, 
 
