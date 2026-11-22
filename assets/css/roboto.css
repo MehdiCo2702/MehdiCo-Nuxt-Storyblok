@@ -1,2 +1,9 @@
-/* this file is entirely optional */
-@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+/*
+ * Roboto, self-hosted (DSGVO): the woff2 files come from @fontsource/roboto and are bundled
+ * by Vite into /_nuxt/, so visitors never contact fonts.googleapis.com / fonts.gstatic.com.
+ * Each weight ships per-subset @font-face rules with unicode-range, so the browser only
+ * downloads the files for characters actually rendered in Roboto.
+ */
+@import '@fontsource/roboto/400.css';
+@import '@fontsource/roboto/500.css';
+@import '@fontsource/roboto/700.css';
