@@ -50,6 +50,9 @@
       <div class="flex flex-wrap justify-between items-center">
         <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
           <p>&copy; {{ new Date().getFullYear() }} {{ props.blok.copy_right_text }}</p>
+          <NuxtLink to="/datenschutz" class="link link-hover text-base-content/80 hover:text-primary">
+            Datenschutz
+          </NuxtLink>
           <button type="button" class="link link-hover text-base-content/80 hover:text-primary" @click="openConsentSettings">
             Cookie-Einstellungen
           </button>

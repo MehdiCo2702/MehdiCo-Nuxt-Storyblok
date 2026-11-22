@@ -40,7 +40,9 @@
               sowie Google&nbsp;Maps für die Karte unseres Servicegebiets. Dabei setzt Google Cookies,
               und Daten wie Ihre IP-Adresse werden an Google übermittelt und ggf. in den USA verarbeitet. Ihre Einwilligung ist freiwillig und jederzeit
               über „Cookie-Einstellungen“ im Seitenfuß widerrufbar.
-              <NuxtLink :to="legalLink" class="link link-primary whitespace-nowrap">Impressum</NuxtLink>
+              <NuxtLink to="/datenschutz" class="link link-primary whitespace-nowrap">Datenschutzerklärung</NuxtLink>
+              ·
+              <NuxtLink to="/agb-und-impressum" class="link link-primary whitespace-nowrap">Impressum</NuxtLink>
             </p>
             <p v-if="hasDecided" class="mt-2 text-sm font-medium">
               Aktuelle Auswahl:
@@ -76,9 +78,6 @@
 </template>
 
 <script setup lang="ts">
-// TODO: point this to the Datenschutzerklärung once that page exists in Storyblok
-const legalLink = '/agb-und-impressum'
-
 const { hasDecided, allAccepted, isBannerVisible, acceptAll, acceptNecessary, closeSettings } = useConsent()
 
 // When reopened from the footer, move keyboard focus into the banner

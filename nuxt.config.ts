@@ -77,6 +77,8 @@ export default defineNuxtConfig({
   sitemap: {
     sources: ['/api/__sitemap__/urls'],
     excludeAppSources: true,
+    // Pages that live in code instead of Storyblok
+    urls: ['/datenschutz'],
   },
 
   routeRules: {
