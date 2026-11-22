@@ -7,7 +7,7 @@
       <!-- Cover Image -->
       <section class="relative h-[60vh] bg-gray-900">
         <div class="absolute inset-0">
-          <NuxtImg :src="blok?.hero_image.filename" :alt="blok?.hero_image.alt"
+          <NuxtImg :src="blok?.hero_image.filename" :alt="blok?.hero_image.alt || blok?.hero_title"
             class="object-cover w-full h-full opacity-40" />
         </div>
 
@@ -148,10 +148,10 @@ const quickServices = ref(props.blok?.Service.map(service => ({
 const serviceBeschreibung = computed(() => renderRichText(props.blok?.description));
 const serviceGuarantee = computed(() => renderRichText(props.blok?.service_guarantee));
 
-const images = computed(() => props.blok?.Images.map(image => ({
+const images = computed(() => props.blok?.Images.map((image, index) => ({
   id: image.id,
   src: image.filename,
-  alt: image.alt,
+  alt: image.alt || `${props.blok?.hero_title || 'MehdiCo'} – Bild ${index + 1}`,
   thumbnail: image.filename
 })));
 

@@ -9,7 +9,7 @@
       @touchstart="handleTouchStart"
     >
       <NuxtImg
-        alt=""
+        :alt="beforeAlt"
         :src="beforeImage"
         class="object-cover w-full h-full"
         draggable="false"
@@ -21,7 +21,7 @@
         :style="{ clipPath: `inset(0 ${100 - sliderPosition}% 0 0)` }"
       >
         <NuxtImg
-          alt=""
+          :alt="afterAlt"
           :src="afterImage"
           class="object-cover w-full h-full"
           draggable="false"
@@ -43,6 +43,14 @@ const props = defineProps({
   beforeImage: {
     type: String,
     required: true,
+  },
+  beforeAlt: {
+    type: String,
+    default: 'Vorher',
+  },
+  afterAlt: {
+    type: String,
+    default: 'Nachher',
   },
   afterImage: {
     type: String,
