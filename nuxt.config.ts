@@ -186,23 +186,18 @@ export default defineNuxtConfig({
   compatibilityDate: '2024-11-18',
 
   app: {
+    // "Malerarbeiten in Berlin" -> "Malerarbeiten in Berlin | MehdiCo".
+    // og:title/description/url/image are set per page in composables/useStoryblokSeo.ts.
     head: {
-      title: 'Mehdi-Co',
-      titleTemplate: '%s Mehdi-Co',
+      titleTemplate: '%s | MehdiCo',
+      htmlAttrs: { lang: 'de' },
       meta: [
         { charset: 'utf-8' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
         { name: 'keywords', content: 'Umzug, Küchenmontage, Malerarbeiten, Laminatverlegung, Entrümpelung, Sanitärarbeiten, Schränke, Schlafzimmer, Abfallentsorgung, Trockenbau, An- und Verkauf, Elektriker-Dienste' },
         { name: 'author', content: 'Fadel Mehdi' },
-        { property: 'og:title', content: 'Mehdi-Co' },
-        { property: 'og:description', content: 'Mehdi-Co - Ihr vertrauenswürdiger Partner für Umzugs- und Handwerksdienstleistungen' },
-        { property: 'og:image', content: '/logoHeart.svg' },
-        { property: 'og:url', content: 'https://www.mehdi-co.com' },
         { name: 'twitter:card', content: 'summary_large_image' },
         { name: 'twitter:site', content: '@MehdiCo' },
-        { name: 'twitter:title', content: 'Mehdi-Co' },
-        { name: 'twitter:description', content: 'Mehdi-Co - Ihr vertrauenswürdiger Partner für Umzugs- und Handwerksdienstleistungen' },
-        { name: 'twitter:image', content: '/logoHeart.svg' },
       ],
       link: [
         { rel: 'icon', type: 'image/svg+xml', href: '/logoHeart.svg' },
