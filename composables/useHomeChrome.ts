@@ -1,7 +1,6 @@
 /**
- * Navbar and footer blocks maintained on the home story in Storyblok, for pages that have no
- * story of their own (Datenschutz) or whose story has no navbar/footer (AGB, Impressum).
- * Await it in the page's <script setup> and pass the blocks to SiteLegalPage.
+ * Navbar and footer blocks maintained once, on the Home story in Storyblok, and shown on every
+ * page (storyblok/Page.vue, the legal pages, Über uns). Editors change them only on Home.
  */
 export async function useHomeChrome() {
   const version = useRuntimeConfig().public.storyBlokVersion as 'published' | 'draft' | undefined
