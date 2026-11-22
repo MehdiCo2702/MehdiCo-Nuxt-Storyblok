@@ -1,5 +1,5 @@
 <!--
-  Cookie consent banner (DSGVO). Google Analytics is only loaded after "Alle akzeptieren",
+  Cookie consent banner (DSGVO). Google Analytics + Google Ads (incl. ad cookies) are only loaded after "Alle akzeptieren",
   see composables/useConsent.ts. Reopened via "Cookie-Einstellungen" in the footer.
 -->
 <template>
@@ -35,10 +35,10 @@
             <h2 id="consent-title" class="text-lg font-semibold">Cookies &amp; Datenschutz</h2>
             <p id="consent-text" class="mt-1 text-sm leading-relaxed text-base-content/80">
               Wir verwenden technisch notwendige Cookies, damit unsere Website funktioniert.
-              Mit Ihrer Einwilligung nutzen wir zusätzlich Google&nbsp;Analytics und die
-              Conversion-Messung von Google&nbsp;Ads (Statistik) sowie Google&nbsp;Maps für die Karte
-              unseres Servicegebiets. Dabei werden Daten wie Ihre IP-Adresse an Google übermittelt
-              und ggf. in den USA verarbeitet. Ihre Einwilligung ist freiwillig und jederzeit
+              Mit Ihrer Einwilligung nutzen wir zusätzlich Google&nbsp;Analytics (Statistik),
+              Google&nbsp;Ads zur Messung des Werbeerfolgs und für personalisierte Werbung (Marketing)
+              sowie Google&nbsp;Maps für die Karte unseres Servicegebiets. Dabei setzt Google Cookies,
+              und Daten wie Ihre IP-Adresse werden an Google übermittelt und ggf. in den USA verarbeitet. Ihre Einwilligung ist freiwillig und jederzeit
               über „Cookie-Einstellungen“ im Seitenfuß widerrufbar.
               <NuxtLink :to="legalLink" class="link link-primary whitespace-nowrap">Impressum</NuxtLink>
             </p>

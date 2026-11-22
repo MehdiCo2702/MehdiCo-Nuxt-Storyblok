@@ -155,14 +155,16 @@ export default defineNuxtConfig({
   gtag: {
     id: process.env.NUXT_gtagId,
     initMode: 'manual',
-    // The GT- tag also forwards to Google Ads (AW-…). Ad cookies and personalisation stay denied even
-    // after consent, so Ads only gets cookieless conversion pings. Grant them in useConsent.ts if wanted.
+    // The GT- tag also forwards to Google Ads (AW-…). These defaults only take effect once gtag.js
+    // is loaded, which happens exclusively after "Alle akzeptieren" – so everything is granted then,
+    // including Ads cookies and personalised ads. Withdrawing consent sets all four back to 'denied'
+    // (composables/useConsent.ts).
     initCommands: [
       ['consent', 'default', {
         analytics_storage: 'granted',
-        ad_storage: 'denied',
-        ad_user_data: 'denied',
-        ad_personalization: 'denied',
+        ad_storage: 'granted',
+        ad_user_data: 'granted',
+        ad_personalization: 'granted',
       }],
     ],
   },

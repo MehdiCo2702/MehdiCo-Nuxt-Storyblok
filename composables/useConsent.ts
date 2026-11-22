@@ -1,6 +1,6 @@
 /**
  * Cookie consent (DSGVO / TTDDG) for the Google services: the Google tag (Analytics + Google Ads
- * conversion measurement, ad signals stay denied) and the Google Maps embed (GuiMapBox).
+ * with ad cookies and personalised ads) and the Google Maps embed (GuiMapBox).
  *
  * nuxt-gtag runs with `initMode: 'manual'` (nuxt.config.ts), so nothing is requested from
  * googletagmanager.com until the visitor clicks "Alle akzeptieren" in SiteConsentBanner.
@@ -17,12 +17,30 @@ const CONSENT_MAX_AGE = 60 * 60 * 24 * 180
 
 const isChoice = (value: unknown): value is ConsentChoice => value === 'all' || value === 'necessary'
 
+/** Google consent mode signals covered by "Alle akzeptieren" */
+const consentSignals = (state: 'granted' | 'denied') => ({
+  analytics_storage: state,
+  ad_storage: state,
+  ad_user_data: state,
+  ad_personalization: state,
+})
+
 /**
  * Deletes Google tag cookies (_ga, _ga_<id>, _gid, _gat, _gcl_au, _gac_…) for the current host
- * and its parent domains.
+ * and its parent domains, plus the Google Ads localStorage entry (_gcl_ls).
  */
 function removeAnalyticsCookies() {
   if (!import.meta.client) return
+
+  // Google Ads also keeps conversion data in localStorage (_gcl_ls)
+  try {
+    for (const key of Object.keys(localStorage)) {
+      if (/^_(ga|gcl)/.test(key)) localStorage.removeItem(key)
+    }
+  }
+  catch {
+    // localStorage unavailable (private mode / blocked): nothing to clean up
+  }
 
   const names = document.cookie
     .split(';')
@@ -70,7 +88,7 @@ export function useConsent() {
   function loadAnalytics() {
     if (!import.meta.client || !gtagId) return
     enableAnalytics()
-    gtag('consent', 'update', { analytics_storage: 'granted' })
+    gtag('consent', 'update', consentSignals('granted'))
     // initialize() calls useHead, which needs the Nuxt context (click handlers have none)
     nuxtApp.runWithContext(() => initialize())
   }
@@ -80,7 +98,7 @@ export function useConsent() {
     if (!import.meta.client) return
     if (gtagId) {
       disableAnalytics()
-      gtag('consent', 'update', { analytics_storage: 'denied' })
+      gtag('consent', 'update', consentSignals('denied'))
     }
     removeAnalyticsCookies()
   }
