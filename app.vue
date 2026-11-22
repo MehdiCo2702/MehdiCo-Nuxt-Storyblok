@@ -19,6 +19,10 @@
         :errorMessage="loadingStore.errorMessage"
       /> -->
     <GuiMobileNavigation class="md:hidden" :navMenuItems="storiesStore.combinedStories" />
+    <!-- DSGVO cookie consent; client-only so cached/SSR HTML never depends on the visitor's cookie -->
+    <ClientOnly>
+      <SiteConsentBanner />
+    </ClientOnly>
   </NuxtLayout>
 
   </Html>

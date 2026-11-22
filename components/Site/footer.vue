@@ -48,7 +48,12 @@
       <hr class="my-6 border-secondary" />
 
       <div class="flex flex-wrap justify-between items-center">
-        <p class="text-sm">&copy; {{ new Date().getFullYear() }} {{ props.blok.copy_right_text }}</p>
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
+          <p>&copy; {{ new Date().getFullYear() }} {{ props.blok.copy_right_text }}</p>
+          <button type="button" class="link link-hover text-base-content/80 hover:text-primary" @click="openConsentSettings">
+            Cookie-Einstellungen
+          </button>
+        </div>
         <div class="flex space-x-4 mt-4 md:mt-0">
 
           <NuxtLink v-for="social in props.blok.social_icons" :key="social._uid" :to="social.link || '#'"
@@ -65,6 +70,7 @@
 
 <script setup lang="ts">
 const theme = useThemeStore()
+const { openSettings: openConsentSettings } = useConsent()
 
 interface NavigationItem {
   name: string

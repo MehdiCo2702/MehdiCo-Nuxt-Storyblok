@@ -150,8 +150,21 @@ export default defineNuxtConfig({
     },
   },
 
+  // DSGVO: gtag.js is NOT loaded on page load. composables/useConsent.ts calls `initialize()`
+  // only after the visitor clicks "Alle akzeptieren" in the consent banner (SiteConsentBanner).
   gtag: {
     id: process.env.NUXT_gtagId,
+    initMode: 'manual',
+    // The GT- tag also forwards to Google Ads (AW-…). Ad cookies and personalisation stay denied even
+    // after consent, so Ads only gets cookieless conversion pings. Grant them in useConsent.ts if wanted.
+    initCommands: [
+      ['consent', 'default', {
+        analytics_storage: 'granted',
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+      }],
+    ],
   },
 
   veeValidate: {
