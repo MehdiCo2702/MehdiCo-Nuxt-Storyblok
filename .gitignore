@@ -1,11 +1,33 @@
+# Dependencies
 node_modules
-*.log*
+
+# Nuxt / Nitro / Vercel build output
 .nuxt
 .nitro
 .cache
 .output
-.env
+.data
+.vercel
 dist
-localhost-key.pem
-localhost.pem
+
+# Logs
+*.log*
+
+# Environment variables and local certificates
+.env
+.env.*
+!.env.example
+*.pem
+
+# Editor and AI-tool folders (shared .vscode/settings.json stays tracked)
+.idea
+.fleet
+.qodo/
+.claude/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Legacy files kept locally only
 server/api/Oldcontact.post.js
