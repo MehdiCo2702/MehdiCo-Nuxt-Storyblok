@@ -38,6 +38,10 @@ const config = useRuntimeConfig();
 const version: 'published' | 'draft' | undefined = config.public.storyBlokVersion as 'published' | 'draft' | undefined;
 const story = await useAsyncStoryblok('agb-und-impressum', { version: version });
 
+if (!story.value) {
+  throw createError({ statusCode: 404, statusMessage: 'Seite nicht gefunden', fatal: true })
+}
+
 const navbarBlok = story?.value.content?.navBar?.[0];
 const agbBlok = story?.value.content?.body?.find((blok: any) => blok.component === 'agb');
 const impressumBlok = story?.value.content?.body?.find((blok: any) => blok.component === 'impressum');

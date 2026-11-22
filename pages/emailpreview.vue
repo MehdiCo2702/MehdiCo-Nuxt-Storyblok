@@ -7,6 +7,11 @@
 import { ref } from 'vue';
 import { generateEmailTemplate } from '~/utils/emailTemplate';
 
+// Development-only preview of the contact email template
+if (!import.meta.dev) {
+  throw createError({ statusCode: 404, statusMessage: 'Seite nicht gefunden', fatal: true });
+}
+
 const emailData = {
   name: 'John Doe',
   email: 'john.doe@example.com',

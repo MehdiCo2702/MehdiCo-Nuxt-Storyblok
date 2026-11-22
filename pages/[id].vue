@@ -2,42 +2,25 @@
   <div v-if="story">
     <StoryblokComponent :blok="story.content" />
   </div>
-  <div v-else>
-    <SiteErrorPage />
-  </div>
 </template>
 
 <script lang="ts" setup>
-
 const route = useRoute()
-const router = useRouter()
-const { id } = route.params
+const config = useRuntimeConfig()
+const version = config.public.storyBlokVersion as 'published' | 'draft' | undefined
 
-function standardizeTitle(title: String | any) {
-  return title
-    .replace(/ü/g, 'ue')
-    .replace(/ö/g, 'oe')
-    .replace(/ä/g, 'ae')
-    .replace(/ß/g, 'ss')
+const slug = normalizeSlug(String(route.params.id))
+const story = await useAsyncStoryblok(slug, { version })
+
+if (!story.value) {
+  throw createError({ statusCode: 404, statusMessage: 'Seite nicht gefunden', fatal: true })
 }
 
-const standardizedId = standardizeTitle(id)
+// One public URL per page: /home -> /, /kuechenmontage -> /service/kuechenmontage, /Über-uns -> /ueber-uns ...
+const storyPath = getStoryPath(story.value)
+if (route.path !== storyPath) {
+  await navigateTo(storyPath, { redirectCode: 301 })
+}
 
-onMounted(() => {
-  if (id !== standardizedId) {
-    router.replace({ name: route.name, params: { ...route.params, id: standardizedId } })
-  }
-})
-
-const config = useRuntimeConfig();
-const version: 'published' | 'draft' | undefined = config.public.storyBlokVersion as 'published' | 'draft' | undefined;
-const story = await useAsyncStoryblok(id as any, { version: version })
-
-// Use Nuxt SEO with Storyblok data (includes OG Image generation)
-useStoryblokSeo(story.value)
-
+useStoryblokSeo(story.value, { path: storyPath })
 </script>
-
-<style>
-
-</style>

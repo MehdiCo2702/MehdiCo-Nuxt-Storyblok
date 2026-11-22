@@ -25,6 +25,10 @@ const config = useRuntimeConfig()
 const version: 'published' | 'draft' | undefined = config.public.storyBlokVersion as 'published' | 'draft' | undefined
 const story = await useAsyncStoryblok('ueber-uns', { version })
 
+if (!story.value) {
+  throw createError({ statusCode: 404, statusMessage: 'Seite nicht gefunden', fatal: true })
+}
+
 const navbarBlok = story?.value.content?.navBar?.[0]
 const ueberUnsBlok = story?.value.content?.body?.find((blok: any) => blok.component === 'ueberUns' || blok.component === 'ueber-uns')
 const footerBlok = story?.value.content?.footer?.[0]
