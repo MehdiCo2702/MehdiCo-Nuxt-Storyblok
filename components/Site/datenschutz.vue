@@ -2,9 +2,10 @@
   Datenschutzerklärung (privacy policy) for mehdi-co.com.
   Kept in code rather than Storyblok because it describes the technical setup (hosting, Storyblok,
   Iconify, Google tag, consent banner, contact form). Update it whenever a service is added or removed.
+  Typography comes from SiteLegalPage.
 -->
 <template>
-  <div class="privacy">
+  <div>
     <h1>Datenschutzerklärung</h1>
     <p class="text-sm text-base-content/70">Stand: November 2026</p>
 
@@ -270,41 +271,3 @@
   </div>
 </template>
 
-<style scoped lang="scss">
-.privacy {
-  @apply max-w-3xl text-base-content leading-relaxed;
-
-  h1 {
-    @apply text-3xl sm:text-4xl font-bold mb-2;
-  }
-
-  h2 {
-    @apply text-xl sm:text-2xl font-bold mt-10 mb-3;
-  }
-
-  h3 {
-    @apply text-lg font-semibold mt-6 mb-2;
-  }
-
-  p,
-  address {
-    @apply mb-4;
-  }
-
-  address {
-    @apply not-italic;
-  }
-
-  ul {
-    @apply list-disc ml-6 mb-4 space-y-1;
-  }
-
-  a {
-    @apply text-primary underline break-words;
-  }
-
-  .notice {
-    @apply border-l-4 border-primary pl-4;
-  }
-}
-</style>
