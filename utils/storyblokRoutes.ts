@@ -21,12 +21,34 @@ export function isServiceStory(story: StoryLike | null | undefined): boolean {
   return !!story.content?.body?.some(blok => blok?.component === 'serviceInfo')
 }
 
-/** Public path for a story, e.g. `/`, `/agb-und-impressum`, `/service/kuechenmontage`. */
+/** Public path for a story, e.g. `/`, `/faq`, `/service/kuechenmontage`. */
 export function getStoryPath(story: StoryLike | null | undefined): string {
   const fullSlug = (story?.full_slug || '').replace(/^\/+|\/+$/g, '')
   if (!fullSlug || fullSlug === 'home') return '/'
   if (isServiceStory(story)) return `/service/${story?.slug || fullSlug.split('/').pop()}`
   return `/${fullSlug}`
+}
+
+/**
+ * Former combined story holding both the AGB and the Impressum block. Its content is shown on
+ * /agb and /impressum until dedicated "agb" and "impressum" stories exist in Storyblok.
+ */
+export const LEGACY_LEGAL_STORY = 'agb-und-impressum'
+
+/** Stories whose content is served on several pages instead of their own path. */
+const SPLIT_STORY_PATHS: Record<string, string[]> = {
+  [LEGACY_LEGAL_STORY]: ['/agb', '/impressum'],
+}
+
+/** All public paths a story's content appears on (usually just getStoryPath). */
+export function getStoryPaths(story: StoryLike | null | undefined): string[] {
+  const fullSlug = (story?.full_slug || '').replace(/^\/+|\/+$/g, '')
+  return SPLIT_STORY_PATHS[fullSlug] ?? [getStoryPath(story)]
+}
+
+/** First block in a story's body with the given component name. */
+export function findBodyBlok<T = any>(story: { content?: { body?: any[] } } | null | undefined, component: string): T | undefined {
+  return story?.content?.body?.find(blok => blok?.component === component)
 }
 
 /** Normalises a URL segment to a Storyblok slug: lowercase, umlauts transliterated. */

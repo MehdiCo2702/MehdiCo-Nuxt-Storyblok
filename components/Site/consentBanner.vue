@@ -42,7 +42,7 @@
               über „Cookie-Einstellungen“ im Seitenfuß widerrufbar.
               <NuxtLink to="/datenschutz" class="link link-primary whitespace-nowrap">Datenschutzerklärung</NuxtLink>
               ·
-              <NuxtLink to="/agb-und-impressum" class="link link-primary whitespace-nowrap">Impressum</NuxtLink>
+              <NuxtLink to="/impressum" class="link link-primary whitespace-nowrap">Impressum</NuxtLink>
             </p>
             <p v-if="hasDecided" class="mt-2 text-sm font-medium">
               Aktuelle Auswahl:

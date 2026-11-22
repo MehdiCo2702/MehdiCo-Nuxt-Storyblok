@@ -50,8 +50,9 @@
       <div class="flex flex-wrap justify-between items-center">
         <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
           <p>&copy; {{ new Date().getFullYear() }} {{ props.blok.copy_right_text }}</p>
-          <NuxtLink to="/datenschutz" class="link link-hover text-base-content/80 hover:text-primary">
-            Datenschutz
+          <!-- Legal links stay in code so they are on every page regardless of Storyblok content -->
+          <NuxtLink v-for="legal in legalLinks" :key="legal.to" :to="legal.to" class="link link-hover text-base-content/80 hover:text-primary">
+            {{ legal.label }}
           </NuxtLink>
           <button type="button" class="link link-hover text-base-content/80 hover:text-primary" @click="openConsentSettings">
             Cookie-Einstellungen
@@ -74,6 +75,12 @@
 <script setup lang="ts">
 const theme = useThemeStore()
 const { openSettings: openConsentSettings } = useConsent()
+
+const legalLinks = [
+  { to: '/impressum', label: 'Impressum' },
+  { to: '/datenschutz', label: 'Datenschutz' },
+  { to: '/agb', label: 'AGB' },
+]
 
 interface NavigationItem {
   name: string

@@ -1,4 +1,4 @@
-import { getStoryPath, isServiceStory } from '../../../utils/storyblokRoutes'
+import { getStoryPaths, isServiceStory } from '../../../utils/storyblokRoutes'
 
 /**
  * Sitemap source: every published Storyblok story that maps to a real route.
@@ -6,7 +6,8 @@ import { getStoryPath, isServiceStory } from '../../../utils/storyblokRoutes'
  *
  * - home                  -> /
  * - service stories       -> /service/<slug>
- * - other root stories    -> /<slug>   (agb-und-impressum, faq, ueber-uns, ...)
+ * - other root stories    -> /<slug>   (agb, impressum, faq, ueber-uns, ...)
+ * - agb-und-impressum     -> /agb and /impressum (legacy combined story)
  * - nested non-services   -> skipped (no route renders them)
  * - robots "noindex"      -> skipped
  */
@@ -45,14 +46,19 @@ export default defineEventHandler(async () => {
     return []
   }
 
-  return stories
-    .filter((story) => {
-      if (story.content?.robots?.includes('noindex')) return false
-      if (story.full_slug.includes('/') && !isServiceStory(story)) return false
-      return true
-    })
-    .map(story => ({
-      loc: getStoryPath(story),
-      lastmod: story.published_at || story.updated_at || undefined,
-    }))
+  // One entry per path; if two stories end up on the same path, keep the newer lastmod
+  const entries = new Map<string, { loc: string, lastmod?: string }>()
+  for (const story of stories) {
+    if (story.content?.robots?.includes('noindex')) continue
+    if (story.full_slug.includes('/') && !isServiceStory(story)) continue
+
+    const lastmod = story.published_at || story.updated_at || undefined
+    for (const loc of getStoryPaths(story)) {
+      const existing = entries.get(loc)
+      if (!existing || (lastmod && (!existing.lastmod || lastmod > existing.lastmod))) {
+        entries.set(loc, { loc, lastmod })
+      }
+    }
+  }
+  return [...entries.values()]
 })
