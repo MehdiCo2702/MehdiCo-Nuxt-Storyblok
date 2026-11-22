@@ -66,7 +66,6 @@
 
 <script setup lang="ts">
 import { SiteThemeSwitch } from '#components';
-import anime from 'animejs'
 import { capitalize } from 'vue';
 import type { Story } from '~/stores/stories'
 
@@ -92,35 +91,8 @@ const closeMenu = () => {
   navigationStore.closeMenu()
 }
 
-onMounted(() => {
-  if (mobileMenuRef.value) {
-    anime({
-      targets: mobileMenuRef.value,
-      translateX: isOpen.value
-        ? '0%'
-        : side.value === 'left'
-          ? '-100%'
-          : '100%',
-      duration: 150,
-      easing: 'easeInOutQuad',
-    })
-  }
-})
-
-watch([isOpen, side], ([newValue, newSide]) => {
-  if (mobileMenuRef.value) {
-    anime({
-      targets: mobileMenuRef.value,
-      translateX: newValue
-        ? '0%'
-        : newSide === 'left'
-          ? '-100%'
-          : '100%',
-      duration: 150,
-      easing: 'easeInOutQuad',
-    })
-  }
-})
+// Open/closed position is pure CSS (see .menu-left/.menu-right/.is-open below), so the
+// server-rendered HTML already paints the drawer closed before any JS runs.
 </script>
 
 <style scoped lang="scss">
@@ -135,25 +107,16 @@ watch([isOpen, side], ([newValue, newSide]) => {
 .mobile-menu {
   @apply fixed top-0 w-64 h-full z-50 overflow-auto vertical-scrollbar bg-base-100 ring-1 ring-base-300 shadow-lg transform transition-transform duration-300 ease-in-out;
 
+  // Closed by default (off-screen on its side); .is-open below slides it in.
   &.menu-left {
     left: 0;
     right: auto;
+    @apply -translate-x-full;
   }
   &.menu-right {
     right: 0;
     left: auto;
-  }
-
-  &.animation-push {
-    @apply translate-x-0;
-  }
-
-  &.animation-overlay {
-    @apply translate-x-0;
-  }
-
-  &.animation-reveal {
-    @apply translate-x-0;
+    @apply translate-x-full;
   }
 
   &.orientation-horizontal {
@@ -169,10 +132,8 @@ watch([isOpen, side], ([newValue, newSide]) => {
   @apply fixed inset-0 bg-black bg-opacity-50;
 }
 
-.is-open {
-  .mobile-menu {
-    @apply translate-x-0;
-  }
+.mobile-navigation.is-open .mobile-menu {
+  @apply translate-x-0;
 }
 
 .vertical-scrollbar::-webkit-scrollbar-thumb {
