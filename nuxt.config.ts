@@ -84,6 +84,8 @@ export default defineNuxtConfig({
   routeRules: {
     // The previous setup served a sitemap index here; keep the old URL working
     '/sitemap_index.xml': { redirect: { to: '/sitemap.xml', statusCode: 301 } },
+    // Renamed Storyblok slugs: keep old URLs (Google index, bookmarks, cached links) working
+    '/service/fliessenarbeiten': { redirect: { to: '/service/fliesenarbeiten', statusCode: 301 } },
   },
 
   // Robots configuration
