@@ -29,8 +29,9 @@ if (!story.value) {
   throw createError({ statusCode: 404, statusMessage: 'Seite nicht gefunden', fatal: true })
 }
 
+const navbarBlok = story?.value.content?.navBar?.[0]
 const ueberUnsBlok = story?.value.content?.body?.find((blok: any) => blok.component === 'ueberUns' || blok.component === 'ueber-uns')
-const { navbarBlok, footerBlok } = await useHomeChrome()
+const footerBlok = story?.value.content?.footer?.[0]
 
 useStoryblokSeo(story.value)
 </script>
