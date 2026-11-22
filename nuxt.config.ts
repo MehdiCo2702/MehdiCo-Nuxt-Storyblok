@@ -91,16 +91,21 @@ export default defineNuxtConfig({
     disallow: ['/emailpreview'],
   },
 
-  // Schema.org configuration for organization identity
+  // Schema.org identity: local trade business (name + url come from `site`).
+  // Contact data mirrors the Impressum in Storyblok – keep both in sync.
   schemaOrg: {
     identity: {
-      type: 'Organization',
-      name: 'MehdiCo',
-      url: 'https://www.mehdi-co.com',
-      logo: 'https://www.mehdi-co.com/logo.png', // Update with actual logo path
+      type: 'LocalBusiness',
+      '@type': ['Organization', 'LocalBusiness', 'HomeAndConstructionBusiness'],
+      logo: '/logo.png',
+      image: '/logo.png',
       description: 'Ihr vertrauenswürdiger Partner für Umzugs- und Handwerksdienstleistungen in Berlin und Brandenburg',
+      telephone: '+49 172 6678684',
+      email: 'info@mehdi-co.com',
       address: {
         '@type': 'PostalAddress',
+        streetAddress: 'Klixstraße 33b',
+        postalCode: '13403',
         addressLocality: 'Berlin',
         addressRegion: 'Berlin',
         addressCountry: 'DE',
@@ -196,11 +201,15 @@ export default defineNuxtConfig({
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
         { name: 'keywords', content: 'Umzug, Küchenmontage, Malerarbeiten, Laminatverlegung, Entrümpelung, Sanitärarbeiten, Schränke, Schlafzimmer, Abfallentsorgung, Trockenbau, An- und Verkauf, Elektriker-Dienste' },
         { name: 'author', content: 'Fadel Mehdi' },
+        { name: 'theme-color', content: '#3070ff' },
         { name: 'twitter:card', content: 'summary_large_image' },
         { name: 'twitter:site', content: '@MehdiCo' },
       ],
       link: [
         { rel: 'icon', type: 'image/svg+xml', href: '/logoHeart.svg' },
+        { rel: 'icon', type: 'image/png', sizes: '48x48', href: '/favicon-48x48.png' },
+        { rel: 'apple-touch-icon', sizes: '180x180', href: '/apple-touch-icon.png' },
+        { rel: 'manifest', href: '/site.webmanifest' },
         { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap' },
       ],
     },
