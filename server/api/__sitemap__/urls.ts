@@ -1,45 +1,58 @@
+import { getStoryPath, isServiceStory } from '../../../utils/storyblokRoutes'
+
 /**
- * Dynamic sitemap handler for Storyblok stories
- * This fetches all published stories from Storyblok and adds them to the sitemap
- * 
- * Customize the 'starts_with' parameter to filter specific folders/routes
- * or remove it to include all stories
+ * Sitemap source: every published Storyblok story that maps to a real route.
+ * Registered in nuxt.config.ts under `sitemap.sources`.
+ *
+ * - home                  -> /
+ * - service stories       -> /service/<slug>
+ * - other root stories    -> /<slug>   (agb-und-impressum, faq, ueber-uns, ...)
+ * - nested non-services   -> skipped (no route renders them)
+ * - robots "noindex"      -> skipped
  */
 
-export default defineEventHandler(async (event) => {
-  const storyblokApi = useStoryblokApi()
-  
-  try {
-    // Fetch all published stories from Storyblok
-    const { data } = await storyblokApi.get('cdn/stories', {
-      version: 'published',
-      // Optional: filter by folder (e.g., 'services/' for service pages)
-      // starts_with: 'services/',
-    })
+interface StoryblokStory {
+  slug: string
+  full_slug: string
+  published_at?: string | null
+  updated_at?: string | null
+  tag_list?: string[]
+  content?: { robots?: string, body?: Array<{ component?: string }> }
+}
 
-    // Map stories to sitemap URLs
-    const urls = data.stories
-      .filter((story: any) => {
-        // Exclude the home page (already in static routes)
-        if (story.full_slug === 'home') return false
-        
-        // Exclude any other pages you don't want in sitemap
-        // e.g., if (story.full_slug.startsWith('draft/')) return false
-        
-        return true
-      })
-      .map((story: any) => ({
-        loc: `/${story.full_slug}`,
-        lastmod: story.published_at || story.created_at,
-        
-        // Optional: Set priority based on story importance
-        // Higher priority (0.8-1.0) for main pages, lower (0.3-0.7) for others
-        _sitemap: story.full_slug.includes('services') ? 'pages' : 'pages',
-      }))
-      
-    return urls
-  } catch (error) {
-    console.error('Error fetching Storyblok stories for sitemap:', error)
+const PER_PAGE = 100
+const MAX_PAGES = 10
+
+export default defineEventHandler(async () => {
+  const token = useRuntimeConfig().public.storyblok?.accessToken as string | undefined
+  if (!token) {
+    console.error('[sitemap] Storyblok access token missing')
     return []
   }
+
+  const stories: StoryblokStory[] = []
+  try {
+    for (let page = 1; page <= MAX_PAGES; page++) {
+      const res = await $fetch<{ stories: StoryblokStory[] }>('https://api.storyblok.com/v2/cdn/stories', {
+        query: { token, version: 'published', per_page: PER_PAGE, page },
+      })
+      stories.push(...res.stories)
+      if (res.stories.length < PER_PAGE) break
+    }
+  }
+  catch (error) {
+    console.error('[sitemap] Failed to fetch Storyblok stories:', error)
+    return []
+  }
+
+  return stories
+    .filter((story) => {
+      if (story.content?.robots?.includes('noindex')) return false
+      if (story.full_slug.includes('/') && !isServiceStory(story)) return false
+      return true
+    })
+    .map(story => ({
+      loc: getStoryPath(story),
+      lastmod: story.published_at || story.updated_at || undefined,
+    }))
 })

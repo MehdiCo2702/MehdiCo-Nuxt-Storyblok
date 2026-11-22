@@ -53,6 +53,8 @@ export default defineNuxtConfig({
     '@vee-validate/nuxt',
     'nuxt-nodemailer',
     '@hypernym/nuxt-anime',
+    // @nuxtjs/seo 3.x installs its sub-modules via `moduleDependencies`, which Nuxt 3.17 ignores,
+    // so they have to stay listed explicitly until Nuxt is upgraded.
     '@nuxtjs/seo',
     '@nuxtjs/sitemap',
     '@nuxtjs/robots',
@@ -61,20 +63,25 @@ export default defineNuxtConfig({
     'nuxt-gtag'
   ],
 
-  // Nuxt SEO Site Config - shared configuration for all SEO modules
+  // Nuxt SEO Site Config - shared configuration for all SEO modules.
+  // Must match the primary domain on Vercel (www.mehdi-co.com redirects to mehdi-co.com).
   site: {
-    url: 'https://www.mehdi-co.com',
+    url: 'https://mehdi-co.com',
     name: 'MehdiCo',
     description: 'Ihr vertrauenswürdiger Partner für Umzugs- und Handwerksdienstleistungen',
     defaultLocale: 'de',
   },
 
-  // Sitemap configuration
+  // Sitemap: built entirely from published Storyblok stories (see server/api/__sitemap__/urls.ts),
+  // so it only lists pages that actually exist, with real lastmod dates.
   sitemap: {
-    enabled: true,
-    strictNuxtContentPaths: true,
-    autoLastmod: true,
-    sitemaps: true,
+    sources: ['/api/__sitemap__/urls'],
+    excludeAppSources: true,
+  },
+
+  routeRules: {
+    // The previous setup served a sitemap index here; keep the old URL working
+    '/sitemap_index.xml': { redirect: { to: '/sitemap.xml', statusCode: 301 } },
   },
 
   // Robots configuration
@@ -124,7 +131,6 @@ export default defineNuxtConfig({
     gtagId: process.env.NUXT_gtagId,
     public: {
       storyBlokVersion: process.env.NUXT_storyBlokVersion,
-      siteUrl: 'https://www.mehdi-co.com',
     }
   },
 
