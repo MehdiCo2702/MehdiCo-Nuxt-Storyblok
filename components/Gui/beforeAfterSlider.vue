@@ -8,24 +8,26 @@
       @touchmove="handleTouchMove"
       @touchstart="handleTouchStart"
     >
-      <NuxtImg
+      <img
         :alt="beforeAlt"
         :src="beforeImage"
+        :srcset="imageSet(beforeImage)" sizes="(max-width: 700px) 100vw, 700px"
         class="object-cover w-full h-full"
         draggable="false"
-        priority
+        loading="lazy" decoding="async"
       />
 
       <div
         class="absolute top-0 left-0 right-0 w-full max-w-[700px] aspect-[70/45] m-auto overflow-hidden select-none"
         :style="{ clipPath: `inset(0 ${100 - sliderPosition}% 0 0)` }"
       >
-        <NuxtImg
+        <img
           :alt="afterAlt"
           :src="afterImage"
+          :srcset="imageSet(afterImage)" sizes="(max-width: 700px) 100vw, 700px"
           class="object-cover w-full h-full"
           draggable="false"
-          priority
+          loading="lazy" decoding="async"
         />
       </div>
       <div
@@ -57,6 +59,16 @@ const props = defineProps({
     required: true,
   },
 });
+
+function imageSet(url: string) {
+  const match = url?.match(/^https:\/\/a\.storyblok\.com\/f\/\d+\/(\d+)x\d+\/[^/?]+\/[^/?]+\.(?:jpe?g|png|webp)$/i)
+  if (!match) return undefined
+  const max = Math.min(Number(match[1]), 1400)
+  if (!max) return undefined
+  return [...[480, 700, 1024].filter(w => w < max), max]
+    .map(w => url + '/m/' + w + 'x0/filters:format(webp):quality(80) ' + w + 'w')
+    .join(', ')
+}
 
 const sliderPosition = ref(50);
 const isDragging = ref(false);
