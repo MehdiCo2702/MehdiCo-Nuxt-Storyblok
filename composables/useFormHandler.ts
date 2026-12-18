@@ -4,6 +4,7 @@ export function useFormHandler() {
   const contactFormStore = useContactFormStore();
   const notificationStore = useNotificationStore();
   const { allAccepted } = useConsent();
+  const { gtag } = useGtag();
   const errors = computed(() => inquiryErrors(contactFormStore));
 
   const sendForm = async () => {
@@ -37,7 +38,11 @@ export function useFormHandler() {
         if (allAccepted.value && typeof window !== 'undefined') {
           try {
             const browser = window as Window & { dataLayer?: unknown[] };
-            (browser.dataLayer ??= []).push({ event: 'mehdi_form_success' });
+            if (document.querySelector('script[src*="/gtm.js?"]')) {
+              (browser.dataLayer ??= []).push({ event: 'mehdi_form_success' });
+            } else {
+              gtag('event', 'generate_lead', { send_to: 'G-MY80RDWG5N' });
+            }
           } catch {
             // Analytics must never make a successful submission look unsuccessful.
           }
