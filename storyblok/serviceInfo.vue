@@ -113,21 +113,6 @@
           </div>
         </div>
 
-        <section v-if="comparison" class="mt-10 grid md:grid-cols-2 gap-6 items-center">
-          <div>
-            <h2 class="text-xl font-semibold">{{ route.params.id === 'wohnungsrenovierung-berlin' ? 'Holzlamellen am Treppenaufgang' : 'Wasserschaden vor und nach der Instandsetzung' }}</h2>
-            <p class="mt-3" v-if="route.params.id === 'wohnungsrenovierung-berlin'">Unter der Dachschräge trennt eine Reihe senkrechter Holzlamellen den Treppenaufgang vom Wohnbereich. Durch die Zwischenräume fällt weiterhin Tageslicht.</p>
-            <p class="mt-3">Bewegen Sie den Regler nach rechts, um mehr vom ursprünglichen Zustand zu sehen. Ganz links sehen Sie das fertige Ergebnis.</p>
-          </div>
-          <figure class="w-full max-w-sm mx-auto">
-            <div class="relative overflow-hidden rounded-xl bg-base-200" :style="{ aspectRatio: route.params.id === 'wohnungsrenovierung-berlin' ? '1126/2000' : '3/4' }">
-              <img v-for="i in [1,0]" :key="comparison[i][1]" class="absolute inset-0 w-full h-full object-cover" :alt="comparison[i][0]" :src="comparison[i][1] + '/m/720x0/filters:format(webp):quality(80)'" loading="lazy" decoding="async" :style="i === 0 ? { clipPath: 'inset(0 ' + (100-split) + '% 0 0)' } : {}" />
-              <div aria-hidden="true" class="absolute top-0 bottom-0 border-l-2 border-white" :style="{left:split+'%'}"></div>
-            </div>
-            <figcaption class="flex justify-between mt-2 text-sm"><span>Vorher</span><span>Nachher</span></figcaption>
-            <input v-model.number="split" type="range" min="0" max="100" aria-label="Anteil des Vorher-Bildes" :aria-valuetext="split + ' Prozent vorher'" class="w-full h-11 cursor-ew-resize" />
-          </figure>
-        </section>
         <!-- Reviews Section -->
         <div class="mt-16">
           <h2 class="text-2xl font-bold mb-8">Kundenrezensionen</h2>
@@ -235,7 +220,6 @@ const plan = computed(() => plans[route.params.id])
 const works = ref([])
 const size = ref('')
 const purpose = ref('')
-const split = ref(50)
 const tips = {
   'Eigenheim': 'Wenn Sie während der Arbeiten in der Wohnung bleiben, nennen Sie uns bitte die Räume, die jederzeit nutzbar sein müssen.',
   'Wohnungskauf': 'Wann bekommen Sie die Schlüssel und wann möchten Sie einziehen? Mit einem Grundriss und diesen beiden Terminen können wir die Reihenfolge der Arbeiten besprechen.',
@@ -244,8 +228,7 @@ const tips = {
 }
 const unitLabel = computed(() => route.params.id === 'entruempelung-berlin' ? 'Zu räumende Fläche' : route.params.id === 'trockenbau' ? 'Wand- oder Deckenfläche' : route.params.id === 'badsanierung-berlin' ? 'Badfläche' : 'Wohnfläche')
 const showPurpose = computed(() => ['wohnungsrenovierung-berlin','renovierung-hausverwaltungen-berlin','badsanierung-berlin'].includes(route.params.id))
-const comparison = computed(() => route.params.id === 'wohnungsrenovierung-berlin' ? [["Offener Treppenaufgang unter der Dachschräge vor der Montage der Holzlamellen","https://a.storyblok.com/f/313619/1126x2000/98828d1792/mehdico-treppe-vorher.jpg"],["Fertige Abtrennung mit senkrechten Holzlamellen am Treppenaufgang unter der Dachschräge","https://a.storyblok.com/f/313619/1126x2000/2cb6bad528/mehdico-treppe-nachher.jpg"]] : route.params.id === 'wasserschadensanierung-berlin' ? [["Wasserschaden – vorher","https://a.storyblok.com/f/313619/750x1000/94bbffb792/photo-2025-05-07-15-09-11.jpg"],["Wasserschaden – nachher","https://a.storyblok.com/f/313619/1200x1600/e30a9cd25d/photo-2025-05-07-15-09-11-1.jpg"]] : null)
-watch(() => route.params.id, () => { works.value = []; size.value = ''; purpose.value = ''; split.value = 50 })
+watch(() => route.params.id, () => { works.value = []; size.value = ''; purpose.value = '' })
 function preparePlan() {
   setContactService()
   const lines = [plan.value[0], purpose.value, works.value.join(', '), size.value > 0 && size.value <= 10000 && (unitLabel.value + ' ca. ' + size.value + ' m²')].filter(Boolean)
