@@ -5,9 +5,9 @@
 
     <section class="h-full">
       <!-- Cover Image -->
-      <section class="relative min-h-[60vh] bg-gray-900">
+      <section class="relative min-h-[280px] md:min-h-[360px] bg-gray-900">
         <div class="absolute inset-0">
-          <img v-if="hero" loading="eager" fetchpriority="high" :src="hero" :srcset="heroSet" sizes="100vw" :alt="blok?.hero_image.alt || blok?.hero_title"
+          <img v-if="hero" loading="eager" fetchpriority="high" :src="hero" :srcset="heroSet" sizes="100vw" :alt="blok?.hero_image?.alt || blok?.hero_title"
             class="object-cover w-full h-full opacity-40" />
         </div>
 
@@ -29,34 +29,41 @@
         <a class="btn btn-outline" :href="whatsappInquiry">WhatsApp</a>
       </nav>
 
-      <!-- Nav Arrows -->
-      <!-- <div>
-        <div class="absolute inset-y-0 left-0 flex items-center">
-          <NuxtLink to="/service/kuechenmontage"
-            class="bg-black bg-opacity-30 hover:bg-opacity-50 text-white p-4 rounded-r-lg transition-all group">
-
-            <Icon name="mdi:chevron-left" class="w-6 h-6 text-white" />
-            <div
-              class="absolute left-16 bg-black bg-opacity-75 text-white p-2 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">
-              Previous: [Service Name]
+      <div v-if="plan" id="projektplan" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
+        <section class="bg-base-100 border border-base-300 rounded-xl p-5 sm:p-7">
+          <h2 class="text-xl font-semibold">{{ plan[0] }} – in zwei Schritten zum Angebot</h2>
+          <p class="mt-2 text-base">Wählen Sie die Arbeiten aus. Im nächsten Schritt können Sie Ihre Angaben ergänzen und Fotos anhängen.</p>
+          <fieldset class="mt-4">
+            <legend class="font-medium">1. Was ist geplant?</legend>
+            <div class="flex flex-wrap gap-2 mt-2">
+              <label v-for="item in plan.slice(1)" :key="item" class="cursor-pointer rounded-lg border px-3 py-2 flex gap-2 items-center min-h-[44px]" :class="works.includes(item) ? 'border-primary bg-primary/10' : 'border-base-300'">
+                <input v-model="works" type="checkbox" :value="item" class="checkbox checkbox-sm checkbox-primary">{{ item }}
+              </label>
             </div>
-          </NuxtLink>
-        </div>
+          </fieldset>
+          <div class="mt-4 grid sm:grid-cols-2 gap-3">
+            <label v-if="hasBudget" class="min-w-0">Anlass (optional)
+              <select v-model="purpose" class="select select-bordered block w-full mt-1 text-base"><option value="">Bitte wählen</option><option v-for="(_,key) in tips" :key="key">{{ key }}</option></select>
+            </label>
+            <label v-if="route.params.id !== 'entruempelung-berlin'" class="min-w-0">{{ unitLabel }} in m² (optional)
+              <input v-model.number="size" type="number" min="1" max="10000" inputmode="decimal" class="input input-bordered block w-full mt-1 text-base" placeholder="Fläche in m²">
+            </label>
+          </div>
+          <p v-if="purpose" class="mt-3 text-base" aria-live="polite">{{ tips[purpose] }}</p>
+          <p v-if="route.params.id === 'entruempelung-berlin'" class="mt-3">Ergänzen Sie im Formular bitte die Etage, den Zugang zum Aufzug und besonders schwere Gegenstände.</p>
+          <details v-if="hasBudget" class="mt-4">
+            <summary class="cursor-pointer font-medium py-2">Eigenes Renovierungsbudget berechnen</summary>
+            <p class="text-sm mb-2">Tragen Sie oben die Fläche ein und hier Ihren eigenen Betrag je Quadratmeter. Das Ergebnis ist Ihr Planungsbudget. Die ausgewählten Arbeiten werden separat angefragt.</p>
+            <label>Ihr Budget in €/m²<input v-model.number="rate" class="input input-bordered block w-full max-w-sm mt-1 text-base" type="number" min="0.01" max="100000" step="0.01" inputmode="decimal"></label>
+            <output class="block font-semibold mt-2" aria-live="polite">{{ budget ? 'Ihr Gesamtbudget beträgt ' + budget : 'Bitte Fläche und Betrag eingeben.' }}</output>
+            <p class="text-sm">Die tatsächlichen Kosten hängen von Zustand, Material und Umfang ab. Sie erhalten einen Preis erst mit dem Angebot.</p>
+          </details>
+          <NuxtLink to="/#contact" class="btn btn-primary mt-4 h-auto py-3" @click="preparePlan">2. Weiter zum Anfrageformular</NuxtLink>
+        </section>
+      </div>
 
-        <div class="absolute inset-y-0 right-0 flex items-center">
-          <NuxtLink to="/service/kuechenmontage"
-            class="bg-black bg-opacity-30 hover:bg-opacity-50 text-white p-4 rounded-l-lg transition-all group">
 
-            <Icon name="mdi:chevron-right" class="w-6 h-6 text-white" />
-            <div
-              class="absolute right-16 bg-black bg-opacity-75 text-white p-2 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">
-              Next: [Service Name]
-            </div>
-          </NuxtLink>
-        </div>
-      </div> -->
-
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <!-- Service Overview -->
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
           <div
@@ -112,6 +119,21 @@
           </div>
         </div>
 
+        <section v-if="comparison" class="mt-10 grid md:grid-cols-2 gap-6 items-center">
+          <div>
+            <h2 class="text-xl font-semibold">{{ route.params.id === 'wohnungsrenovierung-berlin' ? 'Holzlamellen am Treppenaufgang' : 'Wasserschaden vor und nach der Instandsetzung' }}</h2>
+            <p class="mt-3" v-if="route.params.id === 'wohnungsrenovierung-berlin'">Unter der Dachschräge trennt eine Reihe senkrechter Holzlamellen den Treppenaufgang vom Wohnbereich. Durch die Zwischenräume fällt weiterhin Tageslicht.</p>
+            <p class="mt-3">Bewegen Sie den Regler nach rechts, um mehr vom ursprünglichen Zustand zu sehen. Ganz links sehen Sie das fertige Ergebnis.</p>
+          </div>
+          <figure class="w-full max-w-sm mx-auto">
+            <div class="relative overflow-hidden rounded-xl bg-base-200" :style="{ aspectRatio: route.params.id === 'wohnungsrenovierung-berlin' ? '1126/2000' : '3/4' }">
+              <img v-for="i in [1,0]" :key="comparison[i][1]" class="absolute inset-0 w-full h-full object-cover" :alt="comparison[i][0]" :src="comparison[i][1] + '/m/720x0/filters:format(webp):quality(80)'" loading="lazy" decoding="async" :style="i === 0 ? { clipPath: 'inset(0 ' + (100-split) + '% 0 0)' } : {}" />
+              <div aria-hidden="true" class="absolute top-0 bottom-0 border-l-2 border-white" :style="{left:split+'%'}"></div>
+            </div>
+            <figcaption class="flex justify-between mt-2 text-sm"><span>Vorher</span><span>Nachher</span></figcaption>
+            <input v-model.number="split" type="range" min="0" max="100" aria-label="Anteil des Vorher-Bildes" :aria-valuetext="split + ' Prozent vorher'" class="w-full h-11 cursor-ew-resize" />
+          </figure>
+        </section>
         <!-- Reviews Section -->
         <div class="mt-16">
           <h2 class="text-2xl font-bold mb-8">Kundenrezensionen</h2>
@@ -119,7 +141,7 @@
             <GuiUserRatings v-for="review in blok.reviews" :key="review._uid" :review="review" />
             <div v-if="(blok.reviews || []).length < 3"
               class="bg-base-100 ring-1 ring-base-300 shadow-xl rounded-lg p-6 flex flex-col gap-4 items-center justify-center">
-              <p class="text-base-content/90">Schicke uns deine Rezension!</p>
+              <p class="text-base-content/90">Wie zufrieden waren Sie mit unserer Arbeit?</p>
               <a href="https://search.google.com/local/writereview?placeid=ChIJZbK7A_pTqEcR_Wr60f5Gaas" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Jetzt bewerten</a>
             </div>
           </div>
@@ -200,13 +222,45 @@ const images = computed(() => (props.blok?.Images ?? []).filter(image => image?.
   id: image.id,
   src: image.filename,
   alt: image.alt || `${props.blok?.hero_title || 'MehdiCo'} – Bild ${index + 1}`,
-  thumbnail: image.filename
+  thumbnail: /^https:\/\/a\.storyblok\.com\/f\/.+\.(?:jpg|jpeg|png|webp)$/i.test(image.filename) ? image.filename + '/m/360x0/filters:format(webp):quality(78)' : image.filename
 })));
 
 const contactStore = useContactFormStore();
 
 const route = useRoute();
 const { id: service } = route.params;
+
+const plans = {
+  'wohnungsrenovierung-berlin': ['Wohnung renovieren', 'Streichen', 'Spachteln', 'Tapeten entfernen', 'Boden erneuern', 'Bad modernisieren', 'Komplettsanierung'],
+  'renovierung-hausverwaltungen-berlin': ['Leerwohnung vorbereiten', 'Räumung', 'Wände ausbessern', 'Anstrich', 'Boden erneuern', 'Übergabe vorbereiten'],
+  'badsanierung-berlin': ['Bad sanieren', 'Rückbau', 'Fliesen', 'Dusche', 'Waschtisch', 'Komplettes Bad'],
+  'entruempelung-berlin': ['Räumung planen', 'Wohnung', 'Keller', 'Dachboden', 'Garage', 'Möbel demontieren'],
+  'trockenbau': ['Trockenbau planen', 'Trennwand', 'Decke', 'Dämmung', 'Türöffnung', 'Spachteln']
+}
+const plan = computed(() => plans[route.params.id])
+const works = ref([])
+const size = ref('')
+const rate = ref('')
+const purpose = ref('')
+const split = ref(50)
+const tips = {
+  'Eigenheim': 'Wenn Sie während der Arbeiten in der Wohnung bleiben, nennen Sie uns bitte die Räume, die jederzeit nutzbar sein müssen.',
+  'Wohnungskauf': 'Wann bekommen Sie die Schlüssel und wann möchten Sie einziehen? Mit einem Grundriss und diesen beiden Terminen können wir die Reihenfolge der Arbeiten besprechen.',
+  'Vermietung': 'Bei einem Mieterwechsel helfen uns das Auszugsdatum und der geplante Einzug. Sagen Sie uns, welche Böden und Einbauten erhalten bleiben sollen.',
+  'Hausverwaltung': 'Für die Freigabe durch den Eigentümer können Sie notwendige Reparaturen und optionale Verbesserungen getrennt anfragen. Nennen Sie uns bitte auch den Zugang zur Wohnung und den Übergabetermin.'
+}
+const unitLabel = computed(() => route.params.id === 'trockenbau' ? 'Wand- oder Deckenfläche' : route.params.id === 'badsanierung-berlin' ? 'Badfläche' : 'Wohnfläche')
+const hasBudget = computed(() => ['wohnungsrenovierung-berlin','renovierung-hausverwaltungen-berlin','badsanierung-berlin'].includes(route.params.id))
+const budget = computed(() => size.value > 0 && size.value <= 10000 && rate.value > 0 && rate.value <= 100000 ? (size.value * rate.value).toLocaleString('de-DE',{style:'currency',currency:'EUR'}) : '')
+const comparison = computed(() => route.params.id === 'wohnungsrenovierung-berlin' ? [["Offener Treppenaufgang unter der Dachschräge vor der Montage der Holzlamellen","https://a.storyblok.com/f/313619/1126x2000/98828d1792/mehdico-treppe-vorher.jpg"],["Fertige Abtrennung mit senkrechten Holzlamellen am Treppenaufgang unter der Dachschräge","https://a.storyblok.com/f/313619/1126x2000/2cb6bad528/mehdico-treppe-nachher.jpg"]] : route.params.id === 'wasserschadensanierung-berlin' ? [["Wasserschaden – vorher","https://a.storyblok.com/f/313619/750x1000/94bbffb792/photo-2025-05-07-15-09-11.jpg"],["Wasserschaden – nachher","https://a.storyblok.com/f/313619/1200x1600/e30a9cd25d/photo-2025-05-07-15-09-11-1.jpg"]] : null)
+watch(() => route.params.id, () => { works.value = []; size.value = ''; rate.value = ''; purpose.value = ''; split.value = 50 })
+function preparePlan() {
+  setContactService()
+  const lines = [plan.value[0], purpose.value, works.value.join(', '), size.value > 0 && size.value <= 10000 && (unitLabel.value + ' ca. ' + size.value + ' m²'), hasBudget.value && budget.value && ('Mein Budget: ' + budget.value)].filter(Boolean)
+  const message = 'Ich bitte um ein Angebot für folgendes Projekt: ' + lines.join(' · ') + '.'
+  if (!contactStore.message.includes(message) && (contactStore.message.length + message.length + 2 <= 8000)) contactStore.updateMessage([contactStore.message,message].filter(Boolean).join('\n\n'))
+}
+
 
 // Function to capitalize the first letter of a string
 function capitalizeFirstLetter(string) {
