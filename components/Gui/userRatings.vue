@@ -20,8 +20,8 @@
       {{ review.customer_quote }}
     </p>
     <div class="flex items-center">
-      <div class="h-10 w-10 rounded-full">
-        <NuxtImg :src="review.customer_image.filename" :alt="review.customer_image.alt" class="h-10 w-10 rounded-full object-cover" />
+      <div v-if="review.customer_image?.filename" class="h-10 w-10 rounded-full">
+        <NuxtImg loading="lazy" width="40" height="40" :src="review.customer_image.filename" :alt="review.customer_image.alt" class="h-10 w-10 rounded-full object-cover" />
       </div>
       <div class="ml-3">
         <p class="text-sm font-medium">{{ review.customer_name }}</p>
