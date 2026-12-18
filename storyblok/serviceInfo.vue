@@ -12,13 +12,16 @@
         </div>
 
         <!-- Content -->
-        <div class="relative max-w-7xl mx-auto py-24 px-4 sm:py-32 sm:px-6 lg:px-8">
+        <div class="relative max-w-7xl mx-auto py-14 px-4 sm:py-20 sm:px-6 lg:px-8">
           <h1 class="text-[30px] md:text-[40px] leading-tight font-extrabold tracking-tight text-white break-words">
             {{ blok?.hero_title }}
           </h1>
-          <p class="mt-6 max-w-3xl text-xl text-primary-content/80">
+          <p class="mt-4 max-w-3xl text-lg sm:text-xl text-white">
             {{ blok?.hero_subtitle }}
           </p>
+          <NuxtLink to="/#contact" class="btn btn-primary mt-6" @click="setContactService()">
+            Angebot anfragen
+          </NuxtLink>
         </div>
       </section>
       <nav aria-label="Direkter Kontakt" class="grid grid-cols-2 gap-2 p-3 md:hidden">
