@@ -64,9 +64,9 @@ export default defineNuxtConfig({
   ],
 
   // Nuxt SEO Site Config - shared configuration for all SEO modules.
-  // Must match the primary domain on Vercel (www.mehdi-co.com redirects to mehdi-co.com).
+  // Must match the primary domain on Vercel (mehdi-co.com redirects to www.mehdi-co.com).
   site: {
-    url: 'https://mehdi-co.com',
+    url: 'https://www.mehdi-co.com',
     name: 'MehdiCo',
     description: 'Ihr vertrauenswürdiger Partner für Umzugs- und Handwerksdienstleistungen',
     defaultLocale: 'de',
