@@ -193,4 +193,37 @@ h2.text-2xl.font-bold[class~="md:text-4xl"] {
 @media (min-width: 768px) {
   h2.text-2xl.font-bold[class~="md:text-4xl"] { font-size: 26px; }
 }
+/* Keep body copy and actions readable on the light corporate theme. */
+html[data-theme="corporate"] :is(#services, #contact, #consulting, footer) [class*="text-base-content/"] {
+  color: #263445;
+}
+html[data-theme="corporate"] :is(.btn-primary, #landing .btn-info):not(.btn-outline):not(:disabled) {
+  color: white;
+  background-color: #174e94;
+  border-color: #174e94;
+}
+html[data-theme="corporate"] #landing .btn-success {
+  color: white;
+  background-color: #096644;
+  border-color: #096644;
+}
+html[data-theme="corporate"] :is(.btn-primary.btn-outline, .link-primary):not(:hover) {
+  color: #174e94;
+  border-color: #174e94;
+}
+html[data-theme="corporate"] .btn-primary.btn-outline:hover {
+  background-color: #174e94;
+  color: white;
+}
+html[data-theme="corporate"] .brand-text {
+  background: none;
+  color: #263445;
+  -webkit-text-fill-color: currentColor;
+}
+html .logo-container .mc-mark.icon-shake { animation: none; }
+:where(a, button, input, select, textarea):focus-visible {
+  outline: 3px solid #1555a4;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px white;
+}
 </style>
