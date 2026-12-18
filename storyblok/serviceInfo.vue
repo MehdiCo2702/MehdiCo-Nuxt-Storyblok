@@ -5,15 +5,15 @@
 
     <section class="h-full">
       <!-- Cover Image -->
-      <section class="relative h-[60vh] bg-gray-900">
+      <section class="relative min-h-[60vh] bg-gray-900">
         <div class="absolute inset-0">
-          <NuxtImg :src="blok?.hero_image.filename" :alt="blok?.hero_image.alt || blok?.hero_title"
+          <NuxtImg v-if="blok?.hero_image?.filename" loading="eager" fetchpriority="high" :src="blok.hero_image.filename" :alt="blok?.hero_image.alt || blok?.hero_title"
             class="object-cover w-full h-full opacity-40" />
         </div>
 
         <!-- Content -->
         <div class="relative max-w-7xl mx-auto py-24 px-4 sm:py-32 sm:px-6 lg:px-8">
-          <h1 class="text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl">
+          <h1 class="text-[30px] md:text-[40px] leading-tight font-extrabold tracking-tight text-white break-words">
             {{ blok?.hero_title }}
           </h1>
           <p class="mt-6 max-w-3xl text-xl text-primary-content/80">
@@ -21,6 +21,11 @@
           </p>
         </div>
       </section>
+      <nav aria-label="Direkter Kontakt" class="grid grid-cols-2 gap-2 p-3 md:hidden">
+        <a class="btn btn-primary" href="tel:+491726678684">Anrufen</a>
+        <a class="btn btn-outline" href="https://wa.me/491726678684">WhatsApp</a>
+      </nav>
+
       <!-- Nav Arrows -->
       <!-- <div>
         <div class="absolute inset-y-0 left-0 flex items-center">
@@ -57,7 +62,7 @@
               class="icon-[tabler--quote] text-base-300/80 absolute -bottom-1 end-6 size-16 rotate-0 rtl:rotate-180"></span>
             <span
               class="icon-[tabler--quote] text-base-300/80 absolute -top-1 start-6 size-16 rotate-180 rtl:rotate-0"></span> -->
-            <div class="relative z-[1] prose prose-lg max-w-none text-pretty">
+            <div class="relative z-[1] prose text-[16px] md:text-[17px] max-w-none text-pretty">
               <GuiRichTextRenderer :text="serviceBeschreibung" />
             </div>
           </div>
@@ -65,14 +70,14 @@
           <!-- Booking Card -->
           <div class="lg:col-span-1">
             <div class="bg-base-100 ring-1 ring-base-300 shadow-xl rounded-lg p-6 relative">
-              <h3 class="text-xl font-medium text-center">{{ blok?.card_title }}</h3>
+              <h2 class="text-xl font-medium text-center">{{ blok?.card_title }}</h2>
               <div class="mt-4">
                 <div v-if="blok.service_cost || blok.cost_type" class="flex items-baseline justify-between">
                   <span class="text-2xl font-semibold">€{{ blok?.service_cost }}</span>
                   <span class="text-md text-gray-500">{{ blok?.cost_type }}</span>
                 </div>
 
-                <div class="mt-6" v-on:click="setContactService()">
+                <div v-if="blok.action?.[0]?.link" class="mt-6" v-on:click="setContactService()">
                   <NuxtLink v-if="blok.action[0].action === 'intern'" :to="blok.action[0].link.cached_url"
                     class="btn btn-block text-sm sm:text-base lg:text-lg font-semibold"
                     :class="blok.featured ? 'btn-info' : 'btn-primary'">
@@ -107,7 +112,7 @@
             <div v-if="blok.reviews.length < 3"
               class="bg-base-100 ring-1 ring-base-300 shadow-xl rounded-lg p-6 flex flex-col gap-4 items-center justify-center">
               <p class="text-base-content/90">Schicke uns deine Rezension!</p>
-              <NuxtLink to="/#contact" class="btn btn-primary">Jetzt bewerten</NuxtLink>
+              <a href="https://search.google.com/local/writereview?placeid=ChIJZbK7A_pTqEcR_Wr60f5Gaas" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Jetzt bewerten</a>
             </div>
           </div>
         </div>
@@ -136,7 +141,7 @@ const props = defineProps({
   }
 });
 
-const quickServices = ref(props.blok?.Service.map(service => ({
+const quickServices = ref((props.blok?.Service ?? []).map(service => ({
   _uid: service._uid,
   Service_Icon: service.Service_Icon,
   Service_Name: service.Service_Name,
@@ -145,10 +150,24 @@ const quickServices = ref(props.blok?.Service.map(service => ({
   Service_Link: service.service_link
 })));
 
-const serviceBeschreibung = computed(() => renderRichText(props.blok?.description));
+const serviceBeschreibung = computed(() => {
+  const doc = props.blok?.description;
+  if (!Array.isArray(doc?.content)) return renderRichText(doc);
+  const levels = doc.content.filter(node => node.type === 'heading').map(node => Number(node.attrs?.level) || 2);
+  if (!levels.length) return renderRichText(doc);
+  const base = Math.min(...levels);
+  let previous = 1;
+  const content = doc.content.map(node => {
+    if (node.type !== 'heading') return node;
+    const relative = 2 + (Number(node.attrs?.level) || 2) - base;
+    previous = Math.min(6, previous + 1, relative);
+    return { ...node, attrs: { ...node.attrs, level: previous } };
+  });
+  return renderRichText({ ...doc, content });
+});
 const serviceGuarantee = computed(() => renderRichText(props.blok?.service_guarantee));
 
-const images = computed(() => props.blok?.Images.map((image, index) => ({
+const images = computed(() => (props.blok?.Images ?? []).map((image, index) => ({
   id: image.id,
   src: image.filename,
   alt: image.alt || `${props.blok?.hero_title || 'MehdiCo'} – Bild ${index + 1}`,
@@ -166,7 +185,7 @@ function capitalizeFirstLetter(string) {
 }
 
 function setContactService() {
-  const capitalizedService = capitalizeFirstLetter(service);
+  const capitalizedService = props.blok?.hero_title || capitalizeFirstLetter(String(service || '').replaceAll('-', ' '));
   contactStore.updateService(capitalizedService);
 }
 
