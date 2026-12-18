@@ -101,8 +101,8 @@ export default defineNuxtConfig({
     identity: {
       type: 'LocalBusiness',
       '@type': ['Organization', 'LocalBusiness', 'HomeAndConstructionBusiness'],
-      logo: '/logo.png',
-      image: '/logo.png',
+      logo: '/mehdico-mc.webp',
+      image: '/mehdico-mc.webp',
       description: 'Ihr vertrauenswürdiger Partner für Umzugs- und Handwerksdienstleistungen in Berlin und Brandenburg',
       telephone: '+49 172 6678684',
       email: 'info@mehdi-co.com',
@@ -225,9 +225,8 @@ export default defineNuxtConfig({
         { name: 'twitter:site', content: '@MehdiCo' },
       ],
       link: [
-        { rel: 'icon', type: 'image/svg+xml', href: '/logoHeart.svg' },
-        { rel: 'icon', type: 'image/png', sizes: '48x48', href: '/favicon-48x48.png' },
-        { rel: 'apple-touch-icon', sizes: '180x180', href: '/apple-touch-icon.png' },
+        { rel: 'icon', type: 'image/webp', href: '/mehdico-mc.webp' },
+        { rel: 'apple-touch-icon', href: '/mehdico-mc.webp' },
         { rel: 'manifest', href: '/site.webmanifest' },
         // Roboto is self-hosted via assets/css/roboto.css (no Google Fonts request, DSGVO)
       ],
