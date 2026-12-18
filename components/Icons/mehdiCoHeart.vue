@@ -14,18 +14,23 @@
 .mc-mark img {
   position: absolute;
   max-width: none;
-  width: 210%;
+  width: 126%;
   height: auto;
-  left: -57%;
-  top: -18%;
+  left: -14%;
+  top: -24%;
 }
 footer .mc-mark {
   width: 9rem;
   height: 7rem;
 }
-footer .mc-mark img {
-  width: 126%;
-  left: -14%;
-  top: -24%;
+.logo-container .mc-mark {
+  width: 4.5rem;
+  height: 3.5rem;
+}
+@media (min-width: 640px) {
+  .logo-container .mc-mark {
+    width: 5.625rem;
+    height: 4.375rem;
+  }
 }
 </style>
