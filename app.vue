@@ -194,6 +194,7 @@ h2.text-2xl.font-bold[class~="md:text-4xl"] {
   h2.text-2xl.font-bold[class~="md:text-4xl"] { font-size: 26px; }
 }
 /* Keep body copy and actions readable on the light corporate theme. */
+html[data-theme="corporate"] section.relative > div.h-full > p.text-sm.max-w-sm[class~="text-base-content/80"],
 html[data-theme="corporate"] :is(#services, #contact, #consulting, footer) [class*="text-base-content/"] {
   color: #263445;
 }
