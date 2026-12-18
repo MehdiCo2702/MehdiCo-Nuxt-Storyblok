@@ -1,7 +1,7 @@
 import { inquiryErrors } from '../utils/contactValidation'
 
 export function useFormHandler() {
-  const contactFormStore = useContactFormStore();
+  const contactFormStore = useContactFormStore() as ReturnType<typeof useContactFormStore> & { projectPhotos?: string[] };
   const notificationStore = useNotificationStore();
   const { allAccepted } = useConsent();
   const { gtag } = useGtag();
@@ -20,6 +20,7 @@ export function useFormHandler() {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
+          ...(contactFormStore.projectPhotos?.length ? { photos: contactFormStore.projectPhotos } : {}),
           name: contactFormStore.name,
           email: contactFormStore.email,
           phone: contactFormStore.phone,
@@ -34,6 +35,7 @@ export function useFormHandler() {
       const delivery = await response.json();
       if (response.ok && delivery?.success === true) {
         notificationStore.show('success', 'Ihre Nachricht wurde erfolgreich gesendet.');
+        contactFormStore.projectPhotos = [];
         contactFormStore.resetForm();
         if (allAccepted.value && typeof window !== 'undefined') {
           try {
