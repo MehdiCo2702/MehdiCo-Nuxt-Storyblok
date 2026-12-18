@@ -7,7 +7,7 @@
 <script lang="ts" setup>
 const route = useRoute()
 const config = useRuntimeConfig()
-const version = config.public.storyBlokVersion as 'published' | 'draft' | undefined
+const version = import.meta.dev && config.public.storyBlokVersion === 'draft' ? 'draft' : 'published'
 
 const slug = normalizeSlug(String(route.params.id))
 const story = await useAsyncStoryblok(slug, { version })
