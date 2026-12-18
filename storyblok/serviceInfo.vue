@@ -31,7 +31,7 @@
 
       <div v-if="plan" id="projektplan" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
         <section class="bg-base-100 border border-base-300 rounded-xl p-5 sm:p-7">
-          <h2 class="text-xl font-semibold">{{ plan[0] }} – in zwei Schritten zum Angebot</h2>
+          <h2 class="text-xl font-semibold">{{ plan[0] }} – Pauschalangebot anfragen</h2>
           <p class="mt-2 text-base">Wählen Sie die Arbeiten aus. Im nächsten Schritt können Sie Ihre Angaben ergänzen und Fotos anhängen.</p>
           <fieldset class="mt-4">
             <legend class="font-medium">1. Was ist geplant?</legend>
@@ -42,22 +42,16 @@
             </div>
           </fieldset>
           <div class="mt-4 grid sm:grid-cols-2 gap-3">
-            <label v-if="hasBudget" class="min-w-0">Anlass (optional)
+            <label v-if="showPurpose" class="min-w-0">Anlass (optional)
               <select v-model="purpose" class="select select-bordered block w-full mt-1 text-base"><option value="">Bitte wählen</option><option v-for="(_,key) in tips" :key="key">{{ key }}</option></select>
             </label>
-            <label v-if="route.params.id !== 'entruempelung-berlin'" class="min-w-0">{{ unitLabel }} in m² (optional)
-              <input v-model.number="size" type="number" min="1" max="10000" inputmode="decimal" class="input input-bordered block w-full mt-1 text-base" placeholder="Fläche in m²">
+            <label class="min-w-0">{{ unitLabel }} in m² (optional)
+              <input v-model.number="size" type="number" min="0.01" step="any" max="10000" inputmode="decimal" class="input input-bordered block w-full mt-1 text-base" placeholder="Fläche in m²">
             </label>
           </div>
           <p v-if="purpose" class="mt-3 text-base" aria-live="polite">{{ tips[purpose] }}</p>
           <p v-if="route.params.id === 'entruempelung-berlin'" class="mt-3">Ergänzen Sie im Formular bitte die Etage, den Zugang zum Aufzug und besonders schwere Gegenstände.</p>
-          <details v-if="hasBudget" class="mt-4">
-            <summary class="cursor-pointer font-medium py-2">Eigenes Renovierungsbudget berechnen</summary>
-            <p class="text-sm mb-2">Tragen Sie oben die Fläche ein und hier Ihren eigenen Betrag je Quadratmeter. Das Ergebnis ist Ihr Planungsbudget. Die ausgewählten Arbeiten werden separat angefragt.</p>
-            <label>Ihr Budget in €/m²<input v-model.number="rate" class="input input-bordered block w-full max-w-sm mt-1 text-base" type="number" min="0.01" max="100000" step="0.01" inputmode="decimal"></label>
-            <output class="block font-semibold mt-2" aria-live="polite">{{ budget ? 'Ihr Gesamtbudget beträgt ' + budget : 'Bitte Fläche und Betrag eingeben.' }}</output>
-            <p class="text-sm">Die tatsächlichen Kosten hängen von Zustand, Material und Umfang ab. Sie erhalten einen Preis erst mit dem Angebot.</p>
-          </details>
+          <p class="mt-4 text-base">Die Fläche hilft uns, den Aufwand einzuschätzen. Nach Klärung der Arbeiten erhalten Sie ein individuelles Pauschalangebot.</p>
           <NuxtLink to="/#contact" class="btn btn-primary mt-4 h-auto py-3" @click="preparePlan">2. Weiter zum Anfrageformular</NuxtLink>
         </section>
       </div>
@@ -82,7 +76,7 @@
             <div class="bg-base-100 ring-1 ring-base-300 shadow-xl rounded-lg p-6 relative">
               <h2 class="text-xl font-medium text-center">{{ blok?.card_title }}</h2>
               <div class="mt-4">
-                <div v-if="blok.service_cost || blok.cost_type" class="flex items-baseline justify-between">
+                <div v-if="!plan && (blok.service_cost || blok.cost_type)" class="flex items-baseline justify-between">
                   <span class="text-2xl font-semibold">€{{ blok?.service_cost }}</span>
                   <span class="text-md text-gray-500">{{ blok?.cost_type }}</span>
                 </div>
@@ -187,11 +181,11 @@ const quickServices = ref((props.blok?.Service ?? []).map(service => ({
 const whatsappInquiry = computed(() => {
   const topic = String(props.blok?.hero_title || 'Handwerksarbeiten').trim()
   const fields = /entrümpel|wohnungsauflösung/i.test(topic)
-    ? ['Räume und Gegenstände', 'Etage und Aufzug']
+    ? ['Zu räumende Fläche in m²', 'Räume und Gegenstände', 'Etage und Aufzug']
     : /renovierung|sanierung|innenausbau/i.test(topic)
       ? ['Fläche in m²', 'Gewünschte Arbeiten']
       : ['Was soll gemacht werden?', 'Umfang oder Maße']
-  const message = ['Hallo MehdiCo, ich hätte gerne ein Angebot.', 'Leistung: ' + topic,
+  const message = [plan.value ? 'Hallo MehdiCo, ich hätte gerne ein Pauschalangebot.' : 'Hallo MehdiCo, ich hätte gerne ein Angebot.', 'Leistung: ' + topic,
     'Ort oder PLZ: ', ...fields.map(field => field.endsWith('?') ? field : field + ': '), 'Wunschtermin: '].join('\n')
   return 'https://wa.me/491726678684?text=' + encodeURIComponent(message)
 })
@@ -240,7 +234,6 @@ const plans = {
 const plan = computed(() => plans[route.params.id])
 const works = ref([])
 const size = ref('')
-const rate = ref('')
 const purpose = ref('')
 const split = ref(50)
 const tips = {
@@ -249,15 +242,14 @@ const tips = {
   'Vermietung': 'Bei einem Mieterwechsel helfen uns das Auszugsdatum und der geplante Einzug. Sagen Sie uns, welche Böden und Einbauten erhalten bleiben sollen.',
   'Hausverwaltung': 'Für die Freigabe durch den Eigentümer können Sie notwendige Reparaturen und optionale Verbesserungen getrennt anfragen. Nennen Sie uns bitte auch den Zugang zur Wohnung und den Übergabetermin.'
 }
-const unitLabel = computed(() => route.params.id === 'trockenbau' ? 'Wand- oder Deckenfläche' : route.params.id === 'badsanierung-berlin' ? 'Badfläche' : 'Wohnfläche')
-const hasBudget = computed(() => ['wohnungsrenovierung-berlin','renovierung-hausverwaltungen-berlin','badsanierung-berlin'].includes(route.params.id))
-const budget = computed(() => size.value > 0 && size.value <= 10000 && rate.value > 0 && rate.value <= 100000 ? (size.value * rate.value).toLocaleString('de-DE',{style:'currency',currency:'EUR'}) : '')
+const unitLabel = computed(() => route.params.id === 'entruempelung-berlin' ? 'Zu räumende Fläche' : route.params.id === 'trockenbau' ? 'Wand- oder Deckenfläche' : route.params.id === 'badsanierung-berlin' ? 'Badfläche' : 'Wohnfläche')
+const showPurpose = computed(() => ['wohnungsrenovierung-berlin','renovierung-hausverwaltungen-berlin','badsanierung-berlin'].includes(route.params.id))
 const comparison = computed(() => route.params.id === 'wohnungsrenovierung-berlin' ? [["Offener Treppenaufgang unter der Dachschräge vor der Montage der Holzlamellen","https://a.storyblok.com/f/313619/1126x2000/98828d1792/mehdico-treppe-vorher.jpg"],["Fertige Abtrennung mit senkrechten Holzlamellen am Treppenaufgang unter der Dachschräge","https://a.storyblok.com/f/313619/1126x2000/2cb6bad528/mehdico-treppe-nachher.jpg"]] : route.params.id === 'wasserschadensanierung-berlin' ? [["Wasserschaden – vorher","https://a.storyblok.com/f/313619/750x1000/94bbffb792/photo-2025-05-07-15-09-11.jpg"],["Wasserschaden – nachher","https://a.storyblok.com/f/313619/1200x1600/e30a9cd25d/photo-2025-05-07-15-09-11-1.jpg"]] : null)
-watch(() => route.params.id, () => { works.value = []; size.value = ''; rate.value = ''; purpose.value = ''; split.value = 50 })
+watch(() => route.params.id, () => { works.value = []; size.value = ''; purpose.value = ''; split.value = 50 })
 function preparePlan() {
   setContactService()
-  const lines = [plan.value[0], purpose.value, works.value.join(', '), size.value > 0 && size.value <= 10000 && (unitLabel.value + ' ca. ' + size.value + ' m²'), hasBudget.value && budget.value && ('Mein Budget: ' + budget.value)].filter(Boolean)
-  const message = 'Ich bitte um ein Angebot für folgendes Projekt: ' + lines.join(' · ') + '.'
+  const lines = [plan.value[0], purpose.value, works.value.join(', '), size.value > 0 && size.value <= 10000 && (unitLabel.value + ' ca. ' + size.value + ' m²')].filter(Boolean)
+  const message = 'Ich bitte um ein Pauschalangebot für folgendes Projekt: ' + lines.join(' · ') + '.'
   if (!contactStore.message.includes(message) && (contactStore.message.length + message.length + 2 <= 8000)) contactStore.updateMessage([contactStore.message,message].filter(Boolean).join('\n\n'))
 }
 
