@@ -19,7 +19,7 @@
         <transition :name="transitionName" @mousedown="handleDragStart" @mousemove="handleDragMove" @mouseup="handleDragEnd" @mouseleave="handleDragEnd"
           @touchstart="handleDragStart" @touchmove="handleDragMove" @touchend="handleDragEnd" @before-enter="isTransitioning = true" @after-enter="isTransitioning = false">
           <NuxtImg
-            v-if="activeImage"
+            v-if="activeImage" loading="lazy" decoding="async"
             :key="activeImage.src + '-' + currentIndex"
             :src="activeImage.src"
             :alt="activeImage.alt || ''"
@@ -75,7 +75,7 @@
         :class="currentIndex === idx ? 'ring-2 ring-blue-500' : 'opacity-70 hover:opacity-100'"
         :aria-label="`View ${image.alt || 'image ' + (idx + 1)}`"
         :aria-current="currentIndex === idx">
-        <NuxtImg :src="image.thumbnail || image.src" :alt="image.alt || ''"
+        <NuxtImg loading="lazy" decoding="async" :src="image.thumbnail || image.src" :alt="image.alt || ''"
           draggable="false"
           class="w-full h-full object-cover transition-opacity duration-200"
           :class="{ 'opacity-50': currentIndex !== idx }" />
@@ -101,7 +101,16 @@ const mergedOptions = computed<Required<GalleryOptions>>(() => ({
   ...props.options
 }))
 
-const images = computed(() => props.images)
+function galleryUrl(src: string, width: number) {
+  if (!/^https:\/\/a\.storyblok\.com\/f\/313619\/[^?#]+\.(?:jpe?g|png|webp)$/i.test(src) || src.includes('/m/')) return src
+  return src + '/m/' + width + 'x0/filters:quality(78):format(webp)'
+}
+
+const images = computed(() => props.images.map(image => ({
+  ...image,
+  src: galleryUrl(image.src, 1200),
+  thumbnail: galleryUrl(image.thumbnail || image.src, 192),
+})))
 const isSingleImage = computed(() => images.value.length === 1)
 const currentIndex = ref(mergedOptions.value.initialIndex)
 const imageLoadStatus = ref<Record<number, boolean>>({})
@@ -153,31 +162,22 @@ const hasError = computed(() => {
 })
 
 // Pre-load initial image
+let observer: IntersectionObserver | undefined
+const inView = ref(false)
 onMounted(() => {
-  if (images.value.length > 0) {
-    preloadImage(currentIndex.value)
-  }
-  if (mergedOptions.value.autoplay) {
-    startAutoplay()
-  }
-  if (galleryRef.value) {
-    galleryRef.value.focus({ preventScroll: true })
-  }
+  if (!galleryRef.value) return
+  observer = new IntersectionObserver(([entry]) => {
+    inView.value = entry.isIntersecting
+    if (inView.value && autoplayActive.value && !isSingleImage.value) startAutoplay()
+    else if (!inView.value && autoplayTimer.value) clearInterval(autoplayTimer.value)
+  }, { rootMargin: '220px' })
+  observer.observe(galleryRef.value)
 })
 
 onUnmounted(() => {
+  observer?.disconnect()
   pauseAutoplay()
 })
-
-// Preload helper
-function preloadImage(idx: number) {
-  if (!images.value[idx]) return
-  if (imageLoadStatus.value[idx]) return // Already loaded
-  const img = new window.Image()
-  img.src = images.value[idx].src
-  img.onload = () => handleImageLoad(idx)
-  img.onerror = () => handleImageError(idx)
-}
 
 // Navigation methods
 const next = () => {
@@ -292,15 +292,8 @@ watch(images, () => {
   if (currentIndex.value >= images.value.length) {
     currentIndex.value = 0
   }
-  if (images.value.length > 0) {
-    preloadImage(currentIndex.value)
-  }
-}, { deep: true })
 
-// Watch for currentIndex changes to preload image
-watch(currentIndex, (newIdx) => {
-  preloadImage(newIdx)
-})
+}, { deep: true })
 
 // Watch for interval changes
 watch(() => mergedOptions.value.interval, () => {

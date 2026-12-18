@@ -8,11 +8,16 @@ const run=(s,args)=>new Function(...Object.keys(args),s)(...Object.values(args))
 const inquiryErrors=run(source('utils/contactValidation.ts').replace('export function','function')+';return inquiryErrors',{})
 const sample={name:"Anne-Marie",email:"a@example.berlin",phone:"",subject:"Test",message:"<b>Eine neue Anfrage</b>"}
 const quiet={error(){}}
-for(const mode of ['ok','noConsent','brokenAnalytics','double','false200','badStatus','offline','badJSON','invalid']){
+for(const mode of ['ok','gtm','noConsent','brokenAnalytics','double','false200','badStatus','offline','badJSON','invalid']){
  let calls=0,resets=0
+ const events=[]
  const window={dataLayer:mode==='brokenAnalytics'?Object.freeze([]):[]}
  const ui={show(type){this.type=type},setLoading(x){this.isLoading=x},setCanRetry(){}}
  const form=run(code+';return useFormHandler()',{
+  document:{querySelector:()=>mode==='gtm'},useGtag:()=>({gtag(...args){
+    if(mode==='brokenAnalytics') throw Error()
+    events.push(args)
+  }}),
   inquiryErrors,computed:f=>({value:f()}),useForm:()=>({validate:async()=>({valid:mode!=='invalid'}),defineField:()=>[{},{}]}),
   useConsent:()=>({allAccepted:{value:mode!=='noConsent'}}),
   useContactFormStore:()=>({...sample,email:mode==='invalid'?'':sample.email,resetForm(){resets++}}),useNotificationStore:()=>ui,window,
@@ -21,11 +26,12 @@ for(const mode of ['ok','noConsent','brokenAnalytics','double','false200','badSt
     return {ok:mode!=='badStatus',json:async()=>{if(mode==='badJSON')throw Error();return {success:mode!=='false200'}}}}
  })
  await Promise.all([form.sendForm(),mode==='double'?form.sendForm():null])
- const ok=['ok','noConsent','brokenAnalytics','double'].includes(mode)
+ const ok=['ok','gtm','noConsent','brokenAnalytics','double'].includes(mode)
  assert.equal(calls,mode==='invalid'?0:1)
  assert.equal(resets,Number(ok))
  assert.equal(ui.type,ok?'success':mode==='invalid'?undefined:'error')
- assert.deepEqual(window.dataLayer,['ok','double'].includes(mode)?[{event:'mehdi_form_success'}]:[])
+ assert.deepEqual(events,['ok','double'].includes(mode)?[['event','generate_lead',{send_to:'G-MY80RDWG5N'}]]:[])
+ assert.deepEqual(window.dataLayer,mode==='gtm'?[{event:'mehdi_form_success'}]:[])
  console.log('PASS',mode)
 }
 for(const fail of [true,false]){

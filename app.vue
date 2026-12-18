@@ -43,6 +43,20 @@ navigationStore.setAnimationType('push')
 const showOverlay = ref(false);
 const handleNotificationClose = notificationStore.closeNotification;
 const { sendForm } = useFormHandler();
+const { allAccepted } = useConsent();
+const { gtag } = useGtag();
+function measureContactClick(event: MouseEvent) {
+  if (!allAccepted.value || !(event.target instanceof Element)) return;
+  const link = event.target.closest('a');
+  if (!link || document.querySelector('script[src*="/gtm.js?"]')) return;
+  const action = link.protocol === 'tel:' ? 'click_phone'
+    : link.protocol === 'mailto:' ? 'click_email'
+    : link.protocol === 'whatsapp:' || /(^|\.)(wa\.me|whatsapp\.com)$/i.test(link.hostname) ? 'click_whatsapp'
+    : null;
+  if (action) gtag('event', action, { send_to: 'G-MY80RDWG5N' });
+}
+onMounted(() => document.addEventListener('click', measureContactClick, true));
+onBeforeUnmount(() => document.removeEventListener('click', measureContactClick, true));
 
 const { $viewport } = useNuxtApp();
 
