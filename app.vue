@@ -198,23 +198,9 @@ html[data-theme="corporate"] section.relative > div.h-full > p.text-sm.max-w-sm[
 html[data-theme="corporate"] :is(#services, #contact, #consulting, footer) [class*="text-base-content/"] {
   color: #263445;
 }
-html[data-theme="corporate"] :is(.btn-primary, #landing .btn-info):not(.btn-outline):not(:disabled) {
-  color: white;
-  background-color: #174e94;
-  border-color: #174e94;
-}
-html[data-theme="corporate"] #landing .btn-success {
-  color: white;
-  background-color: #096644;
-  border-color: #096644;
-}
-html[data-theme="corporate"] :is(.btn-primary.btn-outline, .link-primary):not(:hover) {
+html[data-theme="corporate"] .link-primary:not(.btn):not(:hover) {
   color: #174e94;
   border-color: #174e94;
-}
-html[data-theme="corporate"] .btn-primary.btn-outline:hover {
-  background-color: #174e94;
-  color: white;
 }
 html[data-theme="corporate"] .brand-text {
   background: none;
