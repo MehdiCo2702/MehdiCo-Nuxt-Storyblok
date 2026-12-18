@@ -4,7 +4,7 @@
  * Await it in the page's <script setup> and pass the blocks to SiteLegalPage.
  */
 export async function useHomeChrome() {
-  const version = useRuntimeConfig().public.storyBlokVersion as 'published' | 'draft' | undefined
+  const version = import.meta.dev && useRuntimeConfig().public.storyBlokVersion === 'draft' ? 'draft' : 'published'
   const home = await useAsyncStoryblok('home', { version })
 
   return {

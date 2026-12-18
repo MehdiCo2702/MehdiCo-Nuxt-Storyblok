@@ -35,8 +35,8 @@ export function useStoryblokSeo(story: any, options: StoryblokSeoOptions = {}) {
   const canonicalUrl = `${siteUrl}${options.path ?? getStoryPath(story)}`
 
   const rawTitle: string = content.seo_title || options.fallbackTitle || story.name || ''
-  const title = rawTitle.replace(BRAND_SUFFIX, '').trim() || rawTitle
-  const description: string | undefined = content.seo_description || content.description || undefined
+  const title = rawTitle.replace(BRAND_SUFFIX, '').replace(/[\s|–—-]+$/, '').trim() || rawTitle
+  const description: string | undefined = content.seo_description || (typeof content.description === 'string' ? content.description : undefined)
   const ogTitle: string = content.og_title || title
   const ogDescription: string | undefined = content.og_description || description
 
@@ -78,6 +78,25 @@ export function useStoryblokSeo(story: any, options: StoryblokSeoOptions = {}) {
   useHead({
     link: [{ rel: 'canonical', href: canonicalUrl }],
   })
+
+  if (options.path?.startsWith('/service/')) {
+    const name = story.name || title
+    useSchemaOrg([
+      {
+        '@type': 'Service',
+        '@id': canonicalUrl + '#service',
+        name, description, url: canonicalUrl,
+        provider: { '@id': siteUrl + '/#identity' },
+        areaServed: { '@type': 'City', name: 'Berlin' },
+      },
+      defineBreadcrumb({
+        itemListElement: [
+          { name: 'Startseite', item: siteUrl + '/' },
+          { name, item: canonicalUrl },
+        ],
+      }),
+    ])
+  }
 
   // Extends the WebPage node Nuxt Schema.org already adds (instead of creating a second one)
   useSchemaOrg([
