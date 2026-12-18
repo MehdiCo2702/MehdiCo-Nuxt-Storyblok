@@ -1,13 +1,9 @@
 <template>
   <section id="landing" data-section v-editable="blok" class="relative w-full min-h-[80vh]">
-    <!-- Background Image -->
-    <div 
-      class="absolute inset-0 z-0 bg-cover bg-center"
-      :style="{
-        backgroundImage: `url(${blok.background_image?.filename})`,
-        filter: 'brightness(0.4)'
-      }"
-    />
+    <img v-if="hero" :src="hero" :srcset="heroSet" sizes="100vw"
+      alt="" loading="eager" fetchpriority="high"
+      class="absolute inset-0 z-0 w-full h-full object-cover object-center"
+      style="filter: brightness(0.4)" />
     
     <!-- Content -->
     <div class="relative z-[5]">
@@ -52,7 +48,18 @@ function localHref(url) {
 }
 
 
-defineProps({ blok: Object })
+const props = defineProps({ blok: Object })
+const hero = computed(() => props.blok?.background_image?.filename)
+const heroSet = computed(() => {
+  const url = hero.value
+  const match = url?.match(/^https:\/\/a\.storyblok\.com\/f\/\d+\/(\d+)x\d+\/[^/?]+\/[^/?]+\.(?:jpe?g|png|webp)$/i)
+  if (!match) return undefined
+  const max = Math.min(Number(match[1]), 1920)
+  if (!max) return undefined
+  return [...[480, 768, 1024, 1440].filter(w => w < max), max]
+    .map(w => url + '/m/' + w + 'x0/filters:format(webp):quality(80) ' + w + 'w')
+    .join(', ')
+})
 </script>
 
 <style>
