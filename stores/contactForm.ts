@@ -7,6 +7,8 @@ export interface ContactFormState {
   message: string;
   service: string;
   subject: string;
+  postcode: string;
+  timeframe: string;
   availableServices: string[];
   nameError: boolean;
   emailError: boolean;
@@ -15,8 +17,8 @@ export interface ContactFormState {
   isFormValid: boolean;
 }
 
-const nameRegex = /^[\p{L}\p{M}]+(?: [\p{L}\p{M}]+){0,2}$/u;
-const emailRegex = /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,4}$/i;
+const nameRegex = /^[\p{L}\p{M}]+(?:[ ’'-][\p{L}\p{M}]+)*$/u;
+const emailRegex = /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,63}$/i;
 const phoneRegex = /^[\+]?[\d\s\-\(\)]{7,20}$/;
 const messageRegex = /\S/;
 
@@ -29,6 +31,8 @@ export const useContactFormStore = defineStore({
     message: '',
     service: '',
     subject: '',
+    postcode: '',
+    timeframe: '',
     availableServices: [],
     nameError: false,
     emailError: false,
@@ -140,6 +144,8 @@ export const useContactFormStore = defineStore({
       this.message = '';
       this.service = '';
       this.subject = '';
+      this.postcode = '';
+      this.timeframe = '';
       this.nameError = false;
       this.emailError = false;
       this.phoneError = false;

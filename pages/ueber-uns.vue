@@ -22,7 +22,7 @@
 
 <script setup lang="ts">
 const config = useRuntimeConfig()
-const version: 'published' | 'draft' | undefined = config.public.storyBlokVersion as 'published' | 'draft' | undefined
+const version: 'published' | 'draft' | undefined = import.meta.dev && config.public.storyBlokVersion === 'draft' ? 'draft' : 'published'
 const story = await useAsyncStoryblok('ueber-uns', { version })
 
 if (!story.value) {

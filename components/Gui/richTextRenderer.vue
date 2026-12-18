@@ -8,27 +8,45 @@ defineProps({ text: String });
 
 <style scoped lang="scss">
 :deep(h1) {
-  @apply text-6xl font-bold text-base-content;
+  @apply font-bold text-base-content;
+  font-size: 30px;
+  line-height: 1.3;
+  @media (min-width: 768px) { font-size: 40px; }
 }
 
 :deep(h2) {
-  @apply text-5xl font-bold text-base-content;
+  @apply font-bold text-base-content;
+  font-size: 22px;
+  line-height: 1.3;
+  @media (min-width: 768px) { font-size: 26px; }
 }
 
 :deep(h3) {
-  @apply text-4xl font-bold text-base-content;
+  @apply font-bold text-base-content;
+  font-size: 19px;
+  line-height: 1.3;
+  @media (min-width: 768px) { font-size: 22px; }
 }
 
 :deep(h4) {
-  @apply text-3xl font-bold text-base-content;
+  @apply font-bold text-base-content;
+  font-size: 17px;
+  line-height: 1.3;
+  @media (min-width: 768px) { font-size: 18px; }
 }
 
 :deep(h5) {
-  @apply text-2xl font-bold text-base-content;
+  @apply font-bold text-base-content;
+  font-size: 16px;
+  line-height: 1.3;
+  @media (min-width: 768px) { font-size: 17px; }
 }
 
 :deep(h6) {
-  @apply text-xl font-bold text-base-content;
+  @apply font-bold text-base-content;
+  font-size: 16px;
+  line-height: 1.3;
+  @media (min-width: 768px) { font-size: 16px; }
 }
 
 :deep(ol) {

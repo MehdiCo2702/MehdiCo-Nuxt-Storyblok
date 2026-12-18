@@ -6,7 +6,7 @@
 
 <script setup lang="ts">
 const config = useRuntimeConfig()
-const version = config.public.storyBlokVersion as 'published' | 'draft' | undefined
+const version = import.meta.dev && config.public.storyBlokVersion === 'draft' ? 'draft' : 'published'
 
 // Prefer a dedicated "agb" story; until it exists, use the AGB block of the combined legacy story
 const story = await useAsyncStoryblok('agb', { version })
