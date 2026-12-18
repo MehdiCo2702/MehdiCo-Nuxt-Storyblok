@@ -42,8 +42,10 @@
             {{ page.slug === 'faq' ? 'FAQ' : capitalize(page.slug) }}
           </NuxtLink>
           <template v-else>
-            <GuiCategoryDropdown :title="capitalize(page.slug)"
-              :items="page.stories?.map(story => ({ slug: story.slug, label: capitalize(story.slug) })) || []"
+            <GuiCategoryDropdown :title="page.slug.toLowerCase() === 'services' ? 'Leistungen' : capitalize(page.slug)"
+              :items="page.stories?.map(story => ({ slug: story.slug,
+                to: page.slug.toLowerCase() === 'services' ? '/service/' + story.slug : story.path || '/' + story.slug,
+                label: story.name || capitalize(story.slug.replace(/-/g, ' ')) })) || []"
               :close-menu="closeMenu" />
           </template>
         </li>
