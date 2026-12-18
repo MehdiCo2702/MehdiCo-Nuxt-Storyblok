@@ -49,7 +49,7 @@ const { $viewport } = useNuxtApp();
 async function fetchStories() {
   try {
     const { data: stories } = await storyblokApi.get('cdn/stories/', {
-      version: 'draft',
+      version: 'published',
     });
 
     // Process fetched stories
