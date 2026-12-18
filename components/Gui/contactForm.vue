@@ -32,7 +32,18 @@
           required minlength="10" maxlength="8000"></textarea>
         <span v-if="attempted && errors.message">{{ errors.message }}</span>
       </label>
-      <button class="btn btn-primary sm:col-span-2" type="submit">
+      <div class="sm:col-span-2 min-w-0">
+        <label>Projektfotos (optional)
+          <input class="file-input w-full" type="file" multiple accept="image/jpeg,image/png,image/webp" :disabled="processing" @change="selectPhotos" />
+        </label>
+        <p class="text-sm mt-1">Bis zu drei Bilder (JPG, PNG, WebP) mit je maximal 12 MB. Bitte keine Personen oder Dokumente zeigen. Die Bilder werden auf Ihrem Gerät verkleinert und beim Absenden per E-Mail an MehdiCo übermittelt.</p>
+        <p role="status" class="mt-2">{{ processing ? 'Fotos werden vorbereitet …' : photoError || (form.projectPhotos?.length ? 'Ausgewählte Fotos (' + form.projectPhotos.length + ')' : '') }}</p>
+        <div v-if="form.projectPhotos?.length" class="flex flex-wrap gap-2 my-2">
+          <img v-for="(pic,i) in form.projectPhotos" :key="i" :src="'data:image/jpeg;base64,' + pic" :alt="'Projektfoto ' + (i+1)" class="w-16 h-16 object-cover rounded" />
+        </div>
+        <button v-if="form.projectPhotos?.length || photoError" class="underline py-2" type="button" @click="clearPhotos">Ohne Fotos fortfahren</button>
+      </div>
+      <button :disabled="processing || !!photoError" class="btn btn-primary sm:col-span-2" type="submit">
         {{ notification.isLoading ? 'Wird gesendet …' : 'Anfrage senden' }}
       </button>
     </fieldset>
@@ -40,12 +51,55 @@
 </template>
 
 <script setup lang="ts">
-const form = useContactFormStore()
+const form = useContactFormStore() as ReturnType<typeof useContactFormStore> & { projectPhotos?: string[] }
+const processing = ref(false)
+const photoError = ref('')
+function clearPhotos() {
+  form.projectPhotos = []
+  photoError.value = ''
+}
+onBeforeUnmount(clearPhotos)
+async function selectPhotos(event: Event) {
+  const input = event.target as HTMLInputElement
+  const files = Array.from(input.files || [])
+  if (!files.length) return
+  input.value = ''
+  clearPhotos()
+  processing.value = true
+  try {
+    if (files.length > 3) throw Error()
+    const result: string[] = []
+    for (const file of files) {
+      if (!['image/jpeg','image/webp','image/png'].includes(file.type) || file.size > 12000000) throw Error()
+      const image = await createImageBitmap(file)
+      const canvas = document.createElement('canvas')
+      const ratio = Math.min(1, 1440 / Math.max(image.width, image.height))
+      canvas.width = Math.max(1, Math.round(image.width * ratio))
+      canvas.height = Math.max(1, Math.round(image.height * ratio))
+      const ctx = canvas.getContext('2d')!
+      ctx.fillStyle = '#fff'
+      ctx.fillRect(0,0,canvas.width,canvas.height)
+      ctx.drawImage(image,0,0,canvas.width,canvas.height)
+      image.close()
+      let data = ''
+      for (const quality of [0.8,0.65,0.48]) {
+        data = canvas.toDataURL('image/jpeg',quality).split(',')[1]
+        if (data && data.length <= 880000) break
+      }
+      if (!data || data.length > 880000) throw Error()
+      result.push(data)
+    }
+    if (input.isConnected) form.projectPhotos = result
+  } catch {
+    photoError.value = 'Keine Fotos angehängt. Bitte kleinere Bilder auswählen oder ohne Fotos fortfahren.'
+  } finally { processing.value = false }
+}
 const notification = useNotificationStore()
 const attempted = ref(false)
 const { sendForm, errors } = useFormHandler()
 const services = computed(() => [...new Set([form.service, ...form.availableServices].filter(Boolean))])
 async function submit() {
+  if (processing.value || photoError.value) return
   attempted.value = true
   if (await sendForm()) attempted.value = false
 }
