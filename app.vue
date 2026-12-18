@@ -93,28 +93,65 @@ watch($viewport.breakpoint, (newBreakpoint, oldBreakpoint) => {
   console.log('Breakpoint updated:', oldBreakpoint, '->', newBreakpoint);
 });
 
-// watch route changes. if route changes, scroll to top
-const { $router } = useNuxtApp();
-watch($router.currentRoute, () => {
-  window.scrollTo({
-    top: 0,
-    behavior: 'smooth',
-  });
-});
-
+// Wait for the destination page and its Storyblok blocks before scrolling.
 const router = useRouter();
+let cancelAnchor = () => {};
 
-// Listen to the navigation complete event
-router.afterEach((to) => {
-  if (to.hash) {
-    setTimeout(() => {
-      const element = document.getElementById(to.hash.slice(1));
-      if (element) {
-        element.scrollIntoView({ behavior: 'smooth' });
-      }
-    }, 500);
-  }
-});
+function scrollToAnchor(hash: string) {
+  cancelAnchor();
+  if (!hash || hash === '#') return;
+  const path = location.pathname;
+  const id = hash.slice(1);
+  let frame = 0;
+  let attempts = 0;
+  const findSection = () => {
+    if (location.pathname !== path) return;
+    const target = document.getElementById(id);
+    if (!target && ++attempts < 180) {
+      frame = requestAnimationFrame(findSection);
+      return;
+    }
+    if (!target) return;
+    target.scrollIntoView({ behavior: 'instant', block: 'start' });
+    history.replaceState(history.state, '', hash);
+  };
+  frame = requestAnimationFrame(findSection);
+  cancelAnchor = () => cancelAnimationFrame(frame);
+}
+
+function handleContactAnchor(event: MouseEvent) {
+  if (event.button !== 0 || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+  const link = event.target instanceof Element ? event.target.closest('a') : null;
+  if (!link || link.target === '_blank') return;
+  const url = new URL(link.href, location.href);
+  if (!['mehdi-co.com', 'www.mehdi-co.com', location.host].includes(url.host) ||
+      url.pathname !== '/' || url.search || url.hash !== '#contact') return;
+  event.preventDefault();
+  // Let the service card persist the selected service during the bubbling phase.
+  queueMicrotask(async () => {
+    if (location.pathname !== '/') await router.push('/#contact');
+    await nextTick();
+    scrollToAnchor('#contact');
+  });
+}
+
+if (import.meta.client) {
+  const removeHook = router.afterEach((to, _from, failure) => {
+    if (failure) return;
+    cancelAnchor();
+    if (to.hash) scrollToAnchor(to.hash);
+  });
+  const initialHash = location.hash;
+  onMounted(() => {
+    document.addEventListener('click', handleContactAnchor, true);
+    if (initialHash) scrollToAnchor(initialHash);
+  });
+  onBeforeUnmount(() => {
+    cancelAnchor();
+    removeHook();
+    document.removeEventListener('click', handleContactAnchor, true);
+  });
+}
 
 const isNotifVisible = ref(false);
 
@@ -134,6 +171,7 @@ onMounted(async () => {
 </script>
 
 <style>
+#contact { scroll-margin-top: 5rem; }
 h2.text-2xl.font-bold[class~="md:text-4xl"] {
   font-size: 22px;
   line-height: 1.3;
