@@ -31,6 +31,7 @@
               sm:min-h-16 sm:max-w-16 sm:max-h-16 border-r-2 
               border-base-300
               "
+              aria-label="MehdiCo per WhatsApp kontaktieren"
               :href=whatsappNumberLink
             >
               <Icon name="mdi:whatsapp" class="text-green-500 w-8 h-8 sm:w-10 sm:h-10" />
@@ -46,6 +47,7 @@
               min-w-12 min-h-12 max-w-12 max-h-12 sm:min-w-16 
               sm:min-h-16 sm:max-w-16 sm:max-h-16 border-r-2 
               border-base-300"
+              aria-label="E-Mail an MehdiCo schreiben"
               :href="'mailto:' + contactProp.contact_email"
             >
               <Icon name="mdi:email" class="text-blue-500 w-8 h-8 sm:w-10 sm:h-10" />
