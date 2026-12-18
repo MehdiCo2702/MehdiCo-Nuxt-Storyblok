@@ -108,7 +108,7 @@ const router = useRouter();
 router.afterEach((to) => {
   if (to.hash) {
     setTimeout(() => {
-      const element = document.querySelector(to.hash);
+      const element = document.getElementById(to.hash.slice(1));
       if (element) {
         element.scrollIntoView({ behavior: 'smooth' });
       }
@@ -133,4 +133,12 @@ onMounted(async () => {
 });
 </script>
 
-<style lang="scss" scoped></style>
+<style>
+h2.text-2xl.font-bold[class~="md:text-4xl"] {
+  font-size: 22px;
+  line-height: 1.3;
+}
+@media (min-width: 768px) {
+  h2.text-2xl.font-bold[class~="md:text-4xl"] { font-size: 26px; }
+}
+</style>
