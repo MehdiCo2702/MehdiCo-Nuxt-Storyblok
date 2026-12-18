@@ -176,7 +176,11 @@ const whatsappInquiry = computed(() => {
 })
 
 function renderServiceText(doc) {
-  return (renderRichText(doc) || '').replace(/href="https:\/\/(?:www\.)?mehdi-co\.com\/(?!\/)/gi, 'href="/')
+  const html = renderRichText(doc) || ''
+  const copy = route.params.id === 'wasserschadensanierung-berlin'
+    ? html.replace('Die beiden Bilder zeigen eine Decke vor und nach der Instandsetzung.', 'Bei diesem Projekt haben wir eine beschädigte Decke instand gesetzt.')
+    : html
+  return copy.replace(/href="https:\/\/(?:www\.)?mehdi-co\.com\/(?!\/)/gi, 'href="/')
     .replaceAll('href="https://wa.me/491726678684"', () => 'href="' + whatsappInquiry.value + '"');
 }
 
@@ -197,7 +201,12 @@ const serviceBeschreibung = computed(() => {
 });
 const serviceGuarantee = computed(() => renderRichText(props.blok?.service_guarantee));
 
-const images = computed(() => (props.blok?.Images ?? []).filter(image => image?.filename).map((image, index) => ({
+const images = computed(() => (props.blok?.Images ?? []).filter(image => {
+  if (!image?.filename) return false
+  // This pair belongs to the homepage comparison only.
+  return route.params.id !== 'wasserschadensanierung-berlin' ||
+    !['/94bbffb792/', '/e30a9cd25d/'].some(id => image.filename.includes(id))
+}).map((image, index) => ({
   id: image.id,
   src: image.filename,
   alt: image.alt || `${props.blok?.hero_title || 'MehdiCo'} – Bild ${index + 1}`,
