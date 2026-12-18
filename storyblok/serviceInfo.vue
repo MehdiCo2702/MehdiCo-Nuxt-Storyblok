@@ -7,19 +7,19 @@
       <!-- Cover Image -->
       <section class="relative min-h-[60vh] bg-gray-900">
         <div class="absolute inset-0">
-          <NuxtImg v-if="blok?.hero_image?.filename" loading="eager" fetchpriority="high" :src="blok.hero_image.filename" :alt="blok?.hero_image.alt || blok?.hero_title"
+          <img v-if="hero" loading="eager" fetchpriority="high" :src="hero" :srcset="heroSet" sizes="100vw" :alt="blok?.hero_image.alt || blok?.hero_title"
             class="object-cover w-full h-full opacity-40" />
         </div>
 
         <!-- Content -->
-        <div class="relative max-w-7xl mx-auto py-14 px-4 sm:py-20 sm:px-6 lg:px-8">
+        <div class="relative max-w-7xl mx-auto py-8 px-4 sm:py-20 sm:px-6 lg:px-8">
           <h1 class="text-[30px] md:text-[40px] leading-tight font-extrabold tracking-tight text-white break-words">
             {{ blok?.hero_title }}
           </h1>
-          <p class="mt-4 max-w-3xl text-lg sm:text-xl text-white">
+          <p class="mt-3 max-w-3xl text-base sm:text-xl text-white">
             {{ blok?.hero_subtitle }}
           </p>
-          <NuxtLink to="/#contact" class="btn btn-primary mt-6" @click="setContactService()">
+          <NuxtLink to="/#contact" class="btn btn-primary mt-4 min-h-[44px]" @click="setContactService()">
             Angebot anfragen
           </NuxtLink>
         </div>
@@ -60,7 +60,7 @@
         <!-- Service Overview -->
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
           <div
-            class="lg:col-span-2 bg-base-100 ring-1 ring-base-300 shadow-xl z-10 rounded-lg p-6 relative ms-auto w-full">
+            class="service-copy lg:col-span-2 bg-base-100 ring-1 ring-base-300 shadow-xl z-10 rounded-lg p-6 relative ms-auto w-full">
             <!-- <span
               class="icon-[tabler--quote] text-base-300/80 absolute -bottom-1 end-6 size-16 rotate-0 rtl:rotate-180"></span>
             <span
@@ -200,9 +200,29 @@ function capitalizeFirstLetter(string) {
   return string.charAt(0).toUpperCase() + string.slice(1).toLowerCase();
 }
 
+const hero = computed(() => props.blok?.hero_image?.filename)
+const heroSet = computed(() => {
+  const url = hero.value
+  const match = url?.match(/^https:\/\/a\.storyblok\.com\/f\/\d+\/(\d+)x\d+\/[^/?]+\/[^/?]+\.(?:jpe?g|png|webp)$/i)
+  if (!match) return undefined
+  const max = Math.min(Number(match[1]), 1920)
+  if (!max) return undefined
+  return [...[480, 768, 1024, 1440].filter(w => w < max), max]
+    .map(w => url + '/m/' + w + 'x0/filters:format(webp):quality(80) ' + w + 'w')
+    .join(', ')
+})
+
 function setContactService() {
   const capitalizedService = props.blok?.hero_title || capitalizeFirstLetter(String(service || '').replaceAll('-', ' '));
   contactStore.updateService(capitalizedService);
 }
 
 </script>
+
+<style>
+html[data-theme="corporate"] .service-copy .prose a:not(.btn) {
+  color: #174e94;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+</style>
