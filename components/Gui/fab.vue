@@ -8,7 +8,7 @@
 
       <div v-for="(button, index) in fabButtons" :key="index" :class="['fab-button z-50', { 'fab-open': fabOpen }]"
         :style="button.style">
-        <button @click="button.function" class="btn btn-circle btn-accent btn-lg flex items-center justify-center shadowClass hover:scale-110 relative">
+        <button type="button" :aria-label="index === 0 ? (isDark ? 'Helle Ansicht' : 'Dunkle Ansicht') : button.title" :inert="!fabOpen" @click="button.function" class="btn btn-circle btn-accent btn-lg flex items-center justify-center shadowClass hover:scale-110 relative">
           <Icon :name="button.icon" size="1.5rem" />
           <span class="cstmTooltip" :class="
             {'cstmTooltip-left': parseInt(button.style.left) > 100, 
@@ -18,7 +18,7 @@
           </span>
         </button>
       </div>
-      <button class="bg-accent rounded-full w-12 h-12 text-white flex items-center justify-center shadowClass z-50" @click="toggleFab">
+      <button type="button" :aria-expanded="fabOpen" :aria-label="fabOpen ? 'Schnellmenü schließen' : 'Schnellmenü öffnen'" class="bg-accent rounded-full w-12 h-12 text-white flex items-center justify-center shadowClass z-50" @click="toggleFab">
         <Icon id="closed" class="transition-all duration-300 ease-in-out"
           :class="{ 'rotate-45': fabOpen, 'rotate-0': !fabOpen }" name="mdi:plus" size="2rem" />
       </button>
@@ -44,7 +44,7 @@ const fabButtons = computed(() => [
     style: { bottom: '80px', left: '10px', transitionDelay: '0.1s' }
   },
   {
-    title: 'Contact',
+    title: 'Kontakt',
     function: scrollToContact,
     icon: 'mdi:chat',
     style: { bottom: '60px', left: '60px', transitionDelay: '0.2s' }
