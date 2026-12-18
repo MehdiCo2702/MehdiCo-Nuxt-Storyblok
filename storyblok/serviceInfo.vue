@@ -78,7 +78,12 @@
                 </div>
 
                 <div v-if="blok.action?.[0]?.link" class="mt-6" v-on:click="setContactService()">
-                  <NuxtLink v-if="blok.action[0].action === 'intern'" :to="blok.action[0].link.cached_url"
+                  <NuxtLink v-if="localHref(blok.action[0].link.url) === '/#contact'" to="/#contact"
+                    class="btn btn-block text-sm sm:text-base lg:text-lg font-semibold"
+                    :class="blok.featured ? 'btn-info' : 'btn-primary'">
+                    {{ blok.action[0].title }}
+                  </NuxtLink>
+                  <NuxtLink v-else-if="blok.action[0].action === 'intern'" :to="blok.action[0].link.cached_url"
                     class="btn btn-block text-sm sm:text-base lg:text-lg font-semibold"
                     :class="blok.featured ? 'btn-info' : 'btn-primary'">
                     {{ blok.action[0].title }}
@@ -109,7 +114,7 @@
           <h2 class="text-2xl font-bold mb-8">Kundenrezensionen</h2>
           <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             <GuiUserRatings v-for="review in blok.reviews" :key="review._uid" :review="review" />
-            <div v-if="blok.reviews.length < 3"
+            <div v-if="(blok.reviews || []).length < 3"
               class="bg-base-100 ring-1 ring-base-300 shadow-xl rounded-lg p-6 flex flex-col gap-4 items-center justify-center">
               <p class="text-base-content/90">Schicke uns deine Rezension!</p>
               <a href="https://search.google.com/local/writereview?placeid=ChIJZbK7A_pTqEcR_Wr60f5Gaas" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Jetzt bewerten</a>
@@ -119,7 +124,7 @@
       </div>
 
       <!-- Image Gallery -->
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+      <div v-if="images.length" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
         <h2 class="text-2xl font-bold mb-8">Galerie</h2>
         <GuiImgGallery :images="images" :options="{
           autoplay: true,
@@ -134,6 +139,10 @@
 </template>
 
 <script setup>
+function localHref(url) {
+  return (url || '#').replace(/^https:\/\/(?:www\.)?mehdi-co\.com\/(?!\/)/i, '/');
+}
+
 const props = defineProps({
   blok: {
     type: Object,
@@ -150,11 +159,15 @@ const quickServices = ref((props.blok?.Service ?? []).map(service => ({
   Service_Link: service.service_link
 })));
 
+function renderServiceText(doc) {
+  return (renderRichText(doc) || '').replace(/href="https:\/\/(?:www\.)?mehdi-co\.com\/(?!\/)/gi, 'href="/');
+}
+
 const serviceBeschreibung = computed(() => {
   const doc = props.blok?.description;
-  if (!Array.isArray(doc?.content)) return renderRichText(doc);
+  if (!Array.isArray(doc?.content)) return renderServiceText(doc);
   const levels = doc.content.filter(node => node.type === 'heading').map(node => Number(node.attrs?.level) || 2);
-  if (!levels.length) return renderRichText(doc);
+  if (!levels.length) return renderServiceText(doc);
   const base = Math.min(...levels);
   let previous = 1;
   const content = doc.content.map(node => {
@@ -163,11 +176,11 @@ const serviceBeschreibung = computed(() => {
     previous = Math.min(6, previous + 1, relative);
     return { ...node, attrs: { ...node.attrs, level: previous } };
   });
-  return renderRichText({ ...doc, content });
+  return renderServiceText({ ...doc, content });
 });
 const serviceGuarantee = computed(() => renderRichText(props.blok?.service_guarantee));
 
-const images = computed(() => (props.blok?.Images ?? []).map((image, index) => ({
+const images = computed(() => (props.blok?.Images ?? []).filter(image => image?.filename).map((image, index) => ({
   id: image.id,
   src: image.filename,
   alt: image.alt || `${props.blok?.hero_title || 'MehdiCo'} – Bild ${index + 1}`,
