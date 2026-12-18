@@ -26,7 +26,7 @@
       </section>
       <nav aria-label="Direkter Kontakt" class="grid grid-cols-2 gap-2 p-3 md:hidden">
         <a class="btn btn-primary" href="tel:+491726678684">Anrufen</a>
-        <a class="btn btn-outline" href="https://wa.me/491726678684">WhatsApp</a>
+        <a class="btn btn-outline" :href="whatsappInquiry">WhatsApp</a>
       </nav>
 
       <!-- Nav Arrows -->
@@ -162,8 +162,21 @@ const quickServices = ref((props.blok?.Service ?? []).map(service => ({
   Service_Link: service.service_link
 })));
 
+const whatsappInquiry = computed(() => {
+  const topic = String(props.blok?.hero_title || 'Handwerksarbeiten').trim()
+  const fields = /entrümpel|wohnungsauflösung/i.test(topic)
+    ? ['Räume und Gegenstände', 'Etage und Aufzug']
+    : /renovierung|sanierung|innenausbau/i.test(topic)
+      ? ['Fläche in m²', 'Gewünschte Arbeiten']
+      : ['Was soll gemacht werden?', 'Umfang oder Maße']
+  const message = ['Hallo MehdiCo, ich hätte gerne ein Angebot.', 'Leistung: ' + topic,
+    'Ort oder PLZ: ', ...fields.map(field => field.endsWith('?') ? field : field + ': '), 'Wunschtermin: '].join('\n')
+  return 'https://wa.me/491726678684?text=' + encodeURIComponent(message)
+})
+
 function renderServiceText(doc) {
-  return (renderRichText(doc) || '').replace(/href="https:\/\/(?:www\.)?mehdi-co\.com\/(?!\/)/gi, 'href="/');
+  return (renderRichText(doc) || '').replace(/href="https:\/\/(?:www\.)?mehdi-co\.com\/(?!\/)/gi, 'href="/')
+    .replaceAll('href="https://wa.me/491726678684"', () => 'href="' + whatsappInquiry.value + '"');
 }
 
 const serviceBeschreibung = computed(() => {
