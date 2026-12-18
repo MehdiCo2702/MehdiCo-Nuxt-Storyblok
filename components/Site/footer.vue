@@ -38,7 +38,8 @@
 
           <p v-for="item in props.blok.footer_rechts[0].text" :key="item._uid" class="flex items-center mt-2">
             <Icon :name="item.icon_name" size="1.4rem" class="mr-2" />
-            {{ item.text }}
+            <a v-if="contactHref(item.text)" :href="contactHref(item.text)" class="hover:underline">{{ item.text }}</a>
+            <span v-else>{{ item.text }}</span>
           </p>
 
         </div>
@@ -121,6 +122,15 @@ const handleLogoClick = () => {
   }
 }
 
+function contactHref(value: string) {
+  const text = String(value || '').trim()
+  if (/^[^\s@?&]+@[a-z0-9.-]+\.[a-z]{2,}$/i.test(text)) return 'mailto:' + text
+  if (/^(?:\+49|0)[0-9 ()/-]+$/.test(text)) {
+    const number = text.replace('(0)', '').replace(/[^+0-9]/g, '')
+    if (number.length >= 8) return 'tel:' + number
+  }
+  return undefined
+}
 </script>
 
 <style lang="scss" scoped>
