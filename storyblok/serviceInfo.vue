@@ -68,11 +68,6 @@
               class="icon-[tabler--quote] text-base-300/80 absolute -top-1 start-6 size-16 rotate-180 rtl:rotate-0"></span> -->
             <div class="relative z-[1] prose text-[16px] md:text-[17px] max-w-none text-pretty">
               <GuiRichTextRenderer :text="serviceBeschreibung" />
-              <article v-if="route.params.id === 'wohnungsrenovierung-berlin'" id="projekt-treppenaufgang" class="mt-8 border-t border-base-300 pt-5">
-                <h2 class="text-xl font-semibold">Innenausbau unter der Dachschräge</h2>
-                <p>Am offenen Treppenaufgang sollte der Wohnbereich eine klare Abgrenzung bekommen. Eine geschlossene Wand hätte auch das Tageslicht abgeschirmt. Wir haben deshalb senkrechte Holzlamellen unter der Schräge montiert. Zwischen den Lamellen bleibt der Blick auf die Treppe frei.</p>
-                <p>Sie planen eine ähnliche Raumaufteilung? Überlegen Sie vorab, ob Sie nur einen Sichtschutz brauchen oder auch Geräusche dämpfen möchten. Für eine geschlossene Trennung kommt eine <NuxtLink to="/service/trockenbau">Trockenbauwand</NuxtLink> infrage. Für die erste Einschätzung helfen uns ein Foto der Schräge, die Breite und die Höhe an beiden Enden.</p>
-              </article>
             </div>
           </div>
 
@@ -183,13 +178,9 @@ const whatsappInquiry = computed(() => {
 function renderServiceText(doc) {
   const html = renderRichText(doc) || ''
   const copy = route.params.id === 'wasserschadensanierung-berlin'
-    ? html.replace('Die beiden Bilder zeigen eine Decke vor und nach der Instandsetzung.', 'An dieser Decke hatte ein Wasserschaden den Putz beschädigt.')
+    ? html.replace('Die beiden Bilder zeigen eine Decke vor und nach der Instandsetzung.', 'Bei diesem Projekt haben wir eine beschädigte Decke instand gesetzt.')
     : html
-  const report = route.params.id === 'wasserschadensanierung-berlin'
-    ? copy.replace('Beispiel aus der Praxis', 'Decke nach einem Wasserschaden instand gesetzt')
-      .replace('Wir haben den beschädigten Putz abgetragen, die Fläche vorbereitet, neu verputzt und anschließend gestrichen.', 'Zuerst haben wir den betroffenen Putz abgetragen und den Untergrund für den neuen Auftrag vorbereitet. Danach haben wir die Fläche neu verputzt und die Decke gestrichen. Bei der Planung solcher Arbeiten unterscheiden wir zwischen der Stelle, an der der Putz erneuert werden muss, und der Fläche, die für ein gleichmäßiges Ergebnis einen neuen Anstrich braucht.')
-    : copy
-  return report.replace(/href="https:\/\/(?:www\.)?mehdi-co\.com\/(?!\/)/gi, 'href="/')
+  return copy.replace(/href="https:\/\/(?:www\.)?mehdi-co\.com\/(?!\/)/gi, 'href="/')
     .replaceAll('href="https://wa.me/491726678684"', () => 'href="' + whatsappInquiry.value + '"');
 }
 
