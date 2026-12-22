@@ -80,6 +80,18 @@
                 <h2 class="text-xl font-semibold">Schrank abbauen, tapezieren und wieder aufbauen</h2>
                 <p>Bleibt der Schrank im selben Zimmer, brauchen wir vor der Wand Platz für Leiter und Werkzeug. Schicken Sie uns ein Foto der Schrankfront und sagen Sie uns, ob der Schrank an der Wand befestigt ist. So können wir die Montage mit der <NuxtLink to="/service/wohnungsrenovierung-berlin">Wohnungsrenovierung in Berlin</NuxtLink> abstimmen.</p>
               </div>
+              <div v-else-if="route.params.id === 'fliesenarbeiten'">
+                <h2 class="text-xl font-semibold">Wie hoch wird der Übergang zum Flur?</h2>
+                <p>Wenn in der Küche Fliesen und im Flur Vinyl verlegt werden, können die fertigen Böden unterschiedlich hoch sein. Bei einer <NuxtLink to="/service/wohnungsrenovierung-berlin">Wohnungsrenovierung in Berlin</NuxtLink> stimmen wir die Aufbauhöhen vor der Verlegung ab. Ein Foto der offenen Tür und die Stärke beider Beläge helfen bei der Planung.</p>
+              </div>
+              <div v-else-if="route.params.id === 'reparatur'">
+                <h2 class="text-xl font-semibold">Einzelne Schäden oder ganze Räume erneuern?</h2>
+                <p>Einzelne Bohrlöcher lassen sich oft punktuell schließen. Bei ausgeblichenen Wänden kann die ausgebesserte Stelle sichtbar bleiben. Wenn Sie mehrere Zimmer überarbeiten lassen möchten, können Sie für die <NuxtLink to="/service/wohnungsrenovierung-berlin">Renovierung Ihrer Wohnung</NuxtLink> die Arbeiten und die Wohnfläche direkt angeben.</p>
+              </div>
+              <div v-else-if="route.params.id === 'sanitaerdienste'">
+                <h2 class="text-xl font-semibold">Wann sollten die Anschlüsse feststehen?</h2>
+                <p>Wenn Küche und Bad gleichzeitig erneuert werden, helfen uns die Küchenzeichnung und der Badgrundriss schon vor dem Rückbau. So lässt sich bei der <NuxtLink to="/service/wohnungsrenovierung-berlin">Planung der Wohnungsrenovierung</NuxtLink> klären, an welchen Stellen die Wände bis zur Montage der Anschlüsse offen bleiben müssen.</p>
+              </div>
             </div>
           </div>
 
