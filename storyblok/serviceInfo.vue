@@ -68,6 +68,18 @@
               class="icon-[tabler--quote] text-base-300/80 absolute -top-1 start-6 size-16 rotate-180 rtl:rotate-0"></span> -->
             <div class="relative z-[1] prose text-[16px] md:text-[17px] max-w-none text-pretty">
               <GuiRichTextRenderer :text="serviceBeschreibung" />
+              <div v-if="route.params.id === 'wohnungsrenovierung-berlin'">
+                <h2 class="text-xl font-semibold">Welche Maße helfen beim Tapezieren?</h2>
+                <p>Ein Zimmer mit 4 × 5 Metern hat 20 m² Bodenfläche. Bei 2,50 Metern Raumhöhe ergeben die vier Wände zusammen 45 m² vor Abzug der Fenster und Türen. Für ein erstes Angebot zum <NuxtLink to="/service/malerarbeiten">Tapezieren und Streichen</NuxtLink> reichen die Raummaße und ein Foto der alten Tapete.</p>
+              </div>
+              <div v-else-if="route.params.id === 'badsanierung-berlin'">
+                <h2 class="text-xl font-semibold">Kann der alte Fliesenboden bleiben?</h2>
+                <p>Eine zweite Schicht erhöht den Boden. Besonders an Türschwellen und am Duschablauf kann schon wenig Platz fehlen. Wir prüfen vor den <NuxtLink to="/service/fliesenarbeiten">Fliesenarbeiten</NuxtLink>, ob der Belag fest sitzt und wie sich die Abdichtung anschließen lässt. Ein Foto vom Übergang zum Flur hilft bei der Vorbereitung.</p>
+              </div>
+              <div v-else-if="route.params.id === 'moebelmontage'">
+                <h2 class="text-xl font-semibold">Schrank abbauen, tapezieren und wieder aufbauen</h2>
+                <p>Bleibt der Schrank im selben Zimmer, brauchen wir vor der Wand Platz für Leiter und Werkzeug. Schicken Sie uns ein Foto der Schrankfront und sagen Sie uns, ob der Schrank an der Wand befestigt ist. So können wir die Montage mit der <NuxtLink to="/service/wohnungsrenovierung-berlin">Wohnungsrenovierung in Berlin</NuxtLink> abstimmen.</p>
+              </div>
             </div>
           </div>
 
@@ -219,10 +231,12 @@ const route = useRoute();
 const { id: service } = route.params;
 
 const plans = {
-  'wohnungsrenovierung-berlin': ['Wohnung renovieren', 'Streichen', 'Spachteln', 'Tapeten entfernen', 'Boden erneuern', 'Bad modernisieren', 'Komplettsanierung'],
+  'wohnungsrenovierung-berlin': ['Wohnung renovieren', 'Tapezieren', 'Streichen', 'Spachteln', 'Tapeten entfernen', 'Boden erneuern', 'Bad modernisieren', 'Komplettsanierung'],
   'renovierung-hausverwaltungen-berlin': ['Leerwohnung vorbereiten', 'Räumung', 'Wände ausbessern', 'Anstrich', 'Boden erneuern', 'Übergabe vorbereiten'],
   'badsanierung-berlin': ['Bad sanieren', 'Rückbau', 'Fliesen', 'Dusche', 'Waschtisch', 'Komplettes Bad'],
   'entruempelung-berlin': ['Räumung planen', 'Wohnung', 'Keller', 'Dachboden', 'Garage', 'Möbel demontieren'],
+  'malerarbeiten': ['Malerarbeiten planen', 'Tapeten entfernen', 'Spachteln', 'Tapezieren', 'Wände streichen', 'Decken streichen'],
+  'fliesenarbeiten': ['Fliesenarbeiten planen', 'Alte Fliesen entfernen', 'Bodenfliesen', 'Wandfliesen', 'Fugen erneuern'],
   'trockenbau': ['Trockenbau planen', 'Trennwand', 'Decke', 'Dämmung', 'Türöffnung', 'Spachteln']
 }
 const plan = computed(() => plans[route.params.id])
@@ -235,7 +249,7 @@ const tips = {
   'Vermietung': 'Bei einem Mieterwechsel helfen uns das Auszugsdatum und der geplante Einzug. Sagen Sie uns, welche Böden und Einbauten erhalten bleiben sollen.',
   'Hausverwaltung': 'Für die Freigabe durch den Eigentümer können Sie notwendige Reparaturen und optionale Verbesserungen getrennt anfragen. Nennen Sie uns bitte auch den Zugang zur Wohnung und den Übergabetermin.'
 }
-const unitLabel = computed(() => route.params.id === 'entruempelung-berlin' ? 'Zu räumende Fläche' : route.params.id === 'trockenbau' ? 'Wand- oder Deckenfläche' : route.params.id === 'badsanierung-berlin' ? 'Badfläche' : 'Wohnfläche')
+const unitLabel = computed(() => route.params.id === 'entruempelung-berlin' ? 'Zu räumende Fläche' : ['trockenbau', 'malerarbeiten'].includes(route.params.id) ? 'Wand- oder Deckenfläche' : route.params.id === 'fliesenarbeiten' ? 'Fliesenfläche' : route.params.id === 'badsanierung-berlin' ? 'Badfläche' : 'Wohnfläche')
 const showPurpose = computed(() => ['wohnungsrenovierung-berlin','renovierung-hausverwaltungen-berlin','badsanierung-berlin'].includes(route.params.id))
 watch(() => route.params.id, () => { works.value = []; size.value = ''; purpose.value = '' })
 function preparePlan() {
