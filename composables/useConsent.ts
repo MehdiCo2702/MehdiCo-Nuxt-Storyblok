@@ -87,6 +87,16 @@ export function useConsent() {
   /** Loads gtag.js. Only ever called after the visitor accepted. */
   function loadAnalytics() {
     if (!import.meta.client || !gtagId) return
+    // Production only. A deliberate QA visit stays untracked in this tab.
+    if (!['www.mehdi-co.com', 'mehdi-co.com'].includes(location.hostname)) return
+    const qa = new URLSearchParams(location.search).get('mehdico_test')
+    try {
+      if (qa === '1') sessionStorage.setItem('mehdico_test', '1')
+      if (qa === '0') sessionStorage.removeItem('mehdico_test')
+      if (sessionStorage.getItem('mehdico_test') === '1') return
+    } catch {
+      if (qa === '1') return
+    }
     enableAnalytics()
     gtag('consent', 'update', consentSignals('granted'))
     // initialize() calls useHead, which needs the Nuxt context (click handlers have none)
