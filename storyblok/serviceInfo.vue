@@ -50,6 +50,7 @@
             </label>
           </div>
           <p v-if="purpose" class="mt-3 text-base" aria-live="polite">{{ tips[purpose] }}</p>
+          <p v-if="route.params.id === 'wohnungsaufloesung'" class="mt-3 text-base">Was soll in der Wohnung bleiben? Nennen Sie uns im Formular auch den Ortsteil, die Etage, den Zugang zum Aufzug und den Übergabetermin.</p>
           <p v-if="route.params.id === 'entruempelung-berlin'" class="mt-3">Ergänzen Sie im Formular bitte die Etage, den Zugang zum Aufzug und besonders schwere Gegenstände.</p>
           <p class="mt-4 text-base">Die Fläche hilft uns, den Aufwand einzuschätzen. Nach Klärung der Arbeiten erhalten Sie ein individuelles Pauschalangebot.</p>
           <NuxtLink to="/#contact" class="btn btn-primary mt-4 h-auto py-3" @click="preparePlan">2. Weiter zum Anfrageformular</NuxtLink>
@@ -75,6 +76,18 @@
               <div v-else-if="route.params.id === 'badsanierung-berlin'">
                 <h2 class="text-xl font-semibold">Kann der alte Fliesenboden bleiben?</h2>
                 <p>Eine zweite Schicht erhöht den Boden. Besonders an Türschwellen und am Duschablauf kann schon wenig Platz fehlen. Wir prüfen vor den <NuxtLink to="/service/fliesenarbeiten">Fliesenarbeiten</NuxtLink>, ob der Belag fest sitzt und wie sich die Abdichtung anschließen lässt. Ein Foto vom Übergang zum Flur hilft bei der Vorbereitung.</p>
+              </div>
+              <div v-else-if="route.params.id === 'wohnungsaufloesung'">
+                <h2 class="text-xl font-semibold">Was muss bis zur Schlüsselübergabe fertig sein?</h2>
+                <p>Vergleichen Sie die vereinbarten Arbeiten mit dem Übergabeprotokoll. Soll die Einbauküche bleiben, während wir die übrigen Möbel abtransportieren? Markieren Sie auf Fotos, was wir stehen lassen sollen. Für die <NuxtLink to="/service/renovierung-hausverwaltungen-berlin">Renovierung vor der Neuvermietung</NuxtLink> können Sie Anstrich und Bodenarbeiten getrennt von der Räumung anfragen.</p>
+              </div>
+              <div v-else-if="route.params.id === 'laminatverlegung'">
+                <h2 class="text-xl font-semibold">Erst streichen oder den Boden verlegen?</h2>
+                <p>Wenn der alte Belag entfernt wird, planen wir staubige Vorarbeiten und den Anstrich vor dem neuen Laminat ein. So bleibt der fertige Boden vor Farbspritzern geschützt. Bei der <NuxtLink to="/service/wohnungsrenovierung-berlin">Renovierung mehrerer Zimmer</NuxtLink> können Sie die Räume und die gewünschte Reihenfolge angeben.</p>
+              </div>
+              <div v-else-if="route.params.id === 'trockenbau'">
+                <h2 class="text-xl font-semibold">Was gehört zur neuen Trennwand?</h2>
+                <p>Für das Angebot helfen uns Länge und Höhe der Wand sowie die geplante Türposition. Soll die Wand später ein Regal tragen? Zeigen Sie uns auf einer Skizze, wo es hängen soll. Wenn wir auch die angrenzenden Wände streichen sollen, können Sie beides bei der <NuxtLink to="/service/wohnungsrenovierung-berlin">Wohnungsrenovierung in Berlin</NuxtLink> zusammen anfragen.</p>
               </div>
               <div v-else-if="route.params.id === 'moebelmontage'">
                 <h2 class="text-xl font-semibold">Schrank abbauen, tapezieren und wieder aufbauen</h2>
@@ -246,6 +259,7 @@ const plans = {
   'wohnungsrenovierung-berlin': ['Wohnung renovieren', 'Tapezieren', 'Streichen', 'Spachteln', 'Tapeten entfernen', 'Boden erneuern', 'Bad modernisieren', 'Komplettsanierung'],
   'renovierung-hausverwaltungen-berlin': ['Leerwohnung vorbereiten', 'Räumung', 'Wände ausbessern', 'Anstrich', 'Boden erneuern', 'Übergabe vorbereiten'],
   'badsanierung-berlin': ['Bad sanieren', 'Rückbau', 'Fliesen', 'Dusche', 'Waschtisch', 'Komplettes Bad'],
+  'wohnungsaufloesung': ['Wohnungsauflösung planen', 'Wohnung', 'Kellerabteil', 'Dachboden', 'Garage', 'Gartenhaus', 'Küche demontieren', 'Anstrich nach der Räumung'],
   'entruempelung-berlin': ['Räumung planen', 'Wohnung', 'Keller', 'Dachboden', 'Garage', 'Möbel demontieren'],
   'malerarbeiten': ['Malerarbeiten planen', 'Tapeten entfernen', 'Spachteln', 'Tapezieren', 'Wände streichen', 'Decken streichen'],
   'fliesenarbeiten': ['Fliesenarbeiten planen', 'Alte Fliesen entfernen', 'Bodenfliesen', 'Wandfliesen', 'Fugen erneuern'],
@@ -261,7 +275,7 @@ const tips = {
   'Vermietung': 'Bei einem Mieterwechsel helfen uns das Auszugsdatum und der geplante Einzug. Sagen Sie uns, welche Böden und Einbauten erhalten bleiben sollen.',
   'Hausverwaltung': 'Für die Freigabe durch den Eigentümer können Sie notwendige Reparaturen und optionale Verbesserungen getrennt anfragen. Nennen Sie uns bitte auch den Zugang zur Wohnung und den Übergabetermin.'
 }
-const unitLabel = computed(() => route.params.id === 'entruempelung-berlin' ? 'Zu räumende Fläche' : ['trockenbau', 'malerarbeiten'].includes(route.params.id) ? 'Wand- oder Deckenfläche' : route.params.id === 'fliesenarbeiten' ? 'Fliesenfläche' : route.params.id === 'badsanierung-berlin' ? 'Badfläche' : 'Wohnfläche')
+const unitLabel = computed(() => ['wohnungsaufloesung', 'entruempelung-berlin'].includes(route.params.id) ? 'Zu räumende Fläche' : ['trockenbau', 'malerarbeiten'].includes(route.params.id) ? 'Wand- oder Deckenfläche' : route.params.id === 'fliesenarbeiten' ? 'Fliesenfläche' : route.params.id === 'badsanierung-berlin' ? 'Badfläche' : 'Wohnfläche')
 const showPurpose = computed(() => ['wohnungsrenovierung-berlin','renovierung-hausverwaltungen-berlin','badsanierung-berlin'].includes(route.params.id))
 watch(() => route.params.id, () => { works.value = []; size.value = ''; purpose.value = '' })
 function preparePlan() {
