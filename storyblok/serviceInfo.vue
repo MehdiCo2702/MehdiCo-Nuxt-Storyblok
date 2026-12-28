@@ -49,6 +49,7 @@
               <input v-model.number="size" type="number" min="0.01" step="any" max="10000" inputmode="decimal" class="input input-bordered block w-full mt-1 text-base" placeholder="Fläche in m²">
             </label>
           </div>
+          <p v-if="works.includes('Decke abhängen')" class="mt-3 text-base" aria-live="polite">Bitte ergänzen Sie im nächsten Schritt die aktuelle Raumhöhe, die gewünschte Abhängung und die Anzahl der geplanten Leuchten. Eine Skizze reicht aus.</p>
           <p v-if="purpose" class="mt-3 text-base" aria-live="polite">{{ tips[purpose] }}</p>
           <p v-if="route.params.id === 'wohnungsaufloesung'" class="mt-3 text-base">Was soll in der Wohnung bleiben? Nennen Sie uns im Formular auch den Ortsteil, die Etage, den Zugang zum Aufzug und den Übergabetermin.</p>
           <p v-if="route.params.id === 'entruempelung-berlin'" class="mt-3">Ergänzen Sie im Formular bitte die Etage, den Zugang zum Aufzug und besonders schwere Gegenstände.</p>
@@ -70,6 +71,10 @@
             <div class="relative z-[1] prose text-[16px] md:text-[17px] max-w-none text-pretty">
               <GuiRichTextRenderer :text="serviceBeschreibung" />
               <div v-if="route.params.id === 'wohnungsrenovierung-berlin'">
+                <h2 class="text-xl font-semibold">Was soll im Pauschalangebot enthalten sein?</h2>
+                <p>Wenn Sie eine Wohnung in Berlin vor dem Einzug renovieren lassen, trennen Sie feste Arbeiten von möglichen Extras. Ein Beispiel für Ihre Anfrage:</p>
+                <p>„Bitte streichen Sie alle Zimmer und verlegen Sie Vinyl im Flur. Die Küche bleibt stehen. Was würde es zusätzlich kosten, die Wohnzimmerdecke für Einbauspots abzuhängen?“</p>
+                <p>Im <a href="#projektplan">Anfrageformular für die Wohnungsrenovierung</a> können Sie die Arbeiten auswählen. Ergänzen Sie im nächsten Schritt, welche Positionen wir separat anbieten sollen. Für eine <NuxtLink to="/service/trockenbau">abgehängte Decke</NuxtLink> nennen Sie uns bitte auch die Raumhöhe.</p>
                 <h2 class="text-xl font-semibold">Welche Maße helfen beim Tapezieren?</h2>
                 <p>Ein Zimmer mit 4 × 5 Metern hat 20 m² Bodenfläche. Bei 2,50 Metern Raumhöhe ergeben die vier Wände zusammen 45 m² vor Abzug der Fenster und Türen. Für ein erstes Angebot zum <NuxtLink to="/service/malerarbeiten">Tapezieren und Streichen</NuxtLink> reichen die Raummaße und ein Foto der alten Tapete.</p>
               </div>
@@ -78,6 +83,9 @@
                 <p>Eine zweite Schicht erhöht den Boden. Besonders an Türschwellen und am Duschablauf kann schon wenig Platz fehlen. Wir prüfen vor den <NuxtLink to="/service/fliesenarbeiten">Fliesenarbeiten</NuxtLink>, ob der Belag fest sitzt und wie sich die Abdichtung anschließen lässt. Ein Foto vom Übergang zum Flur hilft bei der Vorbereitung.</p>
               </div>
               <div v-else-if="route.params.id === 'wohnungsaufloesung'">
+                <h2 class="text-xl font-semibold">Wohnungsauflösung in Müggelheim, Mahlsdorf und im Märkischen Viertel</h2>
+                <p>Bei einem Grundstück in Müggelheim oder Mahlsdorf hilft ein Foto vom Weg zwischen Gartenhaus und Straße. Gibt es Stufen, ein schmales Tor oder einen langen Weg ums Haus? Nennen Sie uns die engste Stelle, damit wir einschätzen können, welche Möbel wir vor dem Abtransport zerlegen müssen.</p>
+                <p>Für eine Wohnung im Märkischen Viertel klären Sie am besten vorab mit der Hausverwaltung, ob der Aufzug für den Transport reserviert werden muss. Wenn Sie den Termin schon kennen, geben Sie das Zeitfenster direkt in Ihrer Anfrage an.</p>
                 <h2 class="text-xl font-semibold">Was muss bis zur Schlüsselübergabe fertig sein?</h2>
                 <p>Vergleichen Sie die vereinbarten Arbeiten mit dem Übergabeprotokoll. Soll die Einbauküche bleiben, während wir die übrigen Möbel abtransportieren? Markieren Sie auf Fotos, was wir stehen lassen sollen. Für die <NuxtLink to="/service/renovierung-hausverwaltungen-berlin">Renovierung vor der Neuvermietung</NuxtLink> können Sie Anstrich und Bodenarbeiten getrennt von der Räumung anfragen.</p>
               </div>
@@ -86,6 +94,9 @@
                 <p>Wenn der alte Belag entfernt wird, planen wir staubige Vorarbeiten und den Anstrich vor dem neuen Laminat ein. So bleibt der fertige Boden vor Farbspritzern geschützt. Bei der <NuxtLink to="/service/wohnungsrenovierung-berlin">Renovierung mehrerer Zimmer</NuxtLink> können Sie die Räume und die gewünschte Reihenfolge angeben.</p>
               </div>
               <div v-else-if="route.params.id === 'trockenbau'">
+                <h2 class="text-xl font-semibold">Decke abhängen in Berlin – wie viel Raumhöhe bleibt?</h2>
+                <p>Ist Ihr Wohnzimmer heute 2,75 m hoch und soll die fertige Decke 12 cm tiefer liegen, bleiben 2,63 m. Ob diese Abhängung ausreicht, hängt unter anderem von der Unterkonstruktion, den Leitungen und der Einbautiefe der Leuchten ab. Ein Foto der vorhandenen Decke und die Modellbezeichnung der Spots helfen bei der Planung.</p>
+                <p>Bei einem offenen Grundriss können Sie auch nur den Küchenbereich abhängen lassen. Markieren Sie die gewünschte Kante auf dem Grundriss. So können wir die seitliche Verkleidung und den Übergang zur alten Decke im Angebot berücksichtigen. <a href="#projektplan">Trockenbau anfragen</a></p>
                 <h2 class="text-xl font-semibold">Was gehört zur neuen Trennwand?</h2>
                 <p>Für das Angebot helfen uns Länge und Höhe der Wand sowie die geplante Türposition. Soll die Wand später ein Regal tragen? Zeigen Sie uns auf einer Skizze, wo es hängen soll. Wenn wir auch die angrenzenden Wände streichen sollen, können Sie beides bei der <NuxtLink to="/service/wohnungsrenovierung-berlin">Wohnungsrenovierung in Berlin</NuxtLink> zusammen anfragen.</p>
               </div>
@@ -256,14 +267,14 @@ const route = useRoute();
 const { id: service } = route.params;
 
 const plans = {
-  'wohnungsrenovierung-berlin': ['Wohnung renovieren', 'Tapezieren', 'Streichen', 'Spachteln', 'Tapeten entfernen', 'Boden erneuern', 'Bad modernisieren', 'Komplettsanierung'],
+  'wohnungsrenovierung-berlin': ['Wohnung renovieren', 'Tapezieren', 'Streichen', 'Spachteln', 'Tapeten entfernen', 'Boden erneuern', 'Decke abhängen', 'Bad modernisieren', 'Komplettsanierung'],
   'renovierung-hausverwaltungen-berlin': ['Leerwohnung vorbereiten', 'Räumung', 'Wände ausbessern', 'Anstrich', 'Boden erneuern', 'Übergabe vorbereiten'],
   'badsanierung-berlin': ['Bad sanieren', 'Rückbau', 'Fliesen', 'Dusche', 'Waschtisch', 'Komplettes Bad'],
   'wohnungsaufloesung': ['Wohnungsauflösung planen', 'Wohnung', 'Kellerabteil', 'Dachboden', 'Garage', 'Gartenhaus', 'Küche demontieren', 'Anstrich nach der Räumung'],
   'entruempelung-berlin': ['Räumung planen', 'Wohnung', 'Keller', 'Dachboden', 'Garage', 'Möbel demontieren'],
   'malerarbeiten': ['Malerarbeiten planen', 'Tapeten entfernen', 'Spachteln', 'Tapezieren', 'Wände streichen', 'Decken streichen'],
   'fliesenarbeiten': ['Fliesenarbeiten planen', 'Alte Fliesen entfernen', 'Bodenfliesen', 'Wandfliesen', 'Fugen erneuern'],
-  'trockenbau': ['Trockenbau planen', 'Trennwand', 'Decke', 'Dämmung', 'Türöffnung', 'Spachteln']
+  'trockenbau': ['Trockenbau planen', 'Trennwand', 'Decke abhängen', 'Dämmung', 'Türöffnung', 'Spachteln']
 }
 const plan = computed(() => plans[route.params.id])
 const works = ref([])
